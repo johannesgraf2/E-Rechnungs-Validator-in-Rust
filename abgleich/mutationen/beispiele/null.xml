@@ -1,0 +1,46 @@
+<r:CrossIndustryInvoice xmlns:r="urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100"
+ xmlns="urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100"
+ xmlns:u="urn:un:unece:uncefact:data:standard:UnqualifiedDataType:100">
+ <r:ExchangedDocumentContext>
+  <GuidelineSpecifiedDocumentContextParameter><ID>urn:cen.eu:en16931:2017</ID></GuidelineSpecifiedDocumentContextParameter>
+ </r:ExchangedDocumentContext>
+ <r:ExchangedDocument>
+  <ID>1</ID>
+  <TypeCode>380</TypeCode>
+  <IssueDateTime><u:DateTimeString format="102">20260101</u:DateTimeString></IssueDateTime>
+ </r:ExchangedDocument>
+ <r:SupplyChainTradeTransaction>
+  <IncludedSupplyChainTradeLineItem>
+   <AssociatedDocumentLineDocument><LineID>1</LineID></AssociatedDocumentLineDocument>
+   <SpecifiedTradeProduct><Name>X</Name></SpecifiedTradeProduct>
+   <SpecifiedLineTradeAgreement><NetPriceProductTradePrice><ChargeAmount>0</ChargeAmount></NetPriceProductTradePrice></SpecifiedLineTradeAgreement>
+   <SpecifiedLineTradeDelivery><BilledQuantity unitCode="C62">1</BilledQuantity></SpecifiedLineTradeDelivery>
+   <SpecifiedLineTradeSettlement>
+    <ApplicableTradeTax><TypeCode>VAT</TypeCode><CategoryCode>O</CategoryCode></ApplicableTradeTax>
+    <SpecifiedTradeSettlementLineMonetarySummation><LineTotalAmount>0</LineTotalAmount></SpecifiedTradeSettlementLineMonetarySummation>
+   </SpecifiedLineTradeSettlement>
+  </IncludedSupplyChainTradeLineItem>
+  <ApplicableHeaderTradeAgreement>
+   <SellerTradeParty><ID>1</ID><Name>A</Name><PostalTradeAddress><CountryID>DE</CountryID></PostalTradeAddress></SellerTradeParty>
+   <BuyerTradeParty><Name>B</Name><PostalTradeAddress><CountryID>DE</CountryID></PostalTradeAddress></BuyerTradeParty>
+  </ApplicableHeaderTradeAgreement>
+  <ApplicableHeaderTradeDelivery/>
+  <ApplicableHeaderTradeSettlement>
+   <InvoiceCurrencyCode>EUR</InvoiceCurrencyCode>
+   <ApplicableTradeTax>
+    <CalculatedAmount>-0.0</CalculatedAmount>
+    <TypeCode>VAT</TypeCode>
+    <ExemptionReason>O</ExemptionReason>
+    <BasisAmount>0</BasisAmount>
+    <CategoryCode>O</CategoryCode>
+   </ApplicableTradeTax>
+   <SpecifiedTradeSettlementHeaderMonetarySummation>
+    <LineTotalAmount>0</LineTotalAmount>
+    <TaxBasisTotalAmount>0</TaxBasisTotalAmount>
+    <TaxTotalAmount currencyID="EUR">0</TaxTotalAmount>
+    <GrandTotalAmount>0</GrandTotalAmount>
+    <DuePayableAmount>0</DuePayableAmount>
+   </SpecifiedTradeSettlementHeaderMonetarySummation>
+  </ApplicableHeaderTradeSettlement>
+ </r:SupplyChainTradeTransaction>
+</r:CrossIndustryInvoice>

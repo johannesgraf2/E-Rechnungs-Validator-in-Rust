@@ -31,6 +31,10 @@ Ein [gesonderter Abgleich der Verarbeitungsempfehlung](entscheidung.md) untersuc
 wann `report.decision()` eine Rechnung zur manuellen Prüfung gibt. Er erklärt auch Unterschiede bei
 Base64-Anhängen und zwei, die seither behoben sind: bei XML-Verarbeitungsanweisungen und Profilkennungen mit CDATA.
 
+Der [Mutationstest](mutationen/README.md) prüft 10.668 weitere Varianten öffentlicher Rechnungen, in denen je eine
+Angabe verändert ist. Der erste Lauf zeigte drei Fehler, die seither behoben sind. Übrig sind nur Unterschiede, die
+auf dieser Seite stehen. Ein einziger Befehl erzeugt die Varianten und vergleicht den Prüfkern mit beiden Java-Werkzeugen.
+
 ## Vorbereitung
 
 Nötig sind Rust, ein JDK ab Version 21 und die beiden Java-Werkzeuge. Was beim Vergleich entsteht, kommt nach
