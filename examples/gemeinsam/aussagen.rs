@@ -7,14 +7,19 @@ use regex::Regex;
 
 /// Jede Aussage des Berichts als eigene Zeile, in der Reihenfolge des Berichts.
 pub fn statements(report: &[u8]) -> Result<Vec<String>, XmlError> {
+    extract(report, false)
+}
+
+/// Beim Mutationstest zählen auch bekannte Regelabbrüche vor dem Aussortieren.
+pub fn extract(report: &[u8], keep_aborts: bool) -> Result<Vec<String>, XmlError> {
     let doc = Document::parse(report)?;
     let mut out = Vec::new();
-    collect(&doc, doc.root_element(), &mut out);
+    collect(&doc, doc.root_element(), &mut out, keep_aborts);
     Ok(out)
 }
 
-fn collect(doc: &Document, id: NodeId, out: &mut Vec<String>) {
-    let aborted = |m: NodeId| doc.attr(m, "code") == Some("PROCESSING_ERROR");
+fn collect(doc: &Document, id: NodeId, out: &mut Vec<String>, keep_aborts: bool) {
+    let aborted = |m: NodeId| !keep_aborts && doc.attr(m, "code") == Some("PROCESSING_ERROR");
     let mut line = doc.local_name(id).to_string();
     match &*line {
         // Wer wann geprüft hat, unterscheidet sich zwangsläufig, ebenso die Darstellung in HTML.
@@ -31,7 +36,7 @@ fn collect(doc: &Document, id: NodeId, out: &mut Vec<String>) {
         "pdf" => {
             let text = doc.children(id).find(|&c| !doc.is_element(c)).map_or("", |c| doc.value(c));
             out.extend(pdf_statements(text));
-            return doc.child_elements(id).for_each(|c| collect(doc, c, out));
+            return doc.child_elements(id).for_each(|c| collect(doc, c, out, keep_aborts));
         }
         // Stürzt eine Prüfung ab, nennt Mustang die Java-Ausnahme, der Prüfkern Regel und Grund.
         "exception" => return out.push(format!("{line} type={}", doc.attr(id, "type").unwrap_or(""))),
@@ -61,7 +66,7 @@ fn collect(doc: &Document, id: NodeId, out: &mut Vec<String>) {
     }
     out.push(line);
     for c in children {
-        collect(doc, c, out);
+        collect(doc, c, out, keep_aborts);
     }
 }
 

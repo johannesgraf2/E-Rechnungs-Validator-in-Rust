@@ -1,0 +1,9 @@
+<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2"
+ xmlns:a="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"
+ xmlns:b="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
+ <b:CustomizationID>x</b:CustomizationID>
+ <a:InvoicePeriod>
+  <b:StartDate>2018-04-13</b:StartDate>
+  <b:EndDate>2018-04-13+14:01</b:EndDate>
+ </a:InvoicePeriod>
+</Invoice>
