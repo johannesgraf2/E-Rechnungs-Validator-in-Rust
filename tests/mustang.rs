@@ -188,6 +188,17 @@ fn unklare_pruefung_ist_kein_beleg_fuer_einen_verstoss() {
     assert_eq!(report.decision(), Decision::Review);
 }
 
+/// Das Element für Meldungen steht im Teil zur Rechnung und noch einmal am Ende, ohne Meldung gar nicht.
+#[test]
+fn bericht_ohne_meldungen() {
+    let elements = |content: &str| {
+        let (report, _) = check(&invoice("Invoice", "urn:cen.eu:en16931:2017", content));
+        report.xml().matches("<messages>").count()
+    };
+    assert_eq!(elements("<Name>Holz</Name>"), 0);
+    assert_eq!(elements("<Name> </Name>"), 2);
+}
+
 #[test]
 fn meldung_zu_fehlerhaftem_xml() {
     for (xml, want) in [
