@@ -14,20 +14,23 @@ Aufruf:
   pruefkern kosit --scenarios scenarios.xml [--html] [--output-dir ORDNER] RECHNUNG …
       Prüft Rechnungen nach einer Konfiguration des KoSIT-Validators und schreibt zu jeder den
       Prüfbericht RECHNUNG-report.xml, mit --html auch RECHNUNG-report.html.
-  pruefkern mustang --rules Mustang-CLI.jar [--output-dir ORDNER] RECHNUNG …
+  pruefkern mustang --rules Mustang-CLI.jar [--extract] [--output-dir ORDNER] RECHNUNG …
       Prüft XRechnung und ZUGFeRD/Factur-X mit den Regeldateien aus dem Programmarchiv von Mustang
       (oder einem Ordner, in den es entpackt ist) und schreibt zu jeder den Prüfbericht
-      RECHNUNG-report.xml. Rechnungen im PDF prüft er samt dem Format PDF/A-3.
+      RECHNUNG-report.xml. Rechnungen im PDF prüft er samt dem Format PDF/A-3; mit --extract
+      schreibt er die Rechnung aus dem PDF auch als RECHNUNG-invoice.xml.
   pruefkern --version
 
-Die Berichte stehen im Ordner hinter --output-dir, sonst im aktuellen, und ersetzen dort ältere.
+Die Dateien stehen im Ordner hinter --output-dir, sonst im aktuellen, und ersetzen dort ältere.
 Statt einer Rechnung geht auch ein Ordner; er steht für alle Rechnungen darin (.xml, bei mustang
 auch .pdf).
 Ergebnis: 0 = alle Rechnungen in Ordnung, 1 = mindestens eine nicht, 2 = Prüfung nicht möglich";
 
-/// Endungen der Berichte.
-const XML: &str = "-report.xml";
-const HTML: &str = "-report.html";
+/// Endung der Berichte.
+const REPORT: &str = "-report.xml";
+/// Was es auf Wunsch zusätzlich gibt: Angabe auf der Kommandozeile und Endung der Datei.
+const HTML: (&str, &str) = ("--html", "-report.html");
+const INVOICE: (&str, &str) = ("--extract", "-invoice.xml");
 
 /// Rückgabewerte des Programms.
 const GOOD: u8 = 0;
@@ -43,8 +46,10 @@ fn main() -> ExitCode {
             say(std::io::stdout(), &format!("pruefkern {}", env!("CARGO_PKG_VERSION")));
             Ok(GOOD)
         }
-        Some("kosit") => Job::new(&args[1..], "--scenarios", &["xml"]).and_then(|job| check_kosit(&job)),
-        Some("mustang") => Job::new(&args[1..], "--rules", &["xml", "pdf"]).and_then(|job| check_mustang(&job)),
+        Some("kosit") => Job::new(&args[1..], "--scenarios", HTML, &["xml"]).and_then(|job| check_kosit(&job)),
+        Some("mustang") => {
+            Job::new(&args[1..], "--rules", INVOICE, &["xml", "pdf"]).and_then(|job| check_mustang(&job))
+        }
         _ => Err(USAGE.into()),
     };
     ExitCode::from(code.unwrap_or_else(|e| {
@@ -68,7 +73,8 @@ fn check_kosit(job: &Job) -> Result<u8> {
     Ok(job.run(|name, bytes| {
         let report = validator.check(name, bytes)?;
         let verdict = if report.accepted() { "annehmen" } else { "zurückweisen" };
-        Ok(Checked { good: report.accepted(), verdict, xml: report.xml(), html: job.html.then(|| report.html()) })
+        let html = job.extra.map(|_| report.html().into());
+        Ok(Checked { good: report.accepted(), verdict, report: report.xml(), extra: html })
     }))
 }
 
@@ -78,7 +84,7 @@ fn check_mustang(job: &Job) -> Result<u8> {
     Ok(job.run(|name, bytes| {
         let report = validator.check(name, bytes)?;
         let verdict = if report.valid() { "gültig" } else { "ungültig" };
-        Ok(Checked { good: report.valid(), verdict, xml: report.xml(), html: None })
+        Ok(Checked { good: report.valid(), verdict, report: report.xml(), extra: report.invoice })
     }))
 }
 
@@ -86,30 +92,32 @@ fn check_mustang(job: &Job) -> Result<u8> {
 struct Checked {
     good: bool,
     verdict: &'static str,
-    xml: String,
-    html: Option<String>,
+    report: String,
+    /// Inhalt der zusätzlichen Datei.
+    extra: Option<Vec<u8>>,
 }
 
 /// Angaben auf der Kommandozeile.
 struct Job {
     rules: PathBuf,
     target: PathBuf,
-    html: bool,
+    /// Endung der zusätzlichen Datei, falls verlangt.
+    extra: Option<&'static str>,
     files: Vec<PathBuf>,
 }
 
 impl Job {
-    /// `rules` ist die Angabe, hinter der die Regeldateien stehen; `endings` sind die Endungen der
-    /// Rechnungen in einem Ordner.
-    fn new(args: &[OsString], rules: &str, endings: &[&str]) -> Result<Job> {
+    /// `rules` ist die Angabe, hinter der die Regeldateien stehen. `extra` ist die Angabe, mit der es
+    /// eine zusätzliche Datei gibt, und deren Endung; `endings` sind die der Rechnungen in einem Ordner.
+    fn new(args: &[OsString], rules: &str, extra: (&str, &'static str), endings: &[&str]) -> Result<Job> {
         let mut found = None;
-        let mut job = Job { rules: PathBuf::new(), target: ".".into(), html: false, files: Vec::new() };
+        let mut job = Job { rules: PathBuf::new(), target: ".".into(), extra: None, files: Vec::new() };
         let mut args = args.iter();
         while let Some(arg) = args.next() {
             match arg.to_str() {
                 Some(name) if name == rules => found = Some(PathBuf::from(args.next().ok_or(USAGE)?)),
                 Some("--output-dir") => job.target = args.next().ok_or(USAGE)?.into(),
-                Some("--html") if rules == "--scenarios" => job.html = true,
+                Some(name) if name == extra.0 => job.extra = Some(extra.1),
                 Some(other) if other.starts_with("--") => {
                     return Err(format!("Unbekannte Angabe {other}\n\n{USAGE}").into());
                 }
@@ -125,7 +133,7 @@ impl Job {
         Ok(job)
     }
 
-    /// Jede Rechnung braucht einen eigenen Bericht, und keiner darf eine Rechnung ersetzen.
+    /// Jede Rechnung braucht einen eigenen Bericht, und keine Ausgabe darf eine Rechnung ersetzen.
     fn check_reports(&self) -> Result<()> {
         let invoices: HashSet<PathBuf> =
             self.files.iter().filter_map(|file| std::fs::canonicalize(file).ok()).collect();
@@ -136,11 +144,11 @@ impl Job {
             if !names.insert(name.to_lowercase()) {
                 return Err(format!("Zwei Rechnungen heißen {name}. Ihre Berichte hätten denselben Namen.").into());
             }
-            for report in [XML, HTML].map(|ending| self.report(file, ending)) {
-                if std::fs::canonicalize(&report).is_ok_and(|report| invoices.contains(&report)) {
-                    let place = "Mit --output-dir lässt sich ein anderer Ordner für die Berichte angeben.";
+            for output in std::iter::once(REPORT).chain(self.extra).map(|ending| self.output(file, ending)) {
+                if std::fs::canonicalize(&output).is_ok_and(|output| invoices.contains(&output)) {
+                    let place = "Mit --output-dir lässt sich ein anderer Ordner angeben.";
                     return Err(
-                        format!("Der Bericht {} würde eine Rechnung ersetzen. {place}", report.display()).into()
+                        format!("Die Ausgabe {} würde eine Rechnung ersetzen. {place}", output.display()).into()
                     );
                 }
             }
@@ -148,13 +156,13 @@ impl Job {
         Ok(())
     }
 
-    fn report(&self, invoice: &Path, ending: &str) -> PathBuf {
+    fn output(&self, invoice: &Path, ending: &str) -> PathBuf {
         let mut name = invoice.file_stem().unwrap_or_default().to_os_string();
         name.push(ending);
         self.target.join(name)
     }
 
-    /// Prüft alle Rechnungen und schreibt die Berichte. Lässt sich eine nicht prüfen, geht es mit der
+    /// Prüft alle Rechnungen und schreibt die Ausgaben. Lässt sich eine nicht prüfen, geht es mit der
     /// nächsten weiter.
     fn run(&self, check: impl Fn(&str, &[u8]) -> Result<Checked>) -> u8 {
         let codes = self.files.iter().map(|file| match guarded(|| self.one(file, &check)) {
@@ -171,9 +179,10 @@ impl Job {
     fn one(&self, file: &Path, check: impl Fn(&str, &[u8]) -> Result<Checked>) -> Result<bool> {
         let name = file.file_name().unwrap_or_default().to_string_lossy();
         let checked = check(&name, &std::fs::read(file)?)?;
-        for (ending, content) in [(XML, Some(&checked.xml)), (HTML, checked.html.as_ref())] {
-            let (Some(content), report) = (content, self.report(file, ending)) else { continue };
-            std::fs::write(&report, content).map_err(|e| in_file(&report, &e))?;
+        let outputs = std::iter::once((REPORT, checked.report.into_bytes())).chain(self.extra.zip(checked.extra));
+        for (ending, content) in outputs {
+            let output = self.output(file, ending);
+            std::fs::write(&output, content).map_err(|e| in_file(&output, &e))?;
         }
         say(std::io::stdout(), &format!("{name}: {}", checked.verdict));
         Ok(checked.good)

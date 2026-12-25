@@ -2,7 +2,7 @@
 
 mod gemeinsam;
 
-use gemeinsam::rule_file;
+use gemeinsam::{rule_file, zugferd};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output, Stdio};
 
@@ -82,7 +82,7 @@ fn nimmt_aus_einem_ordner_alle_rechnungen() {
     let (rules, target, invoices) = (mustang_rules("ordner-regeln"), folder("ordner-berichte"), folder("ordner"));
     let xml = std::fs::read("tests/mustang/gruppen.xml").unwrap();
     std::fs::write(invoices.join("A.XML"), &xml).unwrap();
-    std::fs::write(invoices.join("b.pdf"), gemeinsam::zugferd::good().build()).unwrap();
+    std::fs::write(invoices.join("b.pdf"), zugferd::good().build()).unwrap();
     std::fs::write(invoices.join("lies mich.txt"), "Text").unwrap();
     let [rules, target, invoices] = [&rules, &target, &invoices].map(|path| path.to_str().unwrap());
     let output = run(&["mustang", "--rules", rules, "--output-dir", target, invoices]);
@@ -94,17 +94,49 @@ fn nimmt_aus_einem_ordner_alle_rechnungen() {
     assert!(report.contains("flavour=3b"), "{report}");
 }
 
+/// Die Rechnung aus einem PDF gibt es auf Wunsch als eigene Datei.
+#[test]
+fn schreibt_die_rechnung_aus_einem_pdf() {
+    let (rules, folder) = (mustang_rules("auszug-regeln"), folder("auszug"));
+    let path = |name: &str| folder.join(name).to_str().unwrap().to_string();
+    let xml = std::fs::read("tests/mustang/gruppen.xml").unwrap();
+    let nameless = zugferd::attach(zugferd::good(), 5, "anders.xml", &xml);
+    for (name, content) in
+        [("a.xml", &xml), ("b.pdf", &zugferd::good().build()), ("c.pdf", &nameless.build()), ("b-invoice.xml", &xml)]
+    {
+        std::fs::write(path(name), content).unwrap();
+    }
+    let check = |options: &[&str], target: &str, invoices: &[&str]| {
+        let paths: Vec<_> = [target].iter().chain(invoices).map(|name| path(name)).collect();
+        let mut args = vec!["mustang", "--rules", rules.to_str().unwrap(), "--output-dir"];
+        args.extend(paths.iter().map(String::as_str).chain(options.iter().copied()));
+        let output = run(&args);
+        (output.status.code(), String::from_utf8(output.stderr).unwrap())
+    };
+    assert_eq!(check(&["--extract"], "neu", &["a.xml", "b.pdf", "c.pdf"]), (Some(1), String::new()));
+    // Zu einer XML-Datei gibt es nichts zu holen, und im letzten PDF heißt der Anhang anders.
+    assert_eq!(files(&folder.join("neu")), ["a-report.xml", "b-invoice.xml", "b-report.xml", "c-report.xml"]);
+    assert!(std::fs::read(path("neu/b-invoice.xml")).unwrap() == xml);
+
+    // Auch diese Datei ersetzt keine Rechnung.
+    let both = ["b.pdf", "b-invoice.xml"];
+    let (code, error) = check(&["--extract"], ".", &both);
+    assert!(code == Some(2) && error.contains("würde eine Rechnung ersetzen"), "{error}");
+    assert_eq!(check(&[], ".", &both), (Some(0), String::new()));
+}
+
 #[test]
 fn ohne_ergebnis_ein_fehler() {
     let target = folder("fehler");
     let target = target.to_str().unwrap();
     let scenarios = "tests/regeln/scenarios.xml";
-    let cases: [(&[&str], &str); 10] = [
+    let cases: [(&[&str], &str); 11] = [
         (&[], "Aufruf:"),
         (&["unsinn"], "Aufruf:"),
         (&["kosit", "tests/kosit/gut.xml"], "Aufruf:"),
         (&["kosit", "--scenarios", scenarios], "Rechnungen fehlen"),
         (&["kosit", "--scenarios", scenarios, "--unsinn", "tests/kosit/gut.xml"], "Unbekannte Angabe --unsinn"),
+        (&["kosit", "--scenarios", scenarios, "--extract", "tests/kosit/gut.xml"], "Unbekannte Angabe --extract"),
         (&["kosit", "--scenarios", scenarios, "--output-dir", target, "fehlt.xml"], "fehlt.xml: "),
         (&["kosit", "--scenarios", "tests/regeln/fehlt.xml", "tests/kosit/gut.xml"], "fehlt.xml: "),
         (&["mustang", "tests/mustang/ubl.xml"], "Aufruf:"),

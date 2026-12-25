@@ -190,13 +190,17 @@ pub struct Report {
     pub pdf: Option<PdfPart>,
     /// Ergebnis zu den Rechnungsdaten; fehlt, wenn die Datei keine enthält.
     pub xml: Option<XmlPart>,
+    /// Die Rechnung aus einem PDF, Byte für Byte so, wie sie geprüft wurde. Ein anderes Programm findet
+    /// im selben PDF womöglich eine andere.
+    pub invoice: Option<Vec<u8>>,
     /// Meldungen zur Datei insgesamt.
     pub messages: Vec<Message>,
 }
 
 impl Report {
     pub(super) fn new(name: &str) -> Report {
-        Report { name: name.into(), time: Timestamp::now(), pdf: None, xml: None, messages: Vec::new() }
+        let (name, time) = (name.into(), Timestamp::now());
+        Report { name, time, pdf: None, xml: None, invoice: None, messages: Vec::new() }
     }
 
     /// Erfüllt die Rechnung alle Vorgaben? Hinweise und Warnungen ändern daran nichts.

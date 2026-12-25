@@ -163,7 +163,7 @@ Prüfkern als eigenen Prozess und begrenzt dessen Laufzeit und Speicher.
 
 ```
 pruefkern kosit --scenarios scenarios.xml [--html] [--output-dir ORDNER] RECHNUNG …
-pruefkern mustang --rules Mustang-CLI.jar [--output-dir ORDNER] RECHNUNG …
+pruefkern mustang --rules Mustang-CLI.jar [--extract] [--output-dir ORDNER] RECHNUNG …
 pruefkern --version
 ```
 
@@ -173,11 +173,15 @@ pruefkern --version
 | `--rules DATEI` | Programmarchiv von Mustang oder ein Ordner, in den es entpackt ist |
 | `--output-dir ORDNER` | Ordner für die Berichte; fehlt er, wird er angelegt. Ohne diese Angabe ist es der aktuelle. |
 | `--html` | schreibt den Bericht zusätzlich als HTML-Seite |
+| `--extract` | schreibt die Rechnung, die in einem PDF steckt, zusätzlich als eigene Datei |
 | `RECHNUNG` | Datei oder Ordner. Ein Ordner steht für alle `.xml` direkt darin, bei `mustang` auch für alle `.pdf`. |
 
 Zu `NAME.xml` oder `NAME.pdf` entsteht der Bericht `NAME-report.xml`, mit `--html` auch `NAME-report.html`. Ein
 älterer Bericht wird dabei ersetzt. Beide Prüfungen nennen ihn gleich und brauchen deshalb getrennte Ordner. Aus
 demselben Grund dürfen in einem Aufruf keine zwei Rechnungen gleich heißen, auch nicht `a.xml` und `A.pdf`.
+
+Mit `--extract` steht die Rechnung aus `NAME.pdf` in `NAME-invoice.xml`. Findet der Prüfkern keine, entsteht diese
+Datei nicht; eine ältere bleibt dann liegen.
 
 | Rückgabewert | Bedeutung |
 |---|---|
@@ -186,6 +190,14 @@ demselben Grund dürfen in einem Aufruf keine zwei Rechnungen gleich heißen, au
 | 2 | mindestens eine ließ sich nicht prüfen; der Grund steht auf der Fehlerausgabe |
 
 Lässt sich eine Rechnung nicht prüfen, geht es mit der nächsten weiter.
+
+### Die geprüfte Rechnung weiterverarbeiten
+
+Ein PDF kann so gebaut sein, dass verschiedene Programme darin verschiedene Rechnungen finden, etwa wenn zwei
+Anhänge denselben Namen tragen. Das Ergebnis gilt nur für die Rechnung, die der Prüfkern gefunden hat. Wer Rechnungen
+aus PDF-Dateien weiterverarbeitet, nimmt deshalb am besten genau diese: mit `--extract`, in Rust aus
+`report.invoice`. Wer sie selbst aus dem PDF liest, vergleicht beide; bis auf Leerzeilen am Ende müssen sie gleich
+sein.
 
 ## Als Bibliothek
 

@@ -6,6 +6,7 @@ use crate::pdf::{File, Object, Stream, latin1};
 use crate::pdfa::{self, Failure, Profile};
 use crate::xml::{Document, Kind};
 use crate::{Load, LoadError};
+use std::borrow::Cow;
 use std::collections::HashMap;
 use std::time::Instant;
 
@@ -68,7 +69,8 @@ impl Validator<'_> {
                 std::thread::scope(|scope| -> Load<()> {
                     let pdf = spawn(scope, || self.pdf_part(&file, &attachments, start))?;
                     let invoice = attachments.invoice.map(|stream| file.xml(stream, MAX_INVOICE)).transpose()?;
-                    report.xml = invoice.map(|data| self.embedded(&data)).transpose()?;
+                    report.xml = invoice.as_deref().map(|data| self.embedded(data)).transpose()?;
+                    report.invoice = invoice.map(Cow::into_owned);
                     report.pdf = Some(join(pdf)?);
                     Ok(())
                 })?;

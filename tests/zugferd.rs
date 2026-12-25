@@ -90,9 +90,14 @@ fn berichte_wie_mustang() {
         let lines = statements(report.xml().as_bytes()).unwrap();
         let summaries: Vec<_> = lines.iter().filter_map(|line| line.strip_prefix("summary status=")).collect();
         assert_eq!(report.valid(), summaries == ["valid", "valid"], "{name}");
+        assert_eq!(report.invoice.is_some(), report.xml.is_some(), "{name}");
         text += &format!("== {name}\n{}\n", lines.join("\n"));
     }
     compare("tests/mustang/pdf.txt", &text);
+    assert!(check("in Ordnung", &good().build()).invoice == Some(sample("gruppen")));
+    // Welche von zwei Rechnungen geprüft wurde, sieht man an der ausgegebenen.
+    let last = check("letzte von zwei Rechnungen zählt", &two("xrechnung.xml").build());
+    assert_eq!(last.invoice.as_deref(), Some(&b"<Name/>"[..]));
 }
 
 /// Hier weicht der Prüfkern ab: Er nennt den Grund, und er sucht nicht nach Resten einer Rechnung.
