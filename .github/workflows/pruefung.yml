@@ -25,6 +25,20 @@ jobs:
       - run: cargo +stable clippy --all-targets --locked -- -D warnings
       - run: cargo +stable test --locked
 
+  lean:
+    name: Entscheidungslogik in Lean und Rust
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1.8.0
+        with:
+          lake-package-directory: lean
+          auto-config: false
+          build: true
+          use-github-cache: false
+      - run: cargo +stable test --locked --lib decision::tests::abgleich_mit_lean -- --ignored --exact
+
   # Die älteste Rust-Version, die Cargo.toml verspricht
   mindestfassung:
     name: Älteste unterstützte Rust-Version

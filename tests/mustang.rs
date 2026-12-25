@@ -7,6 +7,7 @@ mod gemeinsam;
 
 use aussagen::statements;
 use gemeinsam::rule_file;
+use pruefkern::Decision;
 use pruefkern::mustang::{Message, Report, Severity, Validator};
 use std::io;
 use std::sync::Mutex;
@@ -163,6 +164,28 @@ fn abgebrochene_regeldatei_haelt_die_anderen_nicht_auf() {
     assert_eq!((severity, kind), (Severity::Exception, 22));
     assert!(text.starts_with("Die Prüfung brach ab: FORG0001: ") && text.contains("Regel R-4"), "{text}");
     assert!(!report.valid());
+    assert_eq!(report.decision(), Decision::Review, "Abbruch trotz vorherigem Fehler");
+}
+
+#[test]
+fn unklare_pruefung_ist_kein_beleg_fuer_einen_verstoss() {
+    let validator = Validator::new(rule_file);
+    for (name, expected) in [
+        ("gruppen", Decision::Accept),
+        ("ubl", Decision::Reject),
+        ("meldungen", Decision::Reject),
+        ("profil", Decision::Review),
+        ("wurzel", Decision::Review),
+        ("zugferd1", Decision::Review),
+        ("kaputt", Decision::Review),
+    ] {
+        let xml = std::fs::read(format!("tests/mustang/{name}.xml")).unwrap();
+        assert_eq!(validator.check(name, &xml).unwrap().decision(), expected, "{name}");
+    }
+    let xml = invoice("Invoice", &format!("{XRECHNUNG}_3.0<![CDATA[#other]]>"), "");
+    let report = validator.check("version.xml", &xml).unwrap();
+    assert!(!report.valid());
+    assert_eq!(report.decision(), Decision::Review);
 }
 
 #[test]

@@ -9,6 +9,7 @@
 //! gibt es statt eines Ergebnisses einen [`LoadError`].
 
 pub mod decimal;
+mod decision;
 pub mod font;
 pub mod kosit;
 mod library;
@@ -25,6 +26,8 @@ pub mod xmp;
 pub mod xpath;
 pub mod xsd;
 mod zip;
+
+pub use decision::Decision;
 
 /// Eine Datei fehlt oder enthält etwas, das der Prüfkern nicht kennt. Dann gibt es kein
 /// Prüfergebnis, statt eine Regel unbemerkt auszulassen.

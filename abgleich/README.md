@@ -26,6 +26,10 @@ Seite nennt die Ergebnisse, die Befehle zum Nachmachen und alle bekannten Unters
   Urteil ab, und es war immer dasselbe. Bei den übrigen fehlt es von mindestens einem der beiden.
 - In 1,9 Millionen Läufen mit zufällig beschädigten Dateien stürzte der Prüfkern kein einziges Mal ab.
 
+Ein [gesonderter Abgleich der Verarbeitungsempfehlung](entscheidung.md) untersucht an 1.851 Prüfungen,
+wann `report.decision()` eine Rechnung zur manuellen Prüfung gibt. Er erklärt auch die Unterschiede
+bei XML-Verarbeitungsanweisungen, Profilkennungen mit CDATA und Base64-Anhängen.
+
 ## Vorbereitung
 
 Nötig sind Rust, ein JDK ab Version 21 und die beiden Java-Werkzeuge. Was beim Vergleich entsteht, kommt nach

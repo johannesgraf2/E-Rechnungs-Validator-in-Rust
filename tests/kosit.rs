@@ -5,9 +5,9 @@
 mod aussagen;
 
 use aussagen::statements;
-use pruefkern::LoadError;
 use pruefkern::kosit::{Level, Place, Validator};
 use pruefkern::xml::Document;
+use pruefkern::{Decision, LoadError};
 use std::io;
 use std::sync::atomic::{AtomicBool, Ordering};
 
@@ -105,6 +105,44 @@ fn einstufung_und_abbruch() {
     let message = &report.steps()[1].messages[0];
     assert_eq!((message.id.as_str(), &message.place), ("val-sch.1.processing-error", &Place::Path("/".into())));
     assert!(message.text.contains("Cannot convert string \"viel\" to xs:decimal"), "{}", message.text);
+}
+
+#[test]
+fn automatische_entscheidung_braucht_ein_eindeutiges_ergebnis() {
+    let validator = validator();
+    for (name, expected) in [
+        ("gut", Decision::Accept),
+        ("fehler", Decision::Reject),
+        ("schema", Decision::Reject),
+        ("milde", Decision::Review),
+        ("abbruch", Decision::Review),
+        ("unbekannt", Decision::Review),
+        ("doppelt", Decision::Review),
+        ("kaputt", Decision::Review),
+    ] {
+        let report = validator.check(name, &invoice(name)).unwrap();
+        assert_eq!(report.decision(), expected, "{name}");
+    }
+
+    // Eine Warnung allein genügt im VARL-Bericht für valid=false.
+    let warning = String::from_utf8(invoice("gut")).unwrap().replace("R-1", "R 1");
+    let report = validator.check("warnung.xml", warning.as_bytes()).unwrap();
+    assert!(report.accepted() && !report.valid());
+    assert_eq!(report.decision(), Decision::Accept);
+
+    // Dieselbe Warnung darf auch nach einer Hochstufung nicht allein zur Ablehnung führen.
+    let strict = Validator::load("scenarios.xml", |name| {
+        if name != "scenarios.xml" {
+            return read(name);
+        }
+        let config = String::from_utf8(read(name)?).unwrap();
+        let level = "<customLevel level='error'>N-1</customLevel>";
+        Ok(config.replacen("</createReport>", &format!("{level}</createReport>"), 1).into())
+    })
+    .unwrap();
+    let report = strict.check("warnung.xml", warning.as_bytes()).unwrap();
+    assert!(!report.accepted());
+    assert_eq!(report.decision(), Decision::Review);
 }
 
 /// Von sehr vielen Meldungen steht nur ein Teil im Bericht. An Einstufung und Bewertung ändert das nichts.

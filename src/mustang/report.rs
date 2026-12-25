@@ -1,5 +1,6 @@
 //! Prüfbericht im Format von Mustang.
 
+use crate::decision::{Decision, Finding};
 use crate::pdfa;
 use crate::stamp::Timestamp;
 use crate::write::{Writer, XML_DECLARATION};
@@ -203,6 +204,23 @@ impl Report {
         self.pdf.as_ref().is_none_or(PdfPart::valid)
             && self.xml.as_ref().is_some_and(XmlPart::valid)
             && valid(&self.messages)
+    }
+
+    /// Zusätzliche Empfehlung für die Verarbeitung. Ausnahmen, unbekannte Profile oder
+    /// fehlende Regeltreffer erfordern eine manuelle Prüfung. Siehe auch [`Self::valid`].
+    pub fn decision(&self) -> Decision {
+        let xml = self.xml.iter().flat_map(|part| &part.messages);
+        let pdf = self.pdf.iter().flat_map(|part| &part.messages);
+        let messages = self.messages.iter().chain(xml).chain(pdf).map(|m| match m.severity {
+            Severity::Notice | Severity::Warning => Finding::Message { rule_error: false, blocking: false },
+            Severity::Exception => Finding::Uncertain,
+            // Unbekanntes Wurzelelement, Profil oder keine passende Regel.
+            Severity::Error if matches!(m.kind, 3 | 25 | 26) => Finding::Uncertain,
+            Severity::Error => Finding::Message { rule_error: true, blocking: true },
+        });
+        let violations =
+            self.pdf.iter().flat_map(|p| &p.violations).map(|_| Finding::Message { rule_error: true, blocking: true });
+        Decision::assess(self.xml.is_some(), messages.chain(violations))
     }
 
     /// Prüfbericht in XML.

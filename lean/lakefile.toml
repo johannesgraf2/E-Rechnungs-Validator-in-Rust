@@ -1,0 +1,8 @@
+name = "pruefkern"
+defaultTargets = ["Pruefkern"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "Pruefkern"

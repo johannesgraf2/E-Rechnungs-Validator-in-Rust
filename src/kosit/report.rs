@@ -4,6 +4,7 @@
 //! `xrechnung-report.xsl` der KoSIT.
 
 use super::{ABORTED, Level, Message, Place, Scenario, Step};
+use crate::decision::{Decision, Finding};
 use crate::stamp::{Timestamp, base64};
 use crate::write::{MAX_MESSAGES, MAX_TEXT, Writer, XML_DECLARATION};
 use crate::xml::{Document, Kind, NodeId, collapse, escape_text};
@@ -102,6 +103,20 @@ impl<'v> Report<'v> {
     /// Ist die Rechnung nach der Konfiguration anzunehmen?
     pub fn accepted(&self) -> bool {
         self.scenario.is_some() && self.messages().all(|m| m.custom_level != Level::Error)
+    }
+
+    /// Zusätzliche Empfehlung für die Verarbeitung. Eine manuelle Prüfung ist nötig, wenn
+    /// kein Szenario passt, eine Regel abbricht oder nur eine der beiden Einstufungen
+    /// eine Meldung als Fehler wertet. Siehe auch [`Self::accepted`].
+    pub fn decision(&self) -> Decision {
+        let findings = self.messages().map(|m| {
+            if m.code == ABORTED {
+                Finding::Uncertain
+            } else {
+                Finding::Message { rule_error: m.level == Level::Error, blocking: m.custom_level == Level::Error }
+            }
+        });
+        Decision::assess(self.scenario.is_some(), findings)
     }
 
     /// Prüfbericht in XML.

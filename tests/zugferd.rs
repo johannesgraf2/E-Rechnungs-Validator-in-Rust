@@ -8,11 +8,22 @@ mod gemeinsam;
 use aussagen::statements;
 use gemeinsam::zugferd::{CATALOG, METADATA, attach, good, metadata};
 use gemeinsam::{compare, keep, rule_file};
+use pruefkern::Decision;
 use pruefkern::mustang::{Report, Severity, Validator};
 
 fn check(name: &str, data: &[u8]) -> Report {
     keep(name, data);
     Validator::new(rule_file).check(&format!("{name}.pdf"), data).unwrap()
+}
+
+#[test]
+fn entscheidung_bezieht_pdf_und_eingebettete_rechnung_ein() {
+    let validator = Validator::new(rule_file);
+    let decision = |pdf: gemeinsam::Pdf| validator.check("test.pdf", &pdf.build()).unwrap().decision();
+    assert_eq!(decision(good()), Decision::Accept);
+    let broken = good().object(1, &CATALOG.replace("/AF [5 0 R]", "/Verstossgegenregeln /Beispiel"));
+    assert_eq!(decision(broken.clone()), Decision::Reject);
+    assert_eq!(decision(attach(broken, 5, "factur-x.xml", b"")), Decision::Review);
 }
 
 #[test]

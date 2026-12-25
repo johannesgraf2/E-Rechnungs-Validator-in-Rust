@@ -6,9 +6,10 @@
 > Documentation and messages are in German.
 
 Der Prüfkern stellt fest, ob eine E-Rechnung (XRechnung, ZUGFeRD, Factur-X) den Vorgaben entspricht. Er wendet
-dieselben offiziellen Regeldateien an wie die beiden verbreiteten Java-Werkzeuge und kommt zum selben Ergebnis.
-Er ist aber ein einzelnes, in Rust geschriebenes Programm, das ohne Java auskommt, und braucht je Rechnung rund eine
-Zehntelsekunde statt mehrerer Sekunden.
+dieselben offiziellen Regeldateien an wie die beiden verbreiteten Java-Werkzeuge. Wie gut die Ergebnisse
+übereinstimmen und wo sie abweichen, zeigt der [Abgleich](abgleich/README.md).
+Der Prüfkern ist ein einzelnes, in Rust geschriebenes Programm, das ohne Java auskommt, und braucht je Rechnung
+rund eine Zehntelsekunde statt mehrerer Sekunden.
 
 Es gibt zwei Prüfungen. Jede entspricht einem der Werkzeuge, und sie ergänzen sich:
 
@@ -105,7 +106,7 @@ Regeldateien je Aufruf nur einmal; für alle 122 PDF-Dateien zusammen braucht er
 - **Im Zweifel kein Urteil.** Enthält eine Regeldatei etwas, das der Prüfkern nicht kennt, oder kann er einen Teil
   der Rechnung nicht sicher lesen, lässt er das nicht stillschweigend aus. Statt eines Berichts gibt es dann eine
   Fehlermeldung mit dem Grund.
-- **Dasselbe Ergebnis wie das Vorbild.** Verglichen sind rund 40.000 Prüfberichte zu XML-Rechnungen und, für das
+- **Abgleich mit den Vorbildern.** Verglichen sind rund 40.000 Prüfberichte zu XML-Rechnungen und, für das
   Format PDF/A-3, die ganze Testsammlung von veraPDF. Die Zahlen und alle bekannten Unterschiede stehen in
   [abgleich/README.md](abgleich/README.md).
 - **Vorsichtig bei fremden Dateien.** Kein `unsafe` im eigenen Code, keine Netzzugriffe, keine DTD. Größe, Tiefe und
@@ -220,11 +221,39 @@ Threads. Die andere Prüfung steckt in `pruefkern::kosit::Validator`. Auch die T
 nutzen, z. B. `pruefkern::xsd` für XML Schema oder `pruefkern::pdfa` für PDF/A. Alles Weitere zeigt
 `cargo doc --no-deps --open`. Bis Version 1.0 kann sich die Schnittstelle noch ändern.
 
+### Wann eine Rechnung zur manuellen Prüfung geht
+
+Eine Rechnung kann eine Regel verletzen und nach der KoSIT-Konfiguration trotzdem zur Annahme empfohlen
+sein. Wer in solchen Fällen eine automatische Ablehnung vermeiden will, kann in beiden Rust-Berichten
+`report.decision()` auswerten. Im Beispiel oben steht die Entscheidung direkt nach `validator.check(...)?`
+zur Verfügung.
+
+```rust
+use pruefkern::Decision;
+
+let aktion = match report.decision() {
+    Decision::Accept => "weiterverarbeiten",
+    Decision::Reject => "zurückweisen",
+    Decision::Review => "manuell prüfen",
+};
+```
+
+Warnungen allein führen zur Weiterverarbeitung. Bricht eine Regel ab oder ist das Profil laut Bericht
+unbekannt, geht die Rechnung zur manuellen Prüfung. Das gilt auch, wenn die KoSIT-Konfiguration einen
+Fehler herabstuft oder eine Meldung zum Fehler hochstuft. Liefert `check` ein `Err`, gibt es keinen
+Bericht und damit keine Grundlage für eine automatische Ablehnung.
+
+Die Kommandozeile, die Berichte und die bisherigen Methoden `accepted()` und `valid()` bleiben unverändert.
+Das [Lean-Modell](lean/README.md) beschreibt, welche Eigenschaften der Empfehlung bewiesen sind.
+Beim [Abgleich mit 897 positiven Referenzurteilen](abgleich/entscheidung.md) empfahl die Methode
+876-mal die Weiterverarbeitung, 21-mal eine manuelle Prüfung und kein einziges Mal die Ablehnung.
+
 ## Aufbau des Quellcodes
 
 | Ort | Aufgabe |
 |---|---|
 | `src/main.rs` | Kommandozeile |
+| `src/decision.rs`, `lean/` | zusätzliche Empfehlung für die Verarbeitung und Beweise für die Entscheidungslogik |
 | `src/kosit/` | Prüfung wie beim KoSIT-Validator: Szenario erkennen, bewerten, Bericht schreiben |
 | `src/mustang/` | Prüfung wie bei Mustang: Profil erkennen, Beträge nachrechnen, PDF und Metadaten, Bericht schreiben |
 | `src/xml/`, `src/names.rs` | XML-Parser |
