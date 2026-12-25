@@ -61,14 +61,14 @@ genügt nicht zum Aussortieren. So fällt auf, wenn der Prüfkern eine Regel abb
 ## Was der erste Lauf zeigte
 
 Nach dem Aussortieren blieben 166 Unterschiede. Sie gingen auf drei Fehler im Prüfkern zurück, die seither
-behoben sind. Die Rundung war schon vorher bekannt. Die [damalige Liste](https://github.com/viz-johannes-graf/E-Rechnungs-Validator-in-Rust/blob/9f579ed1f42f4bf37c245d1f0e97d18dfbbaaebc/abgleich/mutationen/befunde.tsv)
+behoben sind. Die Rundung war schon vorher bekannt. Die [damalige Liste](https://github.com/viz-johannes-graf/E-Rechnungs-Validator-in-Rust/blob/b1e1b520e073fdcfde56003d2c41adb3f5a36897/abgleich/mutationen/befunde.tsv)
 nennt jeden einzeln.
 
 | Fehler | Was falsch war | Unterschiede |
 |---|---|---|
-| Negative Null, [Issue #9](https://github.com/viz-johannes-graf/E-Rechnungs-Validator-in-Rust/issues/9) | Rechnungen in CII mit einem Betrag wie `-0.00` nahm der Prüfkern an. Beide Java-Werkzeuge lehnen sie ab, z. B. nach BR-CO-14. | 18 falsche Annahmen in 10 Varianten, 4 andere Meldungen |
-| Zeitzone, [Issue #10](https://github.com/viz-johannes-graf/E-Rechnungs-Validator-in-Rust/issues/10) | Bei einem Datum mit `+14:01` brach er BR-29 und BR-30 ab. Mustang wertet sie aus. | 10 andere Meldungen |
-| Rundung, [Issue #3](https://github.com/viz-johannes-graf/E-Rechnungs-Validator-in-Rust/issues/3) | Bei Stückpreisen knapp neben einem halben Cent fehlte Warnung 10, kam zusätzlich oder nannte eine andere Summe. | 134 andere Meldungen |
+| Negative Null | Rechnungen in CII mit einem Betrag wie `-0.00` nahm der Prüfkern an. Beide Java-Werkzeuge lehnen sie ab, z. B. nach BR-CO-14. | 18 falsche Annahmen in 10 Varianten, 4 andere Meldungen |
+| Zeitzone | Bei einem Datum mit `+14:01` brach er BR-29 und BR-30 ab. Mustang wertet sie aus. | 10 andere Meldungen |
+| Rundung | Bei Stückpreisen knapp neben einem halben Cent fehlte Warnung 10, kam zusätzlich oder nannte eine andere Summe. | 134 andere Meldungen |
 
 - **Negative Null:** Vergleicht eine Regel einen Wert aus der Rechnung mit einer Zahl, steht −0 bei Saxon
   vor 0 (`UntypedNumericComparer`). Zwischen zwei Zahlen sind beide gleich. Auch das Runden eines negativen

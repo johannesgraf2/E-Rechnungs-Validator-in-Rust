@@ -77,7 +77,7 @@ def changes(xml):
             if amount == 0:
                 yield from replace("Null", ["-0", "-0.0", "-0.00", "+0"])
             if name == "PriceAmount" or (name == "ChargeAmount" and node.parent == "ram:NetPriceProductTradePrice"):
-                # Grenze aus Issue #3, jeweils einen Schritt unter einem halben Cent.
+                # Jeweils einen Schritt unter einem halben Cent. Dort rundete der Prüfkern früher anders als Mustang.
                 for sign in (-1, 1):
                     half = amount + sign * Decimal("0.005")
                     yield from replace("Preis", [half - Decimal("1e-18"), half - Decimal("1e-19")])

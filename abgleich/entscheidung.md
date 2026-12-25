@@ -9,8 +9,8 @@ positiven Referenzurteil eine Ablehnung empfiehlt.
 Der Prüfkern empfahl 876-mal die Weiterverarbeitung und 21-mal eine manuelle Prüfung.
 Diese 21 Fälle haben wir einzeln untersucht.
 
-**Nachtrag:** Die Zahlen zeigen den Prüfkern, bevor Issue #1 und #2 behoben waren. Seither weist er im
-KoSIT-Modus alle 20 Dateien mit einem Doppelpunkt im Namen einer Verarbeitungsanweisung zurück. Teilt ein
+**Nachtrag:** Die Zahlen zeigen einen früheren Stand des Prüfkerns. Inzwischen weist er im KoSIT-Modus
+alle 20 Dateien mit einem Doppelpunkt im Namen einer Verarbeitungsanweisung zurück. Teilt ein
 CDATA-Abschnitt die Profilkennung, gibt er im Mustang-Modus kein Ergebnis mehr und damit auch keine Empfehlung.
 
 ## Was gezählt wurde
@@ -86,8 +86,7 @@ geprüft. Nur die Schreibweise änderte sich.
 
 Java-Mustang gab die Profilkennung im ersten Bericht ohne den Zusatz aus. Der Rust-Prüfer
 las in beiden Schreibweisen den vollständigen Textwert. Ohne eindeutige Zuordnung zu einem
-Prüfprofil bleibt die Konformität offen. Die Abweichung ist in
-[Issue #2](https://github.com/viz-johannes-graf/E-Rechnungs-Validator-in-Rust/issues/2) beschrieben.
+Prüfprofil bleibt die Konformität offen. Wie der Prüfkern heute damit umgeht, steht im Nachtrag am Anfang.
 
 Insgesamt haben wir die 21 Eingaben, die 21 Kontrollkopien und die zusätzliche Schreibweise
 in beiden Modi mit Java und Rust geprüft. Alle 21 Kontrollkopien bestanden die Prüfungen.
@@ -98,10 +97,9 @@ Keiner der untersuchten Fälle belegt eine fälschliche Ablehnung einer konforme
 Die 27 Fälle in der Gegenrichtung verteilen sich auf drei Ursachen.
 
 - **20 XML-Dateien** enthielten einen Doppelpunkt im Namen einer XML-Verarbeitungsanweisung.
-  Java-KoSIT wies sie zurück, Rust nahm sie an. Siehe
-  [Issue #1](https://github.com/viz-johannes-graf/E-Rechnungs-Validator-in-Rust/issues/1).
+  Java-KoSIT wies sie zurück, Rust nahm sie an. Das ist behoben, siehe Nachtrag am Anfang.
 - **Vier XML-Dateien und ein PDF** enthielten CDATA in der Profilkennung. Die Prüfer wählten
-  unterschiedliche Regeln. Diese Fälle gehören ebenfalls zu Issue #2.
+  unterschiedliche Regeln, wie in der Tabelle oben.
 - **Zwei XML-Dateien** enthielten Leerraum in Base64-Daten. Java-Mustang meldete beim
   Nachrechnen eine Ausnahme. Beide Rust-Modi und Java-KoSIT akzeptierten die Dateien.
 
