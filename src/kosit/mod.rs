@@ -22,7 +22,7 @@ pub use report::Report;
 
 use crate::library::Library;
 use crate::stamp::{Timestamp, sha256};
-use crate::xml::Document;
+use crate::xml::{Document, Kind, XmlError};
 use crate::xpath::Query;
 use crate::{Load, LoadError, schematron, xsd};
 use std::collections::HashMap;
@@ -134,7 +134,7 @@ impl Validator<'_> {
     pub fn check(&self, name: &str, bytes: &[u8]) -> Load<Report<'_>> {
         let mut report = Report::new(&self.config, name, sha256(bytes), Timestamp::now());
         let mut xml = Step { id: "val-xml".into(), resource: None, messages: Vec::new() };
-        match Document::parse_indexed(bytes) {
+        match Document::parse_indexed(bytes).and_then(checked) {
             Err(e) if !e.malformed => return Err(LoadError(e.message)),
             Err(e) => xml.messages.push(Message {
                 id: "val-xml.1".into(),
@@ -200,6 +200,16 @@ impl Validator<'_> {
         }
         Ok(steps)
     }
+}
+
+/// Der KoSIT-Validator liest Rechnungen über Saxon. Dort darf der Name einer Verarbeitungsanweisung keinen
+/// Doppelpunkt enthalten, obwohl XML selbst das nicht verbietet.
+fn checked(doc: Document) -> Result<Document, XmlError> {
+    let wrong = |&id: &u32| doc.kind(id) == Kind::Pi && doc.local_name(id).contains(':');
+    let Some(id) = (0..doc.len()).find(wrong) else { return Ok(doc) };
+    let (line, column) = doc.start(id);
+    let message = format!("Invalid processing instruction name ({})", doc.local_name(id));
+    Err(XmlError { message, line, column, malformed: true })
 }
 
 impl Scenario {

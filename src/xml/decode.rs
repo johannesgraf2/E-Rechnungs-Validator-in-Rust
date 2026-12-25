@@ -48,10 +48,13 @@ pub fn decode(bytes: &[u8]) -> Result<Cow<'_, str>, XmlError> {
         _ => (None, bytes),
     };
     let wide = big_endian.map(|big_endian| utf16(rest, big_endian));
-    let plain = |wide: Option<(String, bool)>| match wide {
+    let plain = |wide: Option<(String, Option<usize>)>| match wide {
         None => utf8(rest),
-        Some((text, true)) => Ok(text.into()),
-        Some((_, false)) => Err(XmlError::malformed("Die Datei ist nicht gültig in UTF-16 kodiert.", (1, 1))),
+        Some((text, None)) => Ok(text.into()),
+        Some((text, Some(at))) => {
+            let place = position(text.as_bytes(), at);
+            Err(XmlError::malformed("Die Datei ist nicht gültig in UTF-16 kodiert.", place))
+        }
     };
     let Some(name) = declared_encoding(wide.as_ref().map_or(rest, |(text, _)| text.as_bytes())) else {
         return plain(wide);
@@ -115,16 +118,23 @@ fn utf8(bytes: &[u8]) -> Result<Cow<'_, str>, XmlError> {
     })
 }
 
-/// Text und ob er gültig ist. Ungültiges ist durch U+FFFD ersetzt.
-fn utf16(bytes: &[u8], big_endian: bool) -> (String, bool) {
+/// Der Text und die Stelle des ersten Fehlers darin. Ungültiges ist durch U+FFFD ersetzt.
+fn utf16(bytes: &[u8], big_endian: bool) -> (String, Option<usize>) {
     let (pairs, rest) = bytes.as_chunks::<2>();
     let unit = if big_endian { u16::from_be_bytes } else { u16::from_le_bytes };
-    let mut valid = rest.is_empty();
-    let text = char::decode_utf16(pairs.iter().map(|&pair| unit(pair))).map(|c| {
-        valid &= c.is_ok();
-        c.unwrap_or(char::REPLACEMENT_CHARACTER)
-    });
-    (text.collect(), valid)
+    let mut text = String::with_capacity(pairs.len());
+    let mut wrong = None;
+    for c in char::decode_utf16(pairs.iter().map(|&pair| unit(pair))) {
+        if c.is_err() {
+            wrong = wrong.or(Some(text.len()));
+        }
+        text.push(c.unwrap_or(char::REPLACEMENT_CHARACTER));
+    }
+    if !rest.is_empty() {
+        // Dem letzten Zeichen fehlt ein Byte.
+        wrong = wrong.or(Some(text.len()));
+    }
+    (text, wrong)
 }
 
 fn latin9(b: u8) -> char {
@@ -193,7 +203,7 @@ mod tests {
     #[test]
     fn falsche_kodierung() {
         let bom = |text: &str| wide(&format!("\u{feff}{text}"), u16::to_le_bytes);
-        let cases: [(&[u8], &str); 18] = [
+        let cases: [(&[u8], &str); 20] = [
             (b"<r>\n\xE4", "2:1 Expected byte 2 of 3-byte UTF-8 sequence."),
             (b"<r>\xE4</r>", "1:4 Invalid byte 2 of 3-byte UTF-8 sequence."),
             (b"<r>\xE2\x82</r>", "1:4 Invalid byte 3 of 3-byte UTF-8 sequence."),
@@ -220,8 +230,10 @@ mod tests {
                 "1:1 Die Deklaration nennt die Zeichenkodierung \"ISO-10646-UCS-2\", die Datei ist aber anders kodiert.",
             ),
             (&bom("<?xml version='1.0' encoding='1x'?><r/>"), "1:34 Invalid encoding name \"1x\"."),
-            (&bom("<r/>")[..9], "1:1 Die Datei ist nicht gültig in UTF-16 kodiert."),
+            (&bom("<r/>")[..9], "1:4 Die Datei ist nicht gültig in UTF-16 kodiert."),
+            (&bom("<r>ä\n</r>\n")[..21], "2:5 Die Datei ist nicht gültig in UTF-16 kodiert."),
             (b"\xFF\xFE\x3D\xD8", "1:1 Die Datei ist nicht gültig in UTF-16 kodiert."),
+            (b"\xFE\xFF\0<\0r\0>\0\n\xDC\0\xD8\0", "2:1 Die Datei ist nicht gültig in UTF-16 kodiert."),
             // Ohne BOM und Deklaration erkennt auch Xerces kein UTF-16.
             (b"<\0r\0/\0>\0", "1:2 The markup in the document preceding the root element must be well-formed."),
             (b"", "1:1 Premature end of file."),

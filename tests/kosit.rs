@@ -234,6 +234,58 @@ fn ohne_regeldatei_kein_ergebnis() {
     assert!(validator.check("gut.xml", &invoice("gut")).unwrap().accepted());
 }
 
+/// XML erlaubt den Doppelpunkt an dieser Stelle, der KoSIT-Validator nicht.
+#[test]
+fn verarbeitungsanweisung_mit_doppelpunkt() {
+    let validator = validator();
+    let good = String::from_utf8(invoice("gut")).unwrap();
+    for (from, to, place) in [
+        ("?>\n", "?>\n<?pi:bad data?>", (2, 1)),
+        ("R-1", "R-<?pi:bad data?>1", (3, 15)),
+        ("</r:rechnung>", "</r:rechnung>\n<?pi:bad?>", (8, 1)),
+        ("?>\n", "?>\n<?gut?><?:bad x?><?pi:bad?>", (2, 8)),
+    ] {
+        let xml = good.replacen(from, to, 1);
+        let report = validator.check("anweisung.xml", xml.as_bytes()).unwrap();
+        assert!(!report.accepted() && !report.valid(), "{xml}");
+        assert_eq!(report.decision(), Decision::Review);
+        let messages: Vec<_> = report.messages().map(|m| (&*m.id, &*m.text, &m.place)).collect();
+        let name = if to.contains("<?:bad") { ":bad" } else { "pi:bad" };
+        let text = format!("Invalid processing instruction name ({name})");
+        let place = Place::Position { line: place.0, column: place.1 };
+        assert_eq!(messages, [("val-xml.1", text.as_str(), &place)], "{xml}");
+        // Ohne Doppelpunkt stört eine Anweisung nicht.
+        let xml = xml.replace("pi:bad", "pi-bad").replace("<?:bad", "<?bad");
+        assert!(validator.check("anweisung.xml", xml.as_bytes()).unwrap().accepted(), "{xml}");
+    }
+}
+
+#[test]
+fn stelle_eines_fehlers_in_utf_16() {
+    let validator = validator();
+    let text = String::from_utf8(invoice("gut")).unwrap().replace("UTF-8", "UTF-16");
+    for unit in [u16::to_le_bytes, u16::to_be_bytes] {
+        let encode = |text: &str| text.encode_utf16().flat_map(unit).collect::<Vec<u8>>();
+        let whole = encode(&format!("\u{feff}{text}"));
+        assert!(validator.check("gut.xml", &whole).unwrap().accepted());
+        let mut cases = vec![(whole.iter().copied().chain([0]).collect::<Vec<u8>>(), (8, 1))];
+        for (value, place) in [("R-1", (3, 13)), ("DE<", (4, 11)), ("50</r:summe>", (6, 12))] {
+            // Die erste Hälfte eines Zeichens, zu der die zweite fehlt.
+            let at = 2 + encode(&text[..text.find(value).unwrap()]).len();
+            cases.push(([&whole[..at], &unit(0xD800), &whole[at..]].concat(), place));
+        }
+        for (xml, (line, column)) in cases {
+            let report = validator.check("wide.xml", &xml).unwrap();
+            let messages: Vec<_> = report.messages().map(|m| (&*m.text, &m.place)).collect();
+            let place = Place::Position { line, column };
+            assert_eq!(messages, [("Die Datei ist nicht gültig in UTF-16 kodiert.", &place)]);
+            assert!(!report.accepted());
+            assert!(report.xml().contains(&format!("lineNumber=\"{line}\" columnNumber=\"{column}\"")));
+            assert_html(&report.html(), &[&format!("Zeile: {line} Spalte: {column}")]);
+        }
+    }
+}
+
 /// Was der Parser nicht lesen kann, ist kein Fehler in der Rechnung.
 #[test]
 fn unlesbar_heisst_nicht_fehlerhaft() {
