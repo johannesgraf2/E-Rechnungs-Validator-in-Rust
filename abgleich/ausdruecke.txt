@@ -145,6 +145,10 @@ xs:date('2026-1-31')
 xs:date('20260131')
 xs:date('2026-01-31Z')
 xs:date('2026-01-31+01:00')
+xs:date('2026-01-31+14:01')
+xs:date('2026-01-31-14:59')
+xs:date('2026-01-31+14:60')
+xs:date('2026-01-31+15:00')
 xs:date('2026-13-01')
 xs:date('')
 '12' cast as xs:integer
@@ -248,12 +252,52 @@ xs:double('NaN') != xs:double('NaN')
 xs:date('2026-01-31') = xs:date('2026-01-31Z')
 xs:date('2026-01-31') < xs:date('2026-02-01')
 xs:date('2026-01-31+14:00') < xs:date('2026-01-31')
+xs:date('2026-01-31+14:59') < xs:date('2026-01-31')
+xs:date('2026-01-31-14:01') > xs:date('2026-01-31')
 xs:date('0000-12-31') < xs:date('0001-01-01')
 xs:date('-0001-12-31') < xs:date('0000-01-01')
 string(xs:date('-0004-02-29'))
 xs:date('-0001-02-29')
 xs:untypedAtomic('1') = 1
 xs:untypedAtomic('1') eq '1'
+0e0 = -0e0
+0 = -0e0
+xs:untypedAtomic('-0') = 0
+xs:untypedAtomic(' -0 ') = 0
+xs:untypedAtomic('-0') = 0.0
+xs:untypedAtomic('-0') = 0e0
+xs:untypedAtomic('-000000000000000') = 0
+xs:untypedAtomic('-0000000000000000') = 0
+xs:untypedAtomic('-0e0') = 0
+xs:untypedAtomic('-0.0') = 0
+xs:untypedAtomic('-0.0') != 0
+xs:untypedAtomic('-0.0') < 0
+xs:untypedAtomic('-0.0') >= 0
+xs:untypedAtomic('-0.0') = -0.0
+xs:untypedAtomic('-0.0') = -0e0
+xs:untypedAtomic('0') = -0e0
+xs:untypedAtomic('0') > -0e0
+-0e0 < xs:untypedAtomic('0')
+0 = xs:untypedAtomic('-0.0')
+0 > xs:untypedAtomic('-0.0')
+(0, 6) = (xs:untypedAtomic('-0.0'), xs:untypedAtomic('7'))
+(0, 6) = (xs:untypedAtomic('-0.0'), xs:untypedAtomic('6'))
+number(xs:untypedAtomic('-0.0')) = 0
+xs:decimal(xs:untypedAtomic('-0.0')) = 0
+xs:untypedAtomic('0') = round(xs:untypedAtomic('-0.001') * 100) div 100
+xs:untypedAtomic('0') = xs:decimal(round(xs:untypedAtomic('-0.001') * 100) div 100)
+xs:untypedAtomic('-0.0') = sum(())
+xs:untypedAtomic('0') = -(xs:untypedAtomic('1.5') - xs:untypedAtomic('1.5'))
+xs:untypedAtomic('NaN') = xs:double('NaN')
+xs:untypedAtomic('NaN') < 5
+xs:untypedAtomic('NaN') > 5
+5 < xs:untypedAtomic('NaN')
+xs:untypedAtomic('NaN') > xs:double('INF')
+xs:untypedAtomic('5') < xs:double('NaN')
+xs:untypedAtomic('5') != xs:double('NaN')
+xs:untypedAtomic('x') = 5
+xs:untypedAtomic('x') = xs:double('NaN')
+xs:untypedAtomic('x') != xs:double('NaN')
 
 # --- Wahrheitswerte ---
 true() and false()
