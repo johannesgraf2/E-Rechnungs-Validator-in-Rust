@@ -129,6 +129,8 @@ pub struct Document {
     by_name: Option<(Vec<u32>, Vec<NodeId>)>,
     /// Stellen der CDATA-Abschnitte in der Quelle.
     cdata: Vec<u32>,
+    /// Texte, die in der Quelle aus mehreren Stücken bestehen.
+    split: Vec<NodeId>,
 }
 
 impl Document {
@@ -143,9 +145,6 @@ impl Document {
 
     /// Parst bereits dekodierten Text.
     pub fn parse_str(text: String) -> Result<Document, XmlError> {
-        if text.len() > (u32::MAX / 4) as usize {
-            return Err(XmlError::unsupported("Die Datei ist zu groß."));
-        }
         Parser::new(text).run()
     }
 
@@ -169,6 +168,15 @@ impl Document {
     /// Wie [`Document::parse`], zusätzlich mit Verzeichnis der Elemente je Name (für `//name`).
     pub fn parse_indexed(bytes: &[u8]) -> Result<Document, XmlError> {
         let mut doc = Document::parse(bytes)?;
+        doc.build_index();
+        Ok(doc)
+    }
+
+    /// Wie [`Document::parse_indexed`], aber ohne Kommentare: Der Text davor und dahinter wird eins.
+    pub fn parse_without_comments(bytes: &[u8]) -> Result<Document, XmlError> {
+        let mut parser = Parser::new(decode(bytes)?.into_owned());
+        parser.skip_comments = true;
+        let mut doc = parser.run()?;
         doc.build_index();
         Ok(doc)
     }
@@ -338,6 +346,12 @@ impl Document {
     pub fn has_cdata(&self, id: NodeId) -> bool {
         let n = &self.nodes[id as usize];
         self.cdata.iter().any(|at| (n.open_end..n.close_end).contains(at))
+    }
+
+    /// Besteht dieser Text in der Quelle aus mehreren Stücken? Dazwischen liegt die Grenze eines CDATA-Abschnitts oder
+    /// ein überlesener Kommentar.
+    pub fn is_split(&self, id: NodeId) -> bool {
+        self.split.binary_search(&id).is_ok()
     }
 
     /// Zeichenwert nach XPath: bei Elementen aller Text darunter.
@@ -603,6 +617,40 @@ mod tests {
         assert_eq!(d.children(r).count(), 1);
         let only = Document::parse(b"<r><![CDATA[x]]></r>").unwrap();
         assert_eq!(only.string_value(0), "x");
+    }
+
+    /// Text, Zahl der Kinder und ob der erste Text geteilt ist.
+    #[test]
+    fn mit_und_ohne_kommentare() {
+        let read = |doc: Document| {
+            let r = doc.root_element();
+            let split = doc.children(r).find(|&c| doc.kind(c) == Kind::Text).is_some_and(|c| doc.is_split(c));
+            (doc.string_value(r).into_owned(), doc.children(r).count(), split)
+        };
+        for (content, text, with, without) in [
+            ("38<!--x-->0", "380", (3, false), (1, true)),
+            ("38<!--x--><!--y&-->0", "380", (4, false), (1, true)),
+            ("<!--x-->380<!--x-->", "380", (3, false), (1, false)),
+            ("<!--x--><![CDATA[380]]><!--x-->", "380", (3, false), (1, false)),
+            ("38<![CDATA[0]]>", "380", (1, true), (1, true)),
+            ("<![CDATA[]]>380", "380", (1, true), (1, true)),
+            ("3&#56;0", "380", (1, false), (1, false)),
+            ("38<?x y?>0<!--x-->", "380", (4, false), (3, false)),
+            (" <!--x--> <b/>\r\n<!--x-->\r\n", "  \n\n", (7, false), (3, true)),
+            ("<!--x-->", "", (1, false), (0, false)),
+        ] {
+            let xml = format!("<?xml version='1.0'?><!--a--><r>{content}</r><!--z-->");
+            assert_eq!(read(Document::parse(xml.as_bytes()).unwrap()), (text.into(), with.0, with.1), "{content}");
+            let doc = Document::parse_without_comments(xml.as_bytes()).unwrap();
+            assert!((0..doc.len()).all(|id| doc.kind(id) != Kind::Comment));
+            assert_eq!(doc.children(Document::ROOT).count(), 1);
+            assert_eq!(read(doc), (text.into(), without.0, without.1), "{content}");
+        }
+        for bad in ["<r>a<!--b--c--></r>", "<r>a<!--b", "<r><!--b--></r><!--", "<r>a<!--\u{1}--></r>", "<r>a<!--b-->"] {
+            let found = [Document::parse(bad.as_bytes()), Document::parse_without_comments(bad.as_bytes())];
+            let [Err(with), Err(without)] = found else { panic!("{bad}") };
+            assert_eq!(with, without, "{bad}");
+        }
     }
 
     #[test]

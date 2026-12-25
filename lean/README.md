@@ -51,8 +51,8 @@ Vergleich zur Empfehlung `Review`.
 
 Auch die Dezimalrechnung liegt vor der Entscheidung. Bei der Untersuchung trat in
 [`Decimal::div`](../src/decimal.rs) ein Überlauf auf. Für `Decimal::new(i128::MIN, 18)` geteilt
-durch `Decimal::from_int(-1)` mit 18 Nachkommastellen bricht die Funktion mit einer Panic ab.
-Der Grenzfall wurde isoliert reproduziert. Er gehört zu keinem der 21 Prüffälle und ist noch offen.
+durch `Decimal::from_int(-1)` mit 18 Nachkommastellen brach die Funktion mit einer Panic ab.
+Der Grenzfall gehörte zu keinem der 21 Prüffälle. Er ist behoben, ein Test in `decimal.rs` deckt ihn ab.
 
 ## Lokal prüfen
 

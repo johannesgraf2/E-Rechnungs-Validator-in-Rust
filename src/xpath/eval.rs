@@ -6,7 +6,7 @@ use super::ast::{
 use super::functions::Func;
 use super::parse::Names;
 use super::regex::{Flavor, compile};
-use super::value::{Item, Node, Res, Value, XError, compare, parse_double};
+use super::value::{Item, Node, Res, Value, XError, compare, parse_double, trim_xml};
 use crate::decimal::{DIVIDE_PRECISION, Decimal};
 use crate::xml::{Document, Kind, NONE, NodeId, collapse};
 use std::borrow::Cow;
@@ -1282,14 +1282,9 @@ fn holds(op: Cmp, order: Option<Ordering>) -> bool {
 }
 
 fn general_pair<'a>(op: Cmp, a: &Item<'a>, b: &Item<'a>) -> Res<bool> {
-    let number = |text: &str| {
-        parse_double(text)
-            .map(Item::Dbl)
-            .ok_or_else(|| XError::new("FORG0001", format!("Cannot convert string \"{text}\" to a double")))
-    };
     let order = match (a, b) {
-        (Item::Untyped(s), other) if other.is_numeric() => compare(&number(s)?, other)?,
-        (other, Item::Untyped(s)) if other.is_numeric() => compare(other, &number(s)?)?,
+        (Item::Untyped(s), other) if other.is_numeric() => compare_untyped(s, other)?,
+        (other, Item::Untyped(s)) if other.is_numeric() => compare_untyped(s, other)?.map(Ordering::reverse),
         (Item::Untyped(_), Item::Bool(_)) => compare(&a.clone().cast(Atomic::Boolean)?, b)?,
         (Item::Bool(_), Item::Untyped(_)) => compare(a, &b.clone().cast(Atomic::Boolean)?)?,
         (Item::Untyped(_), Item::Date(_)) => compare(&a.clone().cast(Atomic::Date)?, b)?,
@@ -1297,6 +1292,24 @@ fn general_pair<'a>(op: Cmp, a: &Item<'a>, b: &Item<'a>) -> Res<bool> {
         _ => compare(a, b)?,
     };
     Ok(holds(op, order))
+}
+
+/// Vergleicht einen Wert ohne Typ mit einer Zahl. Anders als XPath es vorsieht, steht −0 bei Saxon vor 0 und
+/// NaN hinter allen Zahlen. Ist die Zahl selbst NaN, liest er den Wert gar nicht erst.
+fn compare_untyped(text: &str, number: &Item<'_>) -> Res<Option<Ordering>> {
+    let other = number.number();
+    if other.is_nan() {
+        return Ok(None);
+    }
+    let value = parse_double(text)
+        .ok_or_else(|| XError::new("FORG0001", format!("Cannot convert string \"{text}\" to a double")))?;
+    if value.is_nan() {
+        return Ok(Some(Ordering::Greater));
+    }
+    // Zwei ganze Zahlen vergleicht er als solche, sofern der Text höchstens 15 Stellen hat. Dann gibt es kein −0.
+    let digits = trim_xml(text).trim_start_matches('-');
+    let whole = matches!(number, Item::Int(_)) && digits.len() <= 15 && digits.bytes().all(|b| b.is_ascii_digit());
+    Ok(Some(if whole { value + 0.0 } else { value }.total_cmp(&other)))
 }
 
 /// Wahrheitswert einer Folge (`fn:boolean`).

@@ -65,7 +65,10 @@ pub(super) struct Parser {
     pub(super) any_encoding: bool,
     /// Siehe [`Document::parse_rule_file`].
     pub(super) doctype_allowed: bool,
+    /// Siehe [`Document::parse_without_comments`].
+    pub(super) skip_comments: bool,
     cdata: Vec<u32>,
+    split: Vec<NodeId>,
 }
 
 impl Parser {
@@ -86,11 +89,16 @@ impl Parser {
             attributes: Vec::new(),
             any_encoding: false,
             doctype_allowed: false,
+            skip_comments: false,
             cdata: Vec::new(),
+            split: Vec::new(),
         }
     }
 
     pub(super) fn run(mut self) -> Res<Document> {
+        if self.text.len() > (u32::MAX / 4) as usize {
+            return Err(XmlError::unsupported("Die Datei ist zu groß."));
+        }
         self.push(Kind::Root, NONE, NONE, 0, Span::default(), NONE)?;
         if self.starts("<?xml") && self.bytes().get(5).copied().is_some_and(is_space) {
             self.declaration()?;
@@ -132,6 +140,7 @@ impl Parser {
             scopes: self.scopes,
             by_name: None,
             cdata: self.cdata,
+            split: self.split,
         })
     }
 
@@ -313,20 +322,28 @@ impl Parser {
         Ok(id)
     }
 
+    /// Überliest einen Kommentar und liefert die Stelle hinter seinem Text.
+    fn comment(&mut self) -> Res<usize> {
+        let to = self.find(self.pos + 4, "--");
+        if self.invalid < to {
+            return self.invalid_char("the comment");
+        }
+        if self.bytes().get(to + 2) != Some(&b'>') {
+            return self.expected(to + 2, "The string \"--\" is not permitted within comments.");
+        }
+        self.pos = to + 3;
+        Ok(to)
+    }
+
     /// Kommentar oder Verarbeitungsanweisung.
     fn misc(&mut self, parent: NodeId, prev: u32) -> Res<NodeId> {
         let start = self.pos;
         if self.starts("<!--") {
-            let from = start + 4;
-            let to = self.find(from, "--");
-            if self.invalid < to {
-                return self.invalid_char("the comment");
+            let to = self.comment()?;
+            if self.skip_comments {
+                return Ok(prev);
             }
-            if self.bytes().get(to + 2) != Some(&b'>') {
-                return self.expected(to + 2, "The string \"--\" is not permitted within comments.");
-            }
-            self.pos = to + 3;
-            let value = self.normalized(from, to, false)?;
+            let value = self.normalized(start + 4, to, false)?;
             return self.push(Kind::Comment, NONE, parent, start, value, prev);
         }
         let from = start + 2;
@@ -687,16 +704,24 @@ impl Parser {
 
     /// Text bis zum nächsten Tag; CDATA-Abschnitte und Zeichenverweise gehören dazu.
     fn text_node(&mut self, parent: NodeId, prev: u32) -> Res<NodeId> {
-        let start = self.pos;
+        let (mut start, mut pieces) = (self.pos, 0);
         // Erster Abschnitt, solange er wörtlich in der Quelle steht, sonst der gesammelte Text.
         let mut single = Span::default();
         let mut joined: Option<String> = None;
         loop {
             let tag = self.peek() == Some(b'<');
+            if tag && self.skip_comments && self.starts("<!--") {
+                self.comment()?;
+                if pieces == 0 {
+                    start = self.pos;
+                }
+                continue;
+            }
             let cdata = tag && self.starts("<![CDATA[");
             if tag && !cdata {
                 break;
             }
+            pieces += 1;
             let end = self.text.len();
             let from = if cdata { self.pos + 9 } else { self.pos };
             let to = if cdata {
@@ -740,7 +765,11 @@ impl Parser {
         if value.start == value.end {
             return Ok(NONE);
         }
-        self.push(Kind::Text, NONE, parent, start, value, prev)
+        let id = self.push(Kind::Text, NONE, parent, start, value, prev)?;
+        if pieces > 1 {
+            self.split.push(id);
+        }
+        Ok(id)
     }
 
     fn store(&mut self, value: &str) -> Span {

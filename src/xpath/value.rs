@@ -83,7 +83,8 @@ impl Date {
             [b'Z'] => Some(0),
             [sign @ (b'+' | b'-'), hm @ ..] if hm.len() == 5 && hm[2] == b':' => {
                 let (h, m) = (two(&hm[..2])?, two(&hm[3..])?);
-                if h > 14 || m > 59 || (h == 14 && m > 0) {
+                // Erlaubt sind nur 14 Stunden. Saxon prüft Stunden und Minuten aber einzeln und nimmt auch +14:59.
+                if h > 14 || m > 59 {
                     return None;
                 }
                 Some(if *sign == b'-' { -(h * 60 + m) } else { h * 60 + m })
@@ -425,7 +426,14 @@ impl<'a> Item<'a> {
             }
             Atomic::Decimal => Decimal::parse(t)?.map(Item::Dec).ok_or_else(|| cannot("string", text, "xs:decimal")),
             Atomic::Double => parse_double(t).map(Item::Dbl).ok_or_else(|| cannot("string", text, "xs:double")),
-            Atomic::Date => Date::parse(t).map(Item::Date).ok_or_else(|| cannot("string", text, "xs:date")),
+            Atomic::Date => match Date::parse(t) {
+                None => Err(cannot("string", text, "xs:date")),
+                // Saxon zählt die Tage mit 32 Bits und verrechnet sich bei Jahren in dieser Größe.
+                Some(date) if date.year.abs() > 5_000_000 => {
+                    Err(XError::new(XError::REFUSED, format!("Das Jahr im Datum {text} ist zu groß.")))
+                }
+                Some(date) => Ok(Item::Date(date)),
+            },
             Atomic::AnyUri => Ok(Item::Uri(self.into_text())),
             Atomic::Any | Atomic::String | Atomic::Untyped => unreachable!("oben behandelt"),
         }
@@ -519,9 +527,16 @@ mod tests {
         assert_eq!(date("2026-02-28").to_string(), "2026-02-28");
         assert_eq!(date("2026-02-28+01:00").to_string(), "2026-02-28+01:00");
         assert_eq!(date("2026-02-28Z").to_string(), "2026-02-28Z");
-        for bad in
-            ["2026-02-29", "2026-13-01", "20260228", "2026-2-8", "2026-02-28+15:00", "00000-01-01", "2026-02-28T"]
-        {
+        for bad in [
+            "2026-02-29",
+            "2026-13-01",
+            "20260228",
+            "2026-2-8",
+            "2026-02-28+15:00",
+            "2026-02-28+14:60",
+            "00000-01-01",
+            "2026-02-28T",
+        ] {
             assert_eq!(Date::parse(bad), None, "{bad}");
         }
         assert!(date("2024-02-29").minutes() < date("2024-03-01").minutes());
@@ -537,6 +552,8 @@ mod tests {
         assert_eq!(s("").cast(Atomic::Decimal).unwrap_err().code, "FORG0001");
         assert!(matches!(Item::Dbl(-2.7).cast(Atomic::Integer), Ok(Item::Int(d)) if d.to_string() == "-2"));
         assert_eq!(Item::Dbl(f64::NAN).cast(Atomic::Decimal).unwrap_err().code, "FOCA0002");
+        assert_eq!(s("2026-02-29").cast(Atomic::Date).unwrap_err().code, "FORG0001");
+        assert_eq!(s("6000000-01-01").cast(Atomic::Date).unwrap_err().code, XError::REFUSED);
         assert!(matches!(s("false").cast(Atomic::Boolean), Ok(Item::Bool(false))));
         assert!(compare(&Item::Bool(true), &Item::Dbl(1.0)).is_err());
     }

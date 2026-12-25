@@ -415,8 +415,12 @@ impl<'a> Run<'a> {
         });
     }
 
-    /// Platz eines Knotens unter den Geschwistern, die in der Fundstelle gleich heißen. Gezählt werden immer
-    /// alle Geschwister auf einmal: Bei vielen Fundstellen dauerte es sonst im Quadrat ihrer Zahl.
+    /// Platz eines Knotens unter den Geschwistern, die der Schritt in der Fundstelle meint. Die Vorlagen der
+    /// Übersetzer zählen teils nach dem geschriebenen Namen. Stehen dort zwei Präfixe für denselben Namensraum,
+    /// führt ihre Fundstelle zum falschen Element, diese nicht.
+    ///
+    /// Gezählt werden immer alle Geschwister auf einmal: Bei vielen Fundstellen dauerte es sonst im Quadrat ihrer
+    /// Zahl.
     fn place(&mut self, n: NodeId) -> u32 {
         let doc = self.doc;
         if self.places[n as usize] == 0
@@ -426,12 +430,11 @@ impl<'a> Run<'a> {
             // Nach dieser Eigenschaft zählt der Knoten selbst, nach der zweiten zählt er für andere mit.
             let keys = |n: NodeId| {
                 let (kind, ns, local) = (doc.kind(n), doc.namespace(n), doc.local_name(n));
-                let (by_raw, by_local) = ((kind, "", doc.raw_name(n)), (kind, "*", local));
+                let (exact, by_local) = ((kind, ns, local), (kind, "*", local));
                 match self.style {
-                    LocationStyle::Braced | LocationStyle::Wildcard => ((kind, ns, local), None),
-                    LocationStyle::Prefixed | LocationStyle::PrefixedNumbered => (by_raw, None),
-                    LocationStyle::LocalName if ns.is_empty() => (by_raw, Some(by_local)),
-                    LocationStyle::LocalName => (by_local, Some(by_raw)),
+                    LocationStyle::LocalName if ns.is_empty() => (exact, Some(by_local)),
+                    LocationStyle::LocalName => (by_local, None),
+                    _ => (exact, None),
                 }
             };
             for c in doc.children(parent) {
@@ -1073,6 +1076,7 @@ impl<'d> Loader<'d> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::xpath::Query;
     use std::time::{Duration, Instant};
 
     /// Fundstellen der Knoten unter dem Wurzelelement; mit `others` auch die von Text und Kommentaren.
@@ -1092,7 +1096,8 @@ mod tests {
         nodes.map(|id| run.location(id)).collect()
     }
 
-    /// Die Sollwerte stammen von Saxon mit den Vorlagen der Übersetzer; hier steht nur der letzte Schritt.
+    /// Die Sollwerte stammen von Saxon mit den Vorlagen der Übersetzer; hier steht nur der letzte Schritt. Wo die
+    /// Vorlagen nach dem geschriebenen Namen zählen (die unteren drei), sind sie berichtigt.
     #[test]
     fn fundstellen_neben_gleichnamigen_geschwistern() {
         let xml = "<a xmlns:p='urn:p' xmlns:q='urn:q'>eins<b/><p:b/><!--x--><q:b/><b xmlns='urn:p'/>zwei<b/><p:b/><c/>\
@@ -1112,15 +1117,38 @@ mod tests {
             ),
             (
                 LocationStyle::LocalName,
-                "b[1] *[local-name()='b'][2] *[local-name()='b'][3] *[local-name()='b'][4] b[3] \
+                "b[1] *[local-name()='b'][2] *[local-name()='b'][3] *[local-name()='b'][4] b[2] \
                  *[local-name()='b'][6] c *[local-name()='d'] *[local-name()='e'][1] e",
             ),
-            (LocationStyle::Prefixed, "b p:b q:b b[2] b[3] p:b[2] c d p:e e"),
-            (LocationStyle::PrefixedNumbered, "b[1] p:b[1] q:b[1] b[2] b[3] p:b[2] c[1] d[1] p:e[1] e[1]"),
+            (LocationStyle::Prefixed, "b p:b q:b b[2] b[2] p:b[3] c d p:e e"),
+            (LocationStyle::PrefixedNumbered, "b[1] p:b[1] q:b[1] b[2] b[2] p:b[3] c[1] d[1] p:e[1] e[1]"),
         ] {
             let found = locations(xml, style, style == LocationStyle::Braced);
             let steps: Vec<&str> = found.iter().map(|path| path.rsplit('/').next().unwrap()).collect();
             assert_eq!(steps.join(" "), want, "{style:?}");
+        }
+    }
+
+    /// Als XPath gelesen, führt die Fundstelle zum gemeinten Element, auch wenn zwei Präfixe für denselben
+    /// Namensraum stehen.
+    #[test]
+    fn fundstellen_fuehren_zum_element() {
+        let xml = "<u:a xmlns:u='urn:u' xmlns:c='urn:c' xmlns:alt='urn:c'><c:z/><alt:z/><u:z/><z/><c:z><alt:y/><c:y/></c:z>\
+                   <z/><alt:z/></u:a>";
+        let doc = Document::parse_indexed(xml.as_bytes()).unwrap();
+        let namespaces = [("u", "urn:u"), ("c", "urn:c"), ("alt", "urn:c")].map(|(p, uri)| (p.into(), uri.into()));
+        for style in [
+            LocationStyle::Wildcard,
+            LocationStyle::LocalName,
+            LocationStyle::Prefixed,
+            LocationStyle::PrefixedNumbered,
+        ] {
+            for (id, path) in (doc.root_element() + 1..).zip(locations(xml, style, false)) {
+                let found = Query::new(&path, &namespaces).unwrap().eval(&doc).unwrap().into_nodes("").unwrap();
+                assert_eq!(found[0].id, id, "{style:?} {path}");
+                // Beim jeweils ersten Element lässt diese Schreibweise die Nummer weg.
+                assert!(found.len() == 1 || style == LocationStyle::Prefixed, "{style:?} {path}");
+            }
         }
     }
 

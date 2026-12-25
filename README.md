@@ -304,8 +304,8 @@ Andere Projekte in Rust mit ähnlichem Ziel:
 
 ## Lizenz
 
-Apache-Lizenz 2.0, siehe [LICENSE](LICENSE), wie beim KoSIT-Validator und bei Mustang. Was auf fremder Arbeit
-beruht, nennt [NOTICE](NOTICE).
+Copyright 2026 Johannes Graf. Es gilt die Apache-Lizenz 2.0 wie beim KoSIT-Validator und bei Mustang, siehe
+[LICENSE](LICENSE). Was auf fremder Arbeit beruht, nennt [NOTICE](NOTICE).
 
 Die Regeldateien gehören nicht zu diesem Paket. Sie stehen unter den Lizenzen ihrer Herausgeber. Auch die
 Rust-Pakete, die der Prüfkern verwendet, haben eigene Lizenzen; alle vertragen sich mit der Apache-Lizenz. Eine

@@ -182,10 +182,41 @@ fn unklare_pruefung_ist_kein_beleg_fuer_einen_verstoss() {
         let xml = std::fs::read(format!("tests/mustang/{name}.xml")).unwrap();
         assert_eq!(validator.check(name, &xml).unwrap().decision(), expected, "{name}");
     }
-    let xml = invoice("Invoice", &format!("{XRECHNUNG}_3.0<![CDATA[#other]]>"), "");
+    let xml = invoice("Invoice", &format!("{XRECHNUNG}_3.0#other"), "");
     let report = validator.check("version.xml", &xml).unwrap();
     assert!(!report.valid());
     assert_eq!(report.decision(), Decision::Review);
+}
+
+/// Das Element für Meldungen steht im Teil zur Rechnung und noch einmal am Ende, ohne Meldung gar nicht.
+#[test]
+fn bericht_ohne_meldungen() {
+    let elements = |content: &str| {
+        let (report, _) = check(&invoice("Invoice", "urn:cen.eu:en16931:2017", content));
+        report.xml().matches("<messages>").count()
+    };
+    assert_eq!(elements("<Name>Holz</Name>"), 0);
+    assert_eq!(elements("<Name> </Name>"), 2);
+}
+
+#[test]
+fn meldung_zu_fehlerhaftem_xml() {
+    for (xml, want) in [
+        (
+            std::fs::read("tests/mustang/kaputt.xml").unwrap(),
+            "Zeile 4, Spalte 1: XML document structures must start and end within the same entity.",
+        ),
+        (
+            b"<?xml version='1.0'?>\n<Invoice a='1' a='2'/>".to_vec(),
+            "Zeile 2, Spalte 23: Attribute \"a\" was already specified for element \"Invoice\".",
+        ),
+        (b"Das ist weder das eine noch das andere.".to_vec(), "Zeile 1, Spalte 1: Content is not allowed in prolog."),
+    ] {
+        let report = check(&xml).0;
+        let text = format!("Die Datei ist kein PDF und auch kein fehlerfreies XML. {want}");
+        assert_eq!(messages(&report), [(Severity::Exception, 8, text.as_str())]);
+        assert!(!report.valid());
+    }
 }
 
 #[test]
@@ -211,6 +242,40 @@ fn nachrechnen_nur_mit_lesbaren_zahlen() {
     assert!(!warned(&xml.replace("10.005", "viel")));
 }
 
+/// Die Beträge hinter dem Gleichheitszeichen ergeben den davor. Gruppen und reine Angaben zählen nicht mit.
+#[test]
+fn nachrechnen_mit_unterpositionen() {
+    let xml = std::fs::read_to_string("tests/mustang/gruppen.xml").unwrap();
+    let texts = |xml: &str| -> Vec<String> {
+        let (report, _) = check(xml.as_bytes());
+        messages(&report).iter().filter(|m| m.1 == 10).map(|m| m.2.to_string()).collect()
+    };
+    let group = "Sub invoice line hierarchy mismatch: GROUP line 1 has total 99.00 but sum of child lines is 96.50";
+    assert_eq!(texts(&xml), [group]);
+    let xml = xml.replace(">99.00<", ">96.50<");
+    assert_eq!(texts(&xml), [""; 0]);
+    let sum = "Arithmetical issue:Payable total in XML is 101.00, but calculated total is 100.00 with tax basis 100.00 \
+               and with positions 96.50 = 96.50";
+    assert_eq!(texts(&xml.replace(">100.00</DuePayableAmount>", ">101.00</DuePayableAmount>")), [sum]);
+}
+
+/// Mustang entfernt Kommentare, bevor es die Regeln anwendet. `text()` findet deshalb einen Text, nicht zwei.
+#[test]
+fn kommentare_teilen_keinen_wert() {
+    let validator = Validator::new(|name| {
+        let file = String::from_utf8(rule_file(name)?).unwrap();
+        Ok(file.replace("matches(.,", "matches(text(),").into_bytes())
+    });
+    let kinds = |name: &str| -> Vec<Severity> {
+        let xml = invoice("Invoice", "urn:cen.eu:en16931:2017", &format!("<Name>{name}</Name>"));
+        messages(&validator.check("rechnung.xml", &xml).unwrap()).iter().map(|m| m.0).collect()
+    };
+    assert_eq!(kinds("Ho<!-- -->lz"), []);
+    assert_eq!(kinds("<!-- --><!-- -->-Ho<!-- --><!-- -->lz<!-- -->"), [Severity::Notice]);
+    // Eine Verarbeitungsanweisung trennt den Text dagegen auch dort; die Regel bricht ab.
+    assert_eq!(kinds("Ho<?x?>lz"), [Severity::Exception]);
+}
+
 #[test]
 fn ohne_verlaesslichen_befund_kein_ergebnis() {
     let failed = |validator: &Validator, xml: &[u8]| validator.check("rechnung.xml", xml).unwrap_err().to_string();
@@ -219,6 +284,14 @@ fn ohne_verlaesslichen_befund_kein_ergebnis() {
     assert_eq!(failed(&validator, order), "Bestellungen (Order-X) werden nicht unterstützt.");
     let encoding = b"<?xml version='1.0' encoding='EBCDIC-CP-DE'?><Invoice xmlns='urn:beispiel:rechnung'/>";
     assert!(failed(&validator, encoding).contains("EBCDIC-CP-DE"));
+
+    // Mustang läse hier „…xrech“ und „…xrechnung_3.0“ und wählte danach die Regeln.
+    for (root, profile) in [(CII, "xrech<![CDATA[nung]]>_3.0"), ("Invoice", "xrechnung_3.0<![CDATA[#other]]>")] {
+        let split = invoice(root, &format!("urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:{profile}"), "");
+        assert_eq!(failed(&validator, &split), "CDATA oder ein Kommentar teilt die Kennung des Profils (BT-24).");
+        let whole = format!("<![CDATA[{XRECHNUNG}_3.0]]>");
+        assert!(validator.check("ganz.xml", &invoice(root, &whole, "")).unwrap().valid());
+    }
 
     let xml = invoice("Invoice", "urn:cen.eu:en16931:2017", "");
     let missing =

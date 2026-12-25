@@ -9,6 +9,10 @@ positiven Referenzurteil eine Ablehnung empfiehlt.
 Der Prüfkern empfahl 876-mal die Weiterverarbeitung und 21-mal eine manuelle Prüfung.
 Diese 21 Fälle haben wir einzeln untersucht.
 
+**Nachtrag:** Die Zahlen zeigen den Prüfkern, bevor Issue #1 und #2 behoben waren. Seither weist er im
+KoSIT-Modus alle 20 Dateien mit einem Doppelpunkt im Namen einer Verarbeitungsanweisung zurück. Teilt ein
+CDATA-Abschnitt die Profilkennung, gibt er im Mustang-Modus kein Ergebnis mehr und damit auch keine Empfehlung.
+
 ## Was gezählt wurde
 
 Eine Prüfung ist ein Paar aus Datei und Prüfmodus. Die 878 XML-Dateien liefen jeweils durch

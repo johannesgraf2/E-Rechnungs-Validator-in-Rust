@@ -256,8 +256,10 @@ impl Decimal {
         if let (Small(a), Small(b)) = (&self.mantissa, &other.mantissa)
             && let Some(p) = pow10(shift)
             && let Some(numerator) = a.checked_mul(p)
+            // Der kleinste Wert durch -1 passt nicht in 128 Bits.
+            && let Some(q) = numerator.checked_div(*b)
         {
-            let (q, r) = (numerator / b, numerator % b);
+            let r = numerator % b;
             let up = r.unsigned_abs() > b.unsigned_abs() - r.unsigned_abs();
             let step = if (numerator < 0) != (*b < 0) { -1 } else { 1 };
             return Some(Decimal::new(if up { q + step } else { q }, scale));
@@ -270,6 +272,18 @@ impl Decimal {
             q += if (numerator.sign() == Sign::Minus) == (b.sign() == Sign::Minus) { 1 } else { -1 };
         }
         Some(Decimal::from_big(q, scale))
+    }
+
+    /// Division auf genau so viele Nachkommastellen, die Hälfte weg von der Null gerundet
+    /// (`RoundingMode.HALF_UP`).
+    pub fn div_half_up(&self, other: &Decimal, digits: u32) -> Option<Decimal> {
+        if other.is_zero() {
+            return None;
+        }
+        let numerator = self.abs().mantissa.big() * big_pow10(digits + other.scale);
+        let denominator = other.abs().mantissa.big() * big_pow10(self.scale);
+        let rounded = Decimal::from_big((numerator * 2 + &denominator) / (denominator * 2), digits);
+        Some(if self.is_negative() == other.is_negative() { rounded } else { rounded.neg() })
     }
 
     /// Ganzzahlige Division, zur Null hin abgeschnitten.
@@ -441,6 +455,25 @@ mod tests {
         assert_eq!(d("7.5").rem(&d("2")).unwrap(), d("1.5"));
     }
 
+    /// Sollwerte aus `BigDecimal.divide(…, 18, HALF_UP)`.
+    #[test]
+    fn genau_teilen_und_aufrunden() {
+        for (a, b, digits, want) in [
+            ("1", "3", 18, "0.333333333333333333"),
+            ("2", "3", 18, "0.666666666666666667"),
+            ("0.0049999999999999999", "1", 18, "0.005"),
+            ("0.0000000000000000005", "1", 18, "0.000000000000000001"),
+            ("0.0000000000000000004999", "1", 18, "0"),
+            ("-0.0000000000000000005", "1", 18, "-0.000000000000000001"),
+            ("1", "-0.8", 0, "-1"),
+            ("-3", "-2", 0, "2"),
+            ("170141183460469231731687303715884105727", "0.5", 2, "340282366920938463463374607431768211454"),
+        ] {
+            assert_eq!(d(a).div_half_up(&d(b), digits), Some(d(want)), "{a} / {b}");
+        }
+        assert_eq!(d("1").div_half_up(&Decimal::ZERO, 18), None);
+    }
+
     #[test]
     fn grosse_zahlen() {
         let a = d("99999999999999999999999999999999999999");
@@ -453,6 +486,8 @@ mod tests {
         );
         assert_eq!(square.sub(&square), Decimal::ZERO);
         assert!(square > a && a.neg() > square.neg());
+        let smallest = Decimal::new(i128::MIN, DIVIDE_PRECISION);
+        assert_eq!(smallest.div(&d("-1"), DIVIDE_PRECISION), Some(smallest.neg()));
     }
 
     #[test]

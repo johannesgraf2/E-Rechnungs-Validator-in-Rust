@@ -233,7 +233,10 @@ impl Report {
         if let Some(part) = &self.xml {
             part.write(&mut w);
         }
-        messages(&mut w, &self.messages);
+        // Mustang schreibt dieses Element auch leer, aber nur, wenn es zur Rechnung eine Meldung gibt.
+        if !self.messages.is_empty() || self.xml.as_ref().is_some_and(|part| !part.messages.is_empty()) {
+            messages(&mut w, &self.messages);
+        }
         summary(&mut w, self.valid());
         w.close();
         w.finish()
