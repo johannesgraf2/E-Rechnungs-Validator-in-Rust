@@ -189,7 +189,7 @@ Das Paket steht noch nicht auf crates.io. Bis dahin bindet man es über die Adre
 
 ```toml
 [dependencies]
-erechnung-pruefkern = { git = "https://github.com/viz-johannes-graf/E-Rechnungspr-fung-in-Rust" }
+erechnung-pruefkern = { git = "https://github.com/viz-johannes-graf/E-Rechnungs-Validator-in-Rust" }
 ```
 
 Im Code heißt es kurz `pruefkern`:
