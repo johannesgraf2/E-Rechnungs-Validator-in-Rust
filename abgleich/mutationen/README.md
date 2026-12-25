@@ -1,10 +1,12 @@
 # Mutationstest mit KoSIT und Mustang
 
-**Zehn von 10.668 Varianten nimmt der Prüfkern an, obwohl das Java-Vorbild sie ablehnt.**
-Alle zehn betreffen negative Null in CII. Acht davon fallen in beiden Prüfungen auf.
-Nach Abzug der [bereits beschriebenen Unterschiede](../README.md#prüfberichte) gibt es keine
-fälschliche Ablehnung und keinen Fall ohne Prüfergebnis. Die Stichprobe enthält absichtlich
-viele Grenzfälle. Aus ihr lässt sich keine Fehlerquote für den Rechnungseingang ableiten.
+**In allen 10.668 Varianten urteilt der Prüfkern wie der KoSIT-Validator. Von Mustang weicht er in 13
+Fällen ab: Dort bricht Mustang eine Regel ab und hält die Rechnung trotzdem für gültig.** Auch bei den
+Meldungen bleiben nur die [bereits beschriebenen Unterschiede](../README.md#prüfberichte).
+
+Der erste Lauf zeigte drei Fehler im Prüfkern. [Sie sind behoben.](#was-der-erste-lauf-zeigte)
+Die Stichprobe enthält absichtlich viele Grenzfälle. Aus ihr lässt sich keine Fehlerquote für den
+Rechnungseingang ableiten.
 
 ## Wiederholen
 
@@ -17,6 +19,8 @@ python -B abgleich/mutationen/lauf.py
 Der Befehl baut den Prüfkern und das Beispiel `berichte`. Er lädt fünf Dateien nach
 `target/abgleich` und prüft bei jedem Lauf die [festen SHA-256-Prüfsummen](lauf.py).
 Jeder Lauf bekommt dort einen eigenen Ordner `mutation-…`. Etwa 2 GB Platz vorsehen.
+Unter Windows darf der Pfad zum Repo höchstens etwa 110 Zeichen lang sein, sonst werden einzelne
+Dateinamen zu lang.
 Alle Rechnungen sind öffentliche Testdateien oder erfundene Beispiele.
 
 - KoSIT-Validator 1.6.3 und `pruefkern kosit` verwenden XRechnung 3.0.2 vom 31.08.2026.
@@ -34,15 +38,14 @@ Alle Rechnungen sind öffentliche Testdateien oder erfundene Beispiele.
 
 Jede Zeile zählt alle 10.668 Varianten. FP bedeutet, dass nur der Prüfkern ablehnt,
 FN, dass nur Java ablehnt. „Meldungen“ zählt ausschließlich abweichende Befunde bei gleichem Urteil.
-Die [Liste aller 166 verbliebenen Vergleiche](befunde.tsv) umfasst 156 verschiedene Varianten.
-Eine Zeile nennt jeweils die zusätzlichen Meldungen der beiden Seiten.
+Aussortiert sind die bereits beschriebenen Unterschiede.
 
 | Vergleich | Gleich | FP | FN | Meldungen | Kein Ergebnis | Aussortiert |
 |---|---:|---:|---:|---:|---:|---:|
-| KoSIT gesamt | 10.579 | 0 | 10 | 79 | 0 | 0 |
-| KoSIT bereinigt | 10.579 | 0 | 10 | 2 | 0 | 77 |
-| Mustang gesamt | 9.260 | 13 | 8 | 1.387 | 0 | 0 |
-| Mustang bereinigt | 9.260 | 0 | 8 | 146 | 0 | 1.254 |
+| KoSIT gesamt | 10.591 | 0 | 0 | 77 | 0 | 0 |
+| KoSIT bereinigt | 10.591 | 0 | 0 | 0 | 0 | 77 |
+| Mustang gesamt | 9.414 | 13 | 0 | 1.241 | 0 | 0 |
+| Mustang bereinigt | 9.414 | 0 | 0 | 0 | 0 | 1.254 |
 
 Die [Berichtsauswertung](../../examples/berichte.rs) vergleicht die KoSIT-Empfehlung
 (`accept` oder `reject`) und bei Mustang die `summary`-Urteile. Bei PDF müssen beide Teile gültig sein.
@@ -53,44 +56,28 @@ Meldungen zählen. Reihenfolge, Laufzeit und Darstellung bleiben außen vor.
 Die [Filter](auswertung.py) erkennen 77 KoSIT-Regelabbrüche. Bei Mustang entfallen 890 Fälle auf
 abgebrochene Regeln, darunter sämtliche 13 FP. Weitere 75 betreffen Java-Ausnahmen, 285 die
 Klammern im Attribut `criterion` und vier den Wortlaut bei leerem Profil. Eine Ausnahme 22 allein
-genügt nicht zum Aussortieren. So bleiben die erfolgreich ausgewerteten Java-Datumsregeln sichtbar.
+genügt nicht zum Aussortieren. So fällt auf, wenn der Prüfkern eine Regel abbricht, die Java auswertet.
 
-## Was nach dem Aussortieren bleibt
+## Was der erste Lauf zeigte
 
-### Negative Null im XPath-Vergleich · [Issue #9](https://github.com/viz-johannes-graf/E-Rechnungs-Validator-in-Rust/issues/9)
+Nach dem Aussortieren blieben 166 Unterschiede. Sie gingen auf drei Fehler im Prüfkern zurück, die seither
+behoben sind. Die Rundung war schon vorher bekannt. Die [damalige Liste](https://github.com/viz-johannes-graf/E-Rechnungs-Validator-in-Rust/blob/9f579ed1f42f4bf37c245d1f0e97d18dfbbaaebc/abgleich/mutationen/befunde.tsv)
+nennt jeden einzeln.
 
-| Variante | Einzige Änderung | Zusätzliche Java-Regel | Auswirkung |
-|---|---|---|---|
-| `cii04-405…407` | `CalculatedAmount` auf `-0`, `-0.0` oder `-0.00` | BR-CO-14, bei Nachkommastellen auch BR-O-09 | 3 FN je Prüfer |
-| `cii04-409…411` | `TaxTotalAmount` auf dieselben Werte | BR-CO-14 | 3 FN je Prüfer |
-| `pdf-714/715` | `ChargeTotalAmount` auf `-0.0` oder `-0.00` | BR-CO-12 | 2 FN bei KoSIT |
-| `pdf-718/719` | `AllowanceTotalAmount` auf `-0.0` oder `-0.00` | BR-CO-11 | 2 FN je Prüfer |
-| `cii04-020/311` | `CalculatedAmount` auf `-0.0049` oder `-0.005` | BR-CO-14 | 2 andere Meldungen je Prüfer |
+| Fehler | Was falsch war | Unterschiede |
+|---|---|---|
+| Negative Null, [Issue #9](https://github.com/viz-johannes-graf/E-Rechnungs-Validator-in-Rust/issues/9) | Rechnungen in CII mit einem Betrag wie `-0.00` nahm der Prüfkern an. Beide Java-Werkzeuge lehnen sie ab, z. B. nach BR-CO-14. | 18 falsche Annahmen in 10 Varianten, 4 andere Meldungen |
+| Zeitzone, [Issue #10](https://github.com/viz-johannes-graf/E-Rechnungs-Validator-in-Rust/issues/10) | Bei einem Datum mit `+14:01` brach er BR-29 und BR-30 ab. Mustang wertet sie aus. | 10 andere Meldungen |
+| Rundung, [Issue #3](https://github.com/viz-johannes-graf/E-Rechnungs-Validator-in-Rust/issues/3) | Bei Stückpreisen knapp neben einem halben Cent fehlte Warnung 10, kam zusätzlich oder nannte eine andere Summe. | 134 andere Meldungen |
 
-Im [kleinen CII-Beispiel](beispiele/null.xml) genügt `0` statt `-0.0` für vier positive Urteile.
-Bei `-0.0` unterscheiden sich die allgemeinen XPath-Vergleiche mit untypisierten
-XML-Werten. Saxons `UntypedNumericComparer` unterscheidet im Gleitkommazweig die Vorzeichen der Null.
-Der [Prüfkern](../../src/xpath/eval.rs) konvertiert den Text in `f64` und [vergleicht](../../src/xpath/value.rs)
-beide Nullen als gleich. Auch das Runden eines negativen Betrags kann `-0` liefern.
-Die vier Fälle aus PDFs bleiben als reines XML mit dem jeweiligen Summenfeld nachvollziehbar.
-
-### Zeitzone bei Rechnungszeiträumen · [Issue #10](https://github.com/viz-johannes-graf/E-Rechnungs-Validator-in-Rust/issues/10)
-
-Zehn UBL-Rechnungen mit `+14:01` scheitern bei beiden Schema-Prüfern. In Mustang führt Saxon
-`xs:date` trotzdem aus. [Date::parse](../../src/xpath/value.rs) verwirft den Wert bereits bei der
-Konvertierung. Der Prüfkern meldet Ausnahme 22 bei BR-29 im Kopf (achtmal) oder BR-30 an der
-Position (zweimal). Bei `ubl14-295` meldet nur Java zusätzlich BR-29. Das [kleine Beispiel](beispiele/zeitraum.xml)
-enthält nur die erforderlichen Elemente für diesen Unterschied. Das Kürzen erzeugt weitere
-Pflichtfeldfehler. Bei `+14:00` stimmen die Meldungen überein.
-
-### Rundung des Positionsbetrags · [bereits als Issue #3 erfasst](https://github.com/viz-johannes-graf/E-Rechnungs-Validator-in-Rust/issues/3)
-
-Von 170 Preisänderungen mit 18 Nachkommastellen zeigt keine einen Unterschied. Bei 19 Stellen
-weichen die Meldungen in 134 von 170 Fällen ab (66 UBL, 66 CII, zwei PDF). 55-mal warnt nur
-Java, 55-mal nur Rust und 24-mal nennen beide unterschiedliche Summen in Warnung 10. Alle Urteile
-stimmen überein. Mustangs `LineCalculator` rundet bei der Division auf 18 Stellen mit `HALF_UP`,
-dann auf Cent. [Decimal::div](../../src/decimal.rs) kann bei der [Nachrechnung](../../src/mustang/arithmetic.rs)
-mehr als 18 Nachkommastellen behalten. Die drei Beispiele `klein-preis*.xml` zeigen alle drei Fälle.
+- **Negative Null:** Vergleicht eine Regel einen Wert aus der Rechnung mit einer Zahl, steht −0 bei Saxon
+  vor 0 (`UntypedNumericComparer`). Zwischen zwei Zahlen sind beide gleich. Auch das Runden eines negativen
+  Betrags kann −0 ergeben. Im [kleinen CII-Beispiel](beispiele/null.xml) genügt `0` statt `-0.0`, damit
+  alle vier Prüfungen die Rechnung annehmen.
+- **Zeitzone:** Die Schema-Prüfer lehnen `+14:01` ab, Saxon liest es trotzdem als Datum, bis `+14:59`. Das
+  [kleine Beispiel](beispiele/zeitraum.xml) enthält nur, was dafür nötig ist, deshalb fehlen ihm Pflichtfelder.
+- **Rundung:** Mustang rundet einen Positionsbetrag erst auf 18 Nachkommastellen, dann auf Cent. Bei
+  Stückpreisen mit 18 Stellen gab es deshalb keinen Unterschied, bei 19 Stellen in 134 von 170 Fällen.
 
 ## Stichprobe und Dateien
 
@@ -110,7 +97,8 @@ die Länge, die Größenangabe und die Querverweise an den geänderten Anhang an
 - `eingaben.jsonl` enthält je Variante die Kennung, die Änderung mit Bytepositionen und den XML-Hash.
 - `xml/`, `anhang/` und `pdf/` enthalten die Eingaben, `kosit/`, `mustang/`, `rust-k/` und `rust-m/` die Berichte.
 - `ergebnis.md` zeigt die Anzahlen. `abweichungen.jsonl` enthält alle Differenzen samt Filtergrund
-  und `befunde.tsv` die verbleibenden Fälle. Die Zahl in Klammern bei Warnung 10 ist der errechnete Zahlbetrag.
+  und `befunde.tsv` die verbleibenden Fälle, zurzeit also nur die Überschrift. Die Zahl in Klammern bei
+  Warnung 10 ist der errechnete Zahlbetrag.
 - `xml/klein-*.xml` und `beispiele.tsv` enthalten die verkleinerten Fälle und ihre Ergebnisse.
-  Die [Ableitungen](lauf.py) teilen sich zwei erfundene XML-Vorlagen. Bei der Verkleinerung blieben
-  die abweichende Regel und bei den FN auch die unterschiedlichen Urteile erhalten.
+  Die [Ableitungen](lauf.py) teilen sich zwei erfundene XML-Vorlagen. Jeder verkleinerte Fall zeigte vor der
+  Korrektur noch denselben Fehler wie die ganze Rechnung.
