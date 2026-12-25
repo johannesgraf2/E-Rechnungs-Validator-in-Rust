@@ -1,4 +1,5 @@
 Prüfkern für E-Rechnungen
+Copyright 2026 Johannes Graf
 
 Die Fehlertexte zur XML-Prüfung und zu XML Schema folgen dem Wortlaut von Apache Xerces, damit
 sich die Ergebnisse mit denen der Java-Werkzeuge vergleichen lassen:
