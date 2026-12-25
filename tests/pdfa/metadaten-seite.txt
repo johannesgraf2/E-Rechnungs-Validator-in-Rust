@@ -1,0 +1,62 @@
+== Dokument erklärt, Seite benutzt
+root
+ indirectObjects[2](3 0)
+  directObject[0]
+   metadata[0](5 0 obj PDMetadata)
+    XMPPackage[0] XMPPackage +isSerializationValid actualEncoding="UTF-8"
+     Properties[0](http://beispiel/ - b:Zahl) XMPProperty -isPredefinedInXMP2005 +isDefinedInMainPackage -isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="Integer"
+     Properties[1](http://beispiel/ - b:Rand) XMPProperty -isPredefinedInXMP2005 +isDefinedInMainPackage -isDefinedInCurrentPackage -isValueTypeCorrect predefinedType="Mass"
+     Properties[2](http://ns.adobe.com/xap/1.0/ - xmp:Label) XMPProperty +isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="text"
+     Properties[3](http://fremd/ - q:unbekannt) XMPProperty -isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage
+     Properties[4](http://www.aiim.org/pdfa/ns/id/ - pdfaid:part) XMPProperty +isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="integer"
+ document[0]
+  metadata[0](4 0 obj PDMetadata)
+   XMPPackage[0] MainXMPPackage -containsPDFAIdentification +isSerializationValid actualEncoding="UTF-8"
+    Properties[2](http://purl.org/dc/elements/1.1/ - dc:format) XMPProperty +isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="mimetype"
+== Seite erklärt selbst
+root
+ indirectObjects[2](3 0)
+  directObject[0]
+   metadata[0](5 0 obj PDMetadata)
+    XMPPackage[0] XMPPackage +isSerializationValid actualEncoding="UTF-8"
+     Properties[0](http://beispiel/ - b:Zahl) XMPProperty -isPredefinedInXMP2005 -isDefinedInMainPackage +isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="Integer"
+     Properties[1](http://beispiel/ - b:Rand) XMPProperty -isPredefinedInXMP2005 -isDefinedInMainPackage +isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="Mass"
+     Properties[2](http://purl.org/dc/elements/1.1/ - dc:format) XMPProperty +isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="mimetype"
+== Seite erklärt, was die Metadaten des Dokuments benutzen
+root
+ indirectObjects[2](3 0)
+  directObject[0]
+   metadata[0](5 0 obj PDMetadata)
+    XMPPackage[0] XMPPackage +isSerializationValid actualEncoding="UTF-8"
+     Properties[0](http://beispiel/ - b:Zahl) XMPProperty -isPredefinedInXMP2005 -isDefinedInMainPackage +isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="Integer"
+     Properties[1](http://beispiel/ - b:Rand) XMPProperty -isPredefinedInXMP2005 -isDefinedInMainPackage +isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="Mass"
+     Properties[2](http://purl.org/dc/elements/1.1/ - dc:format) XMPProperty +isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="mimetype"
+ document[0]
+  metadata[0](4 0 obj PDMetadata)
+   XMPPackage[0] MainXMPPackage +containsPDFAIdentification +isSerializationValid actualEncoding="UTF-8"
+    PDFAIdentification[0] PDFAIdentification part=2 partPrefix="pdfaid"
+    Properties[2](http://ns.adobe.com/xap/1.0/ - xmp:Label) XMPProperty +isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="text"
+    Properties[3](http://fremd/ - q:unbekannt) XMPProperty -isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage
+    Properties[4](http://www.aiim.org/pdfa/ns/id/ - pdfaid:part) XMPProperty +isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="integer"
+== Metadaten des Dokuments kaputt
+root
+ indirectObjects[2](3 0)
+  directObject[0]
+   metadata[0](5 0 obj PDMetadata)
+    XMPPackage[0] XMPPackage -isSerializationValid
+ document[0]
+  metadata[0](4 0 obj PDMetadata)
+   XMPPackage[0] MainXMPPackage -containsPDFAIdentification -isSerializationValid
+== Metadaten der Seite kaputt
+root
+ indirectObjects[2](3 0)
+  directObject[0]
+   metadata[0](5 0 obj PDMetadata)
+    XMPPackage[0] XMPPackage -isSerializationValid
+ document[0]
+  metadata[0](4 0 obj PDMetadata)
+   XMPPackage[0] MainXMPPackage -containsPDFAIdentification +isSerializationValid actualEncoding="UTF-8"
+    Properties[0](http://beispiel/ - b:Zahl) XMPProperty -isPredefinedInXMP2005 +isDefinedInMainPackage +isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="Integer"
+    Properties[1](http://beispiel/ - b:Rand) XMPProperty -isPredefinedInXMP2005 +isDefinedInMainPackage +isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="Mass"
+    Properties[2](http://purl.org/dc/elements/1.1/ - dc:format) XMPProperty +isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="mimetype"
+== nicht als Metadaten gekennzeichnet

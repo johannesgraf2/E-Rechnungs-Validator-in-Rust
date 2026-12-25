@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Kleines Prüfprofil für die Tests, aufgebaut wie die Profile von veraPDF für PDF/A-3. -->
+<profile xmlns="http://www.verapdf.org/ValidationProfile" flavour="PDFA_3_B">
+  <details creator="Prüfkern" created="2026-12-25T00:00:00Z">
+    <name>Beispiel</name>
+    <description>Je Besonderheit eine Regel</description>
+  </details>
+  <hash/>
+  <rules>
+    <rule object="Op_q_gsave">
+      <id specification="ISO_19005_3" clause="1.1" testNumber="1"/>
+      <description>Der Grafikzustand steckt
+        höchstens 28-mal ineinander</description>
+      <test>nestingLevel &lt;= 28</test>
+      <error>
+        <message>Tiefe %1 statt höchstens 28</message>
+        <arguments>
+          <argument>nestingLevel</argument>
+        </arguments>
+      </error>
+      <references/>
+    </rule>
+    <rule object="CosFileSpecification" deferred="true">
+      <id specification="ISO_19005_3" clause="1.1" testNumber="2"/>
+      <description>Auf jede eingebettete Datei verweist ein Eintrag AF</description>
+      <test>isAssociatedFile == true</test>
+      <error>
+        <message>Kein Eintrag AF</message>
+        <arguments/>
+      </error>
+      <references/>
+    </rule>
+    <rule object="CosBBox">
+      <id specification="ISO_19005_3" clause="1.2" testNumber="1"/>
+      <description>Nur die ersten beiden Seiten haben einen Rahmen</description>
+      <test>seiten &lt;= 2</test>
+      <error>
+        <message>Rahmen auf Seite %1: %2 x %3</message>
+        <arguments>
+          <argument>seiten</argument>
+          <argument>right - left</argument>
+          <argument>top - bottom</argument>
+        </arguments>
+      </error>
+      <references/>
+    </rule>
+    <rule object="CosName">
+      <id specification="ISO_19005_3" clause="1.2" testNumber="2"/>
+      <description>Namen sind höchstens 14 Zeichen lang; das gilt auch für besondere Namen wie die von Farben</description>
+      <test>internalRepresentation.length() &lt;= 14</test>
+      <error>
+        <message>Der Name %1 ist zu lang</message>
+        <arguments>
+          <argument>internalRepresentation</argument>
+        </arguments>
+      </error>
+      <references/>
+    </rule>
+  </rules>
+  <variables>
+    <variable name="seiten" object="PDPage">
+      <defaultValue>0</defaultValue>
+      <value>seiten + 1</value>
+    </variable>
+  </variables>
+</profile>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Schema zu den Beispielen in diesem Ordner -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="urn:beispiel:rechnung"
+           targetNamespace="urn:beispiel:rechnung" elementFormDefault="qualified">
+  <xs:element name="CrossIndustryInvoice" type="Rechnung"/>
+  <xs:element name="CrossIndustryDocument" type="Rechnung"/>
+  <xs:element name="Invoice" type="Rechnung"/>
+  <xs:complexType name="Rechnung">
+    <xs:sequence>
+      <xs:any processContents="lax" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="TypeCode" type="xs:integer"/>
+</xs:schema>

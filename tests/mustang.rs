@@ -1,0 +1,212 @@
+//! Prüft Beispiele wie mit Mustang, aber nach kleinen eigenen Regeldateien. Die Sollwerte
+//! (`mustang/*.txt`) stammen von Mustang 2.26.0 mit denselben Dateien, siehe `abgleich/README.md`.
+
+#[path = "../examples/gemeinsam/aussagen.rs"]
+mod aussagen;
+mod gemeinsam;
+
+use aussagen::statements;
+use gemeinsam::rule_file;
+use pruefkern::mustang::{Message, Report, Severity, Validator};
+use std::io;
+use std::sync::Mutex;
+
+const CII: &str = "CrossIndustryInvoice";
+const XRECHNUNG: &str = "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung";
+
+#[test]
+fn berichte_wie_mustang() {
+    let validator = Validator::new(rule_file);
+    for name in ["meldungen", "gruppen", "ubl", "zugferd1", "profil", "wurzel", "kaputt", "winzig"] {
+        let file = format!("{name}.xml");
+        let report = validator.check(&file, &std::fs::read(format!("tests/mustang/{file}")).unwrap()).unwrap();
+        let have = statements(report.xml().as_bytes()).unwrap();
+        let want = std::fs::read_to_string(format!("tests/mustang/{name}.txt")).unwrap();
+        assert_eq!(have, want.lines().collect::<Vec<_>>(), "{name}");
+        assert_eq!(report.valid(), want.ends_with("summary status=valid\n"), "{name}");
+    }
+}
+
+/// Rechnung mit diesem Profil und weiteren Elementen; `Name` löst eine Regel aus.
+fn invoice(root: &str, profile: &str, content: &str) -> Vec<u8> {
+    let id = if root == "Invoice" { "CustomizationID" } else { "ID" };
+    let profile = format!("<{id}>{profile}</{id}>");
+    let context = "GuidelineSpecifiedDocumentContextParameter";
+    let profile = if root == "Invoice" { profile } else { format!("<{context}>{profile}</{context}>") };
+    format!("<{root} xmlns='urn:beispiel:rechnung'>{profile}<TypeCode>380</TypeCode>{content}</{root}>").into()
+}
+
+/// Prüft und nennt dazu die Regeldateien, die dafür gelesen wurden.
+fn check(xml: &[u8]) -> (Report, Vec<String>) {
+    let files = Mutex::new(Vec::new());
+    let log = |name: &str| {
+        files.lock().unwrap().push(name.to_string());
+        rule_file(name)
+    };
+    let report = Validator::new(log).check("rechnung.xml", xml).unwrap();
+    let mut files = files.into_inner().unwrap();
+    files.sort();
+    (report, files)
+}
+
+fn messages(report: &Report) -> Vec<(Severity, u8, &str)> {
+    let xml = report.xml.iter().flat_map(|part| &part.messages);
+    xml.chain(&report.messages).map(|m| (m.severity, m.kind, m.text.as_str())).collect()
+}
+
+#[test]
+fn profil_bestimmt_die_regeldateien() {
+    const EN16931: &str = "urn:cen.eu:en16931:2017";
+    let cases: [(&str, &str, &[&str]); 13] = [
+        (CII, "urn:factur-x.eu:1p0:minimum", &["ZF_250/MINIMUM/FACTUR-X_MINIMUM.xsd", "ZF_250/FACTUR-X_MINIMUM.xslt"]),
+        (CII, "urn:zugferd.de:2p0:basicwl", &["ZF_250/BASIC-WL/FACTUR-X_BASICWL.xsd", "ZF_250/FACTUR-X_BASIC-WL.xslt"]),
+        (
+            CII,
+            "urn:cen.eu:en16931:2017#compliant#urn:factur-x.eu:1p0:basic",
+            &["ZF_250/BASIC/FACTUR-X_BASIC.xsd", "ZF_250/FACTUR-X_BASIC.xslt"],
+        ),
+        (CII, EN16931, &["ZF_250/EN16931/FACTUR-X_EN16931.xsd", "ZF_250/FACTUR-X_EN16931.xslt"]),
+        (
+            CII,
+            "urn:cen.eu:en16931:2017#conformant#urn:factur-x.eu:1p0:extended",
+            &["ZF_250/EXTENDED/FACTUR-X_EXTENDED.xsd", "ZF_250/FACTUR-X_EXTENDED.xslt"],
+        ),
+        (
+            CII,
+            "xrechnung_3.0",
+            &[
+                "ZF_250/EN16931/FACTUR-X_EN16931.xsd",
+                "XR_30/XRechnung-CII-validation.xslt",
+                "en16931schematron/EN16931-CII-validation.xslt",
+            ],
+        ),
+        (
+            CII,
+            "xrechnung_2.2",
+            &[
+                "ZF_250/EN16931/FACTUR-X_EN16931.xsd",
+                "XR_22/XRechnung-CII-validation.xslt",
+                "en16931schematron/EN16931-CII-validation.xslt",
+            ],
+        ),
+        (CII, "unsinn", &[]),
+        ("Invoice", EN16931, &["UBL_21/maindoc/UBL-Invoice-2.1.xsd", "en16931schematron/EN16931-UBL-validation.xslt"]),
+        (
+            "Invoice",
+            "xrechnung_3.0",
+            &[
+                "UBL_21/maindoc/UBL-Invoice-2.1.xsd",
+                "XR_30/XRechnung-UBL-validation.xslt",
+                "en16931schematron/EN16931-UBL-validation.xslt",
+            ],
+        ),
+        (
+            "Invoice",
+            "xrechnung_9.9",
+            &["UBL_21/maindoc/UBL-Invoice-2.1.xsd", "en16931schematron/EN16931-UBL-validation.xslt"],
+        ),
+        (
+            "CrossIndustryDocument",
+            "urn:ferd:CrossIndustryDocument:invoice:1p0:comfort",
+            &["ZF_10/ZUGFeRD1p0.xsd", "ZUGFeRD_1p0.xslt"],
+        ),
+        ("CrossIndustryDocument", "unsinn", &["ZF_10/ZUGFeRD1p0.xsd", "ZUGFeRD_1p0.xslt"]),
+    ];
+    for (root, profile, files) in cases {
+        let full = profile.replace("xrechnung", XRECHNUNG);
+        let (report, have) = check(&invoice(root, &full, ""));
+        let folder = |file: &str| if file.ends_with(".xsd") { "schema" } else { "xslt" };
+        let want: Vec<String> = files.iter().map(|file| format!("{}/{file}", folder(file))).collect();
+        assert_eq!(have, want, "{root} {profile}");
+        assert_eq!(report.xml.as_ref().unwrap().profile, full);
+
+        let unmatched = (root == "CrossIndustryDocument").then_some("No rules matched, XML too minimal?");
+        let unsupported = match (root, profile) {
+            (_, "unsinn") => Some("Unsupported profile type unsinn"),
+            ("Invoice", "xrechnung_9.9") => Some("Unsupported XR version"),
+            _ => None,
+        };
+        let texts: Vec<&str> = messages(&report).iter().map(|m| m.2).collect();
+        assert_eq!(texts, unsupported.into_iter().chain(unmatched).collect::<Vec<_>>(), "{root} {profile}");
+        assert_eq!(report.valid(), texts.is_empty());
+    }
+}
+
+#[test]
+fn franzoesische_regeln_nur_innerhalb_frankreichs() {
+    let party = |name: &str, country: &str| {
+        format!("<{name}><PostalTradeAddress><CountryID>{country}</CountryID></PostalTradeAddress></{name}>")
+    };
+    let french = |seller: &str, buyer: &str, profile: &str| {
+        let parties = party("SellerTradeParty", seller) + &party("BuyerTradeParty", buyer);
+        let agreement = format!("<ApplicableHeaderTradeAgreement>{parties}</ApplicableHeaderTradeAgreement>");
+        check(&invoice(CII, profile, &agreement)).1.iter().any(|file| file.contains("BR-FR"))
+    };
+    assert!(french("FR", " fr ", "urn:cen.eu:en16931:2017"));
+    assert!(!french("FR", "DE", "urn:cen.eu:en16931:2017"));
+    assert!(!french("DE", "FR", "urn:cen.eu:en16931:2017"));
+    assert!(!french("FR", "FR", &format!("{XRECHNUNG}_3.0")));
+}
+
+#[test]
+fn abgebrochene_regeldatei_haelt_die_anderen_nicht_auf() {
+    let validator = Validator::new(|name| {
+        let rules = String::from_utf8(rule_file(name)?).unwrap();
+        // Nur die Regeln zu XRechnung rechnen mit dem Kurs.
+        Ok(if name.contains("XR_30") { rules } else { rules.replace("xs:decimal(.)", "1") }.into_bytes())
+    });
+    let xml = invoice("Invoice", &format!("{XRECHNUNG}_3.0"), "<Rate>viel</Rate><Name/>");
+    let report = validator.check("rechnung.xml", &xml).unwrap();
+    let have = messages(&report);
+    assert_eq!(have[0], (Severity::Error, 24, "[R-1] Ein Name darf nicht leer sein."));
+    let (severity, kind, text) = *have.last().unwrap();
+    assert_eq!((severity, kind), (Severity::Exception, 22));
+    assert!(text.starts_with("Die Prüfung brach ab: FORG0001: ") && text.contains("Regel R-4"), "{text}");
+    assert!(!report.valid());
+}
+
+#[test]
+fn meldung_nennt_regel_und_stelle() {
+    let (report, _) = check(&invoice("Invoice", "urn:cen.eu:en16931:2017", "<Name>Holz\n   und\tLeim </Name>"));
+    let part = report.xml.as_ref().unwrap();
+    let [Message { severity: Severity::Warning, kind: 24, text, rule: Some(rule) }] = part.messages.as_slice() else {
+        panic!("{:?}", part.messages);
+    };
+    assert_eq!(text, "[R-2] Der Name <Holz und Leim > ist lang.");
+    assert_eq!((rule.id.as_deref(), rule.test.as_str()), (Some("R-2"), "string-length(.) < 10"));
+    assert_eq!(rule.file, "xslt/en16931schematron/EN16931-UBL-validation.xslt");
+    assert!(rule.location.ends_with("/*:Name[namespace-uri()='urn:beispiel:rechnung'][1]"), "{}", rule.location);
+    assert!(report.valid(), "Warnungen ändern nichts am Ergebnis");
+}
+
+#[test]
+fn nachrechnen_nur_mit_lesbaren_zahlen() {
+    let xml = std::fs::read_to_string("tests/mustang/meldungen.xml").unwrap();
+    let warned = |xml: &str| messages(&check(xml.as_bytes()).0).iter().any(|m| (m.0, m.1) == (Severity::Warning, 10));
+    assert!(warned(&xml));
+    assert!(!warned(&xml.replace("35.70", "35.72")));
+    assert!(!warned(&xml.replace("10.005", "viel")));
+}
+
+#[test]
+fn ohne_verlaesslichen_befund_kein_ergebnis() {
+    let failed = |validator: &Validator, xml: &[u8]| validator.check("rechnung.xml", xml).unwrap_err().to_string();
+    let validator = Validator::new(rule_file);
+    let order = b"<SCRDMCCBDACIOMessageStructure xmlns='urn:beispiel:rechnung'/>";
+    assert_eq!(failed(&validator, order), "Bestellungen (Order-X) werden nicht unterstützt.");
+    let encoding = b"<?xml version='1.0' encoding='EBCDIC-CP-DE'?><Invoice xmlns='urn:beispiel:rechnung'/>";
+    assert!(failed(&validator, encoding).contains("EBCDIC-CP-DE"));
+
+    let xml = invoice("Invoice", "urn:cen.eu:en16931:2017", "");
+    let missing =
+        Validator::new(|name| if name.ends_with(".xslt") { Err(io::Error::other("fehlt")) } else { rule_file(name) });
+    assert_eq!(failed(&missing, &xml), "xslt/en16931schematron/EN16931-UBL-validation.xslt: fehlt");
+    // Damit rechnet nur die Nachrechnung, keine Regel.
+    let invoice = std::fs::read_to_string("tests/mustang/meldungen.xml").unwrap();
+    let long = invoice.replace("10.005", &"1".repeat(1001));
+    assert_eq!(failed(&validator, long.as_bytes()), "Eine Zahl hat mehr als 1000 Ziffern.");
+    let unknown = Validator::new(|name| {
+        Ok(String::from_utf8(rule_file(name)?).unwrap().replace("normalize-space(.)", "unbekannt(.)").into_bytes())
+    });
+    assert!(failed(&unknown, &xml).contains("unbekannt"), "{}", failed(&unknown, &xml));
+}

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Extended mit Unterpositionen, Zu- und Abschlägen, Versandkosten und Anzahlung; nur die Gruppe stimmt nicht -->
+<CrossIndustryInvoice xmlns="urn:beispiel:rechnung">
+  <ExchangedDocumentContext>
+    <GuidelineSpecifiedDocumentContextParameter><ID>urn:cen.eu:en16931:2017#conformant#urn:factur-x.eu:1p0:extended</ID></GuidelineSpecifiedDocumentContextParameter>
+  </ExchangedDocumentContext>
+  <ExchangedDocument>
+    <ID>R-2</ID>
+    <TypeCode>380</TypeCode>
+    <IssueDateTime><DateTimeString format="102">20261224</DateTimeString></IssueDateTime>
+  </ExchangedDocument>
+  <SupplyChainTradeTransaction>
+    <IncludedSupplyChainTradeLineItem>
+      <AssociatedDocumentLineDocument><LineID>1</LineID><LineStatusCode>1</LineStatusCode><LineStatusReasonCode>GROUP</LineStatusReasonCode></AssociatedDocumentLineDocument>
+      <SpecifiedTradeProduct><Name>Regal</Name></SpecifiedTradeProduct>
+      <SpecifiedLineTradeSettlement>
+        <SpecifiedTradeSettlementLineMonetarySummation><LineTotalAmount>99.00</LineTotalAmount></SpecifiedTradeSettlementLineMonetarySummation>
+      </SpecifiedLineTradeSettlement>
+    </IncludedSupplyChainTradeLineItem>
+    <IncludedSupplyChainTradeLineItem>
+      <AssociatedDocumentLineDocument><LineID>1.1</LineID><ParentLineID>1</ParentLineID><LineStatusCode>1</LineStatusCode><LineStatusReasonCode>DETAIL</LineStatusReasonCode></AssociatedDocumentLineDocument>
+      <SpecifiedTradeProduct><Name>Brett</Name></SpecifiedTradeProduct>
+      <SpecifiedLineTradeAgreement>
+        <NetPriceProductTradePrice><ChargeAmount>25</ChargeAmount><BasisQuantity unitCode="C62">2</BasisQuantity></NetPriceProductTradePrice>
+      </SpecifiedLineTradeAgreement>
+      <SpecifiedLineTradeDelivery><BilledQuantity unitCode="C62">8</BilledQuantity></SpecifiedLineTradeDelivery>
+      <SpecifiedLineTradeSettlement>
+        <ApplicableTradeTax><TypeCode>1</TypeCode><CategoryCode>S</CategoryCode><RateApplicablePercent>19</RateApplicablePercent></ApplicableTradeTax>
+        <SpecifiedTradeAllowanceCharge><ChargeIndicator><Indicator>false</Indicator></ChargeIndicator><ActualAmount>5.00</ActualAmount></SpecifiedTradeAllowanceCharge>
+        <SpecifiedTradeAllowanceCharge><ChargeIndicator><Indicator>true</Indicator></ChargeIndicator><ActualAmount>1.50</ActualAmount></SpecifiedTradeAllowanceCharge>
+        <SpecifiedTradeSettlementLineMonetarySummation><LineTotalAmount>96.50</LineTotalAmount></SpecifiedTradeSettlementLineMonetarySummation>
+      </SpecifiedLineTradeSettlement>
+    </IncludedSupplyChainTradeLineItem>
+    <ApplicableHeaderTradeAgreement>
+      <SellerTradeParty><Name>Holz AG</Name></SellerTradeParty>
+      <BuyerTradeParty><Name>Leim GmbH</Name></BuyerTradeParty>
+    </ApplicableHeaderTradeAgreement>
+    <ApplicableHeaderTradeDelivery/>
+    <ApplicableHeaderTradeSettlement>
+      <InvoiceCurrencyCode>EUR</InvoiceCurrencyCode>
+      <SpecifiedTradeAllowanceCharge>
+        <ChargeIndicator><Indicator>false</Indicator></ChargeIndicator><ActualAmount>6.50</ActualAmount>
+        <CategoryTradeTax><TypeCode>1</TypeCode><CategoryCode>S</CategoryCode><RateApplicablePercent>19</RateApplicablePercent></CategoryTradeTax>
+      </SpecifiedTradeAllowanceCharge>
+      <SpecifiedLogisticsServiceCharge>
+        <Description>Versand</Description><AppliedAmount>10.00</AppliedAmount>
+        <AppliedTradeTax><TypeCode>1</TypeCode><CategoryCode>S</CategoryCode><RateApplicablePercent>7</RateApplicablePercent></AppliedTradeTax>
+      </SpecifiedLogisticsServiceCharge>
+      <SpecifiedTradeSettlementHeaderMonetarySummation>
+        <LineTotalAmount>96.50</LineTotalAmount>
+        <ChargeTotalAmount>10.00</ChargeTotalAmount>
+        <AllowanceTotalAmount>6.50</AllowanceTotalAmount>
+        <TaxBasisTotalAmount>100.00</TaxBasisTotalAmount>
+        <TaxTotalAmount currencyID="EUR">17.80</TaxTotalAmount>
+        <GrandTotalAmount>117.80</GrandTotalAmount>
+        <TotalPrepaidAmount>17.80</TotalPrepaidAmount>
+        <DuePayableAmount>100.00</DuePayableAmount>
+      </SpecifiedTradeSettlementHeaderMonetarySummation>
+    </ApplicableHeaderTradeSettlement>
+  </SupplyChainTradeTransaction>
+</CrossIndustryInvoice>

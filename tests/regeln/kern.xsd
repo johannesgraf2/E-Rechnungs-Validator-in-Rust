@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:beispiel:kern">
+  <xs:element name="nummer" type="xs:string"/>
+  <xs:element name="land">
+    <xs:simpleType>
+      <xs:restriction base="xs:string">
+        <xs:length value="2"/>
+      </xs:restriction>
+    </xs:simpleType>
+  </xs:element>
+  <xs:element name="menge">
+    <xs:complexType>
+      <xs:simpleContent>
+        <xs:extension base="xs:decimal">
+          <xs:attribute name="einheit" type="xs:string"/>
+        </xs:extension>
+      </xs:simpleContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="preis" type="xs:decimal"/>
+  <!-- Absichtlich Text: So bricht eine Regel ab, die damit rechnet. -->
+  <xs:element name="betrag" type="xs:string"/>
+</xs:schema>

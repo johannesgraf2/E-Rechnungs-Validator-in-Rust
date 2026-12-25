@@ -1,0 +1,14 @@
+/CMapName /Adobe-Japan1-UCS2 def
+4 beginbfchar
+<0000> <fffd>
+<0064> <007e>
+<00e7> <2002>
+<0465> <4e9c>
+endbfchar
+5 beginbfrange
+<0001> <003c> <0020>
+<003e> <005c> <005d>
+<00e8> <00ff> <0021>
+<0100> <0122> <0039>
+<0146> <0185> <ff60>
+endbfrange

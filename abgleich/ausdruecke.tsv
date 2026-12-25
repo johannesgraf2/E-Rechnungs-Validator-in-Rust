@@ -1,0 +1,562 @@
+1 + 1	integer 2
+1 + 1.0	decimal 2
+1 + 1.0e0	double 2
+0.1 + 0.2	decimal 0.3
+0.1e0 + 0.2e0	double 0.30000000000000004
+0.1 + 0.2e0	double 0.30000000000000004
+1 - 3	integer -2
+1.10 * 2	decimal 2.2
+1.5 * 1.5	decimal 2.25
+1 div 3	decimal 0.333333333333333333
+2 div 3	decimal 0.666666666666666667
+1 div 3 * 3	decimal 0.999999999999999999
+10 div 4	decimal 2.5
+10 div 5	integer 2
+1 div 7.00	decimal 0.142857142857142857
+100.00 div 3	decimal 33.333333333333333333
+0.5 div 0.25	decimal 2
+19.99 div 1.19	decimal 16.798319327731092437
+99999999999999999999 + 1	integer 100000000000000000000
+99999999999999999999 * 99999999999999999999	integer 9999999999999999999800000000000000000001
+123456789012345678901234567890.12 + 0.01	decimal 123456789012345678901234567890.13
+99999999999999999999.99 div 7	decimal 14285714285714285714.28428571428571428571
+1.23 div 7	decimal 0.17571428571428571429
+1.234 div 0.07	decimal 17.6285714285714285714
+0.0001 div 0.03	decimal 0.00333333333333333333
+10 div 0.003	decimal 3333.333333333333333333
+19.00 div 100	decimal 0.19
+99999999999999999999.99 div 7.77	decimal 12870012870012870012.868725868725868726
+0.0000000000000000000000012345 div 3.5	decimal 0.000000000000000000000000352714285714285714286
+xs:decimal(1.1e0) div xs:decimal(1.2e0)	decimal 0.916666666666666775
+(1.50 * 1.50) div 7	decimal 0.32142857142857142857
+100.5 div 700	decimal 0.1435714285714285714
+100.5 div 700.0	decimal 0.143571428571428571429
+1.5 div (7 * 100)	decimal 0.0021428571428571429
+1.5 div (7.0 * 100)	decimal 0.002142857142857142857
+1.5 div (1401 div 2)	decimal 0.002141327623126338
+(1400 div 2) instance of xs:integer	boolean true
+7 idiv 2	integer 3
+-7 idiv 2	integer -3
+7.9 idiv 2	integer 3
+7e0 idiv 2	integer 3
+7 mod 3	integer 1
+-7 mod 3	integer -1
+7 mod -3	integer 1
+7.5 mod 2	decimal 1.5
+7.5e0 mod 2	double 1.5
+1 idiv 0	FEHLER FOAR0001
+1 mod 0	FEHLER FOAR0001
+1 div 0	FEHLER FOAR0001
+1.0 div 0	FEHLER FOAR0001
+1e0 div 0	double INF
+-1e0 div 0	double -INF
+0e0 div 0	double NaN
+1e0 idiv 0	FEHLER FOAR0001
+-1.5	decimal -1.5
+- 5	integer -5
++ 5	integer 5
+--5	integer 5
+-(1.5e0)	double -1.5
+() + 1	()
+1 to 4	integer 1 | integer 2 | integer 3 | integer 4
+3 to 1	()
+2 to 2	integer 2
+(1 to 3)[. > 1]	integer 2 | integer 3
+round(2.5)	decimal 3
+round(-2.5)	decimal -2
+round(2.4999)	decimal 2
+round(3)	integer 3
+round(0.5e0)	double 1
+round(2.5e0)	double 3
+round(-2.5e0)	double -2
+round(-0.4e0)	double -0
+round(1234.565 * 100) div 100	decimal 1234.57
+round(1234.565e0 * 100) div 100	double 1234.57
+round(0.285e0 * 100) div 100	double 0.28
+round(xs:decimal('0.285') * 100) div 100	decimal 0.29
+round(1.005e0 * 100) div 100	double 1
+round(xs:decimal(1.005e0) * 100) div 100	decimal 1
+round(10.55 * 3.3 * 100) div 100	decimal 34.82
+floor(1.5)	decimal 1
+floor(-1.5)	decimal -2
+floor(-1.5e0)	double -2
+ceiling(1.2)	decimal 2
+ceiling(-1.2)	decimal -1
+ceiling(-0.2e0)	double -0
+abs(-1.5)	decimal 1.5
+abs(-3)	integer 3
+abs(-2.5e0)	double 2.5
+abs(1.0 - 1.02) <= 0.02	boolean true
+round(())	()
+xs:decimal('1.50')	decimal 1.5
+xs:decimal(' 1.50 ')	decimal 1.5
+xs:decimal('+1.5')	decimal 1.5
+xs:decimal('-.5')	decimal -0.5
+xs:decimal('5.')	decimal 5
+xs:decimal('1e2')	FEHLER FORG0001
+xs:decimal('')	FEHLER FORG0001
+xs:decimal('abc')	FEHLER FORG0001
+xs:decimal('1,5')	FEHLER FORG0001
+xs:decimal('.')	FEHLER FORG0001
+xs:decimal(1.1e0)	decimal 1.100000000000000088817841970012523233890533447265625
+xs:decimal(100.1e0)	decimal 100.099999999999994315658113919198513031005859375
+xs:decimal(0.1e0)	decimal 0.1000000000000000055511151231257827021181583404541015625
+xs:decimal(1e20)	decimal 100000000000000000000
+xs:decimal(1.5e-7)	decimal 0.00000014999999999999999321221677388293880284209080855362117290496826171875
+xs:decimal(xs:double('NaN'))	FEHLER FOCA0002
+xs:decimal(xs:double('INF'))	FEHLER FOCA0002
+xs:decimal(true())	decimal 1
+xs:decimal(())	()
+xs:integer('12')	integer 12
+xs:integer(' 12 ')	integer 12
+xs:integer('12.0')	FEHLER FORG0001
+xs:integer(12.9)	integer 12
+xs:integer(-12.9)	integer -12
+xs:integer(12.9e0)	integer 12
+xs:integer('')	FEHLER FORG0001
+xs:integer('99999999999999999999999')	integer 99999999999999999999999
+xs:double('1e2')	double 100
+xs:double('INF')	double INF
+xs:double('-INF')	double -INF
+xs:double('NaN')	double NaN
+xs:double('abc')	FEHLER FORG0001
+xs:double(' 5 ')	double 5
+xs:double('')	FEHLER FORG0001
+xs:string(1.50)	string 1.5
+xs:string(true())	string true
+xs:boolean('true')	boolean true
+xs:boolean('1')	boolean true
+xs:boolean('0')	boolean false
+xs:boolean('ja')	FEHLER FORG0001
+xs:boolean(0)	boolean false
+xs:boolean(2.5)	boolean true
+xs:date('2026-01-31')	date 2026-01-31
+xs:date('2026-02-29')	FEHLER FORG0001
+xs:date('2024-02-29')	date 2024-02-29
+xs:date('2026-1-31')	FEHLER FORG0001
+xs:date('20260131')	FEHLER FORG0001
+xs:date('2026-01-31Z')	date 2026-01-31Z
+xs:date('2026-01-31+01:00')	date 2026-01-31+01:00
+xs:date('2026-13-01')	FEHLER FORG0001
+xs:date('')	FEHLER FORG0001
+'12' cast as xs:integer	integer 12
+'x' castable as xs:integer	boolean false
+'12' castable as xs:integer	boolean true
+'' castable as xs:decimal	boolean false
+'2026-02-30' castable as xs:date	boolean false
+() castable as xs:date	boolean false
+() castable as xs:date?	boolean true
+() cast as xs:date?	()
+() cast as xs:date	FEHLER XPTY0004
+(1, 2) castable as xs:integer	boolean false
+//p:preis[1] castable as xs:decimal	boolean false
+number('abc')	double NaN
+number('')	double NaN
+number(' 12 ')	double 12
+number('1e3')	double 1000
+number('+5')	double 5
+number(())	double NaN
+number(true())	double 1
+number(//q:datum)	double NaN
+number(//p:zeile[3]/p:preis)	double 7
+string(1e0)	string 1
+string(1.5e0)	string 1.5
+string(100e0)	string 100
+string(123456.789e0)	string 123456.789
+string(999999e0)	string 999999
+string(1000000e0)	string 1.0E6
+string(12345678.5e0)	string 1.23456785E7
+string(0.1e0)	string 0.1
+string(0.001e0)	string 0.001
+string(0.000001e0)	string 0.000001
+string(0.0000001e0)	string 1.0E-7
+string(1e21)	string 1.0E21
+string(1.7976931348623157e308)	string 1.7976931348623157E308
+string(-0e0)	string -0
+string(1 div 3e0)	string 0.3333333333333333
+string(xs:double('INF'))	string INF
+string(1.0)	string 1
+string(1.50)	string 1.5
+string(0.10)	string 0.1
+string(100)	string 100
+string(-0.5)	string -0.5
+string(10 div 4)	string 2.5
+concat(1.10, '/', 2e0, '/', true())	string 1.1/2/true
+string(3.5e0 * 100)	string 350
+string(7.0 * 100)	string 700
+1 = 1.0	boolean true
+1 = 1.0e0	boolean true
+1.1 = 1.1e0	boolean true
+xs:decimal(1.1e0) = 1.1	boolean false
+xs:decimal(1.1e0) = 1.1e0	boolean true
+0.1 + 0.2 = 0.3	boolean true
+0.1e0 + 0.2e0 = 0.3e0	boolean false
+0.1e0 + 0.2e0 = 0.3	boolean false
+'a' = 'a'	boolean true
+'1' = 1	FEHLER XPTY0004
+'b' > 'a'	boolean true
+'Z' < 'a'	boolean true
+'ä' > 'z'	boolean true
+'10' < '9'	boolean true
+true() = true()	boolean true
+true() > false()	boolean true
+true() = 'true'	FEHLER XPTY0004
+xs:double('NaN') = xs:double('NaN')	boolean false
+xs:double('NaN') != xs:double('NaN')	boolean true
+() = 1	boolean false
+() != 1	boolean false
+(1, 2, 3) = 2	boolean true
+(1, 2) != (1, 2)	boolean true
+(1, 1) != (1, 1)	boolean false
+(1, 'a') = 'a'	FEHLER XPTY0004
+//p:menge = 2	boolean true
+//p:menge = 2.0	boolean true
+//p:menge = '2'	boolean true
+//p:menge = '2.0'	boolean false
+//p:menge > 3	boolean true
+//p:menge != //p:menge	boolean true
+//p:nummer = 1	FEHLER FORG0001
+//p:nummer != 1	FEHLER FORG0001
+//p:rabatt = 0	FEHLER FORG0001
+//p:rabatt = ''	boolean true
+//q:datum > '2026-01-30'	boolean true
+//q:datum > xs:date('2026-01-30')	boolean true
+//q:text = true()	FEHLER FORG0001
+1 eq 1.0	boolean true
+1 eq 2	boolean false
+'a' eq 'a'	boolean true
+'a' eq 1	FEHLER XPTY0004
+() eq 1	()
+//p:nummer eq 'R-1'	boolean true
+//p:menge[1] eq 2	FEHLER XPTY0004
+//p:menge eq '2'	FEHLER XPTY0004
+//p:zeile[1]/p:menge eq 2	FEHLER XPTY0004
+//p:zeile[1]/p:menge eq '2'	boolean true
+//p:zeile[1]/p:menge lt '3'	boolean true
+xs:date('2026-01-31') = xs:date('2026-01-31Z')	boolean true
+xs:date('2026-01-31') < xs:date('2026-02-01')	boolean true
+xs:date('2026-01-31+14:00') < xs:date('2026-01-31')	boolean true
+xs:date('0000-12-31') < xs:date('0001-01-01')	boolean true
+xs:date('-0001-12-31') < xs:date('0000-01-01')	boolean true
+string(xs:date('-0004-02-29'))	string -0004-02-29
+xs:date('-0001-02-29')	FEHLER FORG0001
+xs:untypedAtomic('1') = 1	boolean true
+xs:untypedAtomic('1') eq '1'	boolean true
+true() and false()	boolean false
+true() or false()	boolean true
+false() and (1 idiv 0 = 1)	boolean false
+true() or (1 idiv 0 = 1)	boolean true
+xs:date(//p:nummer) = xs:date('2026-01-31') and //p:nummer = 'x'	boolean false
+xs:date(//p:nummer) = xs:date('2026-01-31') and //p:nummer = 'R-1'	FEHLER FORG0001
+xs:date(//p:nummer) = xs:date('2026-01-31') or //p:nummer = 'x'	FEHLER FORG0001
+xs:date(//p:nummer) = xs:date('2026-01-31') or //p:nummer = 'R-1'	boolean true
+xs:date(//p:nummer) = xs:date('2026-01-31') and xs:string(//p:menge) = 'x'	FEHLER XPTY0004
+xs:date(//p:nummer) = xs:date('2026-01-31') and //p:nummer = 'R-1' and //p:nummer = 'x'	boolean false
+//p:nummer = 'R-1' and xs:date(//p:nummer) = xs:date('2026-01-31') and //p:nummer = 'x'	boolean false
+//p:nummer = 'x' or xs:date(//p:nummer) = xs:date('2026-01-31') or //p:nummer = 'R-1'	boolean true
+not(normalize-space(//p:menge) = '2' and //p:nummer = 'x')	boolean true
+//p:zeile/*/xs:decimal(.) = 10.5	boolean true
+//p:zeile/*/xs:decimal(.) = 99	FEHLER FORG0001
+//p:zeile/*/xs:decimal(.) != 2	boolean true
+//p:zeile/p:rabatt/string(@x) = ''	boolean true
+//p:zeile/p:rabatt/@x/string(.) = ''	boolean false
+exists(//p:zeile[p:menge/xs:decimal(.) = 2])	boolean true
+count(//p:zeile[(p:menge/@einheit cast as xs:string) = 'HUR' and p:steuer = 'E'])	integer 1
+count(//p:zeile[(p:menge/@einheit cast as xs:string) = 'HUR' and p:steuer = 'S'])	FEHLER XPTY0004
+not(())	boolean true
+not('')	boolean true
+not('0')	boolean false
+not(0)	boolean true
+not(0.0)	boolean true
+not(xs:double('NaN'))	boolean true
+boolean('false')	boolean true
+boolean(//p:zeile)	boolean true
+boolean(//p:fehlt)	boolean false
+boolean((1, 2))	FEHLER FORG0006
+boolean((//p:zeile, 1))	boolean true
+boolean(xs:date('2026-01-31'))	FEHLER FORG0006
+exists(())	boolean false
+exists(//p:rabatt)	boolean true
+empty(//p:rabatt/node())	boolean true
+if (//p:rabatt) then 'da' else 'fehlt'	string da
+if (()) then 1 else 2	integer 2
+some $x in (1, 2, 3) satisfies $x > 2	boolean true
+some $x in () satisfies true()	boolean false
+every $x in (1, 2, 3) satisfies $x > 0	boolean true
+every $x in () satisfies false()	boolean true
+every $z in //p:zeile satisfies $z/p:menge	boolean true
+some $z in //p:zeile, $m in $z/p:menge satisfies $m = 3.5	boolean true
+every $m in //p:menge satisfies $m/@einheit	boolean false
+for $x in (1, 2, 3) return $x * 2	integer 2 | integer 4 | integer 6
+for $z in //p:zeile return $z/p:menge * $z/p:preis	double 21 | double 350 | double 7
+for $a in (1, 2), $b in ('x', 'y') return concat($a, $b)	string 1x | string 1y | string 2x | string 2y
+for $a in 1 to 2 return for $a in $a to 3 return $a	integer 1 | integer 2 | integer 3 | integer 2 | integer 3
+count(//p:zeile)	integer 3
+count(())	integer 0
+count((1, 2, 'a'))	integer 3
+sum(//p:menge)	double 6.5
+sum(())	integer 0
+sum((), 0.0)	decimal 0
+sum((1, 2, 3))	integer 6
+sum((1.10, 2.20))	decimal 3.3
+sum((0.1e0, 0.2e0, 0.3e0))	double 0.6000000000000001
+sum((1, 2.5, 3e0))	double 6.5
+sum(//p:zeile/(xs:decimal(p:menge) * xs:decimal(p:preis)))	decimal 378
+sum(for $z in //p:zeile return $z/p:menge * $z/p:preis)	double 378
+sum(//p:zeile/xs:decimal(p:menge))	decimal 6.5
+sum(('a', 'b'))	FEHLER FORG0006
+sum(//p:nummer)	FEHLER FORG0001
+max((1, 3, 2))	integer 3
+max((1, 2.5))	decimal 2.5
+max((1, 2.5, 2e0))	double 2.5
+max(('a', 'c', 'b'))	string c
+max(//p:menge)	double 3.5
+max(())	()
+min((3, 1.5))	decimal 1.5
+min(//p:menge)	double 1
+min((1, xs:double('NaN')))	double NaN
+max((1, 'a'))	FEHLER FORG0006
+distinct-values((1, 1.0, 1e0, 2))	integer 1 | integer 2
+distinct-values(//p:steuer)	untypedAtomic S | untypedAtomic E
+distinct-values(('a', 'b', 'a'))	string a | string b
+distinct-values((xs:double('NaN'), xs:double('NaN')))	double NaN
+count(distinct-values(//p:zeile/p:steuer))	integer 2
+index-of((1, 2, 1), 1)	integer 1 | integer 3
+index-of(('a', 'b'), 'c')	()
+reverse((1, 2, 3))	integer 3 | integer 2 | integer 1
+(1, (2, 3), ())	integer 1 | integer 2 | integer 3
+concat('a', 'b', 'c')	string abc
+concat('a', (), 'c')	string ac
+concat('a', (1, 2))	FEHLER XPTY0004
+string-join(('a', 'b'), ', ')	string a, b
+string-join((), ', ')	string 
+string-join(//p:steuer, '')	string SES
+string(//p:nummer)	string R-1
+string(())	string 
+string((1, 2))	FEHLER XPTY0004
+string(//p:menge)	FEHLER XPTY0004
+string(/)	string \n  \n  \n  R-1\n  210.50S\n  3.5100E\n  1 7.00 S\n  378.00\n  400\n  2026-01-31\n    viel   Luft\n  hier \n  ä€😀\n
+string-length('ä€😀')	integer 3
+string-length(//*:ohne)	integer 3
+string-length('')	integer 0
+string-length(())	integer 0
+normalize-space('  a   b ')	string a b
+normalize-space(//q:text)	string viel Luft hier
+normalize-space(())	string 
+normalize-space(' ')	string 
+normalize-space('a b')	string a b
+normalize-space(//p:menge)	FEHLER XPTY0004
+upper-case('straße')	string STRASSE
+upper-case(//p:nummer)	string R-1
+lower-case('ÄÖ')	string äö
+contains('abc', 'b')	boolean true
+contains('abc', '')	boolean true
+contains((), 'a')	boolean false
+contains('abc', ())	boolean true
+contains(//p:nummer, '-')	boolean true
+contains(//p:menge, '2')	FEHLER XPTY0004
+starts-with('abc', 'ab')	boolean true
+starts-with((), '')	boolean true
+ends-with('abc', 'bc')	boolean true
+ends-with('abc', 'abcd')	boolean false
+substring('12345', 2, 3)	string 234
+substring('12345', 2)	string 2345
+substring('12345', 0)	string 12345
+substring('12345', 0, 3)	string 12
+substring('12345', 1.5, 2.6)	string 234
+substring('12345', -42)	string 12345
+substring('12345', xs:double('NaN'))	string 
+substring('12345', 6)	string 
+substring('ä€😀x', 3, 1)	string 😀
+substring((), 1)	string 
+substring(//p:nummer, 3)	string 1
+substring-before('a-b-c', '-')	string a
+substring-before('abc', 'x')	string 
+substring-before('abc', '')	string 
+substring-after('a-b-c', '-')	string b-c
+substring-after('abc', 'x')	string 
+substring-after('abc', '')	string abc
+translate('abcabc', 'ab', 'x')	string xcxc
+translate('2026-01-31', '-', '')	string 20260131
+translate('abc', 'aa', 'xy')	string xbc
+string-to-codepoints('aä')	integer 97 | integer 228
+string-to-codepoints('')	()
+codepoints-to-string((72, 105))	string Hi
+codepoints-to-string(())	string 
+matches('abc', 'b')	boolean true
+matches('abc', '^b')	boolean false
+matches('2026-01-31', '^\d{4}-\d{2}-\d{2}$')	boolean true
+matches('DE123', '^[A-Z]{2}\d+$')	boolean true
+matches('de123', '^[A-Z]{2}\d+$', 'i')	boolean true
+matches('a b', '^\S+$')	boolean false
+matches('ä', '^\w$')	boolean true
+matches('_', '^\w$')	boolean false
+matches('-', '^\w$')	boolean false
+matches('a.b', 'a\.b')	boolean true
+matches(concat('a', codepoints-to-string(10), 'b'), 'a.b')	boolean false
+matches(concat('a', codepoints-to-string(10), 'b'), 'a.b', 's')	boolean true
+matches(concat('a', codepoints-to-string(13), 'b'), 'a.b')	boolean false
+matches(concat('a', codepoints-to-string(10), 'b'), '^b$', 'm')	boolean true
+matches(concat('a', codepoints-to-string(10)), '^a$')	boolean false
+matches('a b', 'a\sb')	boolean true
+matches('ab', 'a b', 'x')	boolean true
+matches('x', '[a-z-[aeiou]]')	boolean true
+matches('e', '[a-z-[aeiou]]')	boolean false
+matches('٣', '\d')	boolean true
+matches('a', '(')	FEHLER FORX0002
+matches('a', 'a', 'z')	FEHLER FORX0001
+matches((), '^$')	boolean true
+matches(' EUR ', '^\s*(EUR|USD)\s*$')	boolean true
+matches(//p:nummer, '^R-')	boolean true
+matches(//p:menge, '2')	FEHLER XPTY0004
+matches('#SKONTO#TAGE=14#', '^#(SKONTO)#TAGE=([0-9]+)#$')	boolean true
+matches('ß', '\p{L}')	boolean true
+matches('€', '\p{Sc}')	boolean true
+matches('A', '\p{Lu}')	boolean true
+matches('a', '\P{Lu}')	boolean true
+matches('a', '\i\c*')	boolean true
+replace('abc', 'b', 'x')	string axc
+replace('a1b22', '[0-9]+', '#')	string a#b#
+replace('abc', '(b)(c)', '$2$1')	string acb
+replace('abc', 'b', '\$')	string a$c
+replace('abc', 'b', '$')	FEHLER FORX0004
+replace('abc', '', 'x')	FEHLER FORX0003
+replace('abc', 'x*', 'y')	FEHLER FORX0003
+replace('ABC', 'b', 'x', 'i')	string AxC
+replace(' a b ', '\s', '')	string ab
+tokenize('a,b,,c', ',')	string a | string b | string  | string c
+tokenize('a b  c', '\s+')	string a | string b | string c
+tokenize('', ',')	()
+tokenize('abc', '')	FEHLER FORX0003
+tokenize((), ',')	()
+tokenize(',a,', ',')	string  | string a | string 
+/	document() \n  \n  \n  R-1\n  210.50S\n  3.5100E\n  1 7.00 S\n  378.00\n  400\n  2026-01-31\n    viel   Luft\n  hier \n  ä€😀\n
+/*	element(p:rechnung) \n  \n  \n  R-1\n  210.50S\n  3.5100E\n  1 7.00 S\n  378.00\n  400\n  2026-01-31\n    viel   Luft\n  hier \n  ä€😀\n
+/p:rechnung/p:nummer	element(p:nummer) R-1
+/p:rechnung/nummer	()
+//p:zeile/@nr	attribute(nr) 1 | attribute(nr) 2 | attribute(nr) 3
+//@einheit	attribute(einheit) C62 | attribute(einheit) HUR
+//@*	attribute(art) 380 | attribute(nr) 1 | attribute(einheit) C62 | attribute(nr) 2 | attribute(einheit) HUR | attribute(nr) 3 | attribute(waehrung) EUR | attribute(waehrung) USD | attribute(q:art) x
+//p:zeile[1]	element(p:zeile) 210.50S
+//p:zeile[2]/p:menge	element(p:menge) 3.5
+//p:zeile[last()]/@nr	attribute(nr) 3
+//p:zeile[position() > 1]/@nr	attribute(nr) 2 | attribute(nr) 3
+//p:zeile[position() = last()]/@nr	attribute(nr) 3
+//p:zeile[@nr = '2']/p:preis	element(p:preis) 100
+//p:zeile[p:rabatt]/@nr	attribute(nr) 3
+//p:zeile[not(p:rabatt)]/@nr	attribute(nr) 1 | attribute(nr) 2
+//p:zeile[p:menge > 1][2]/@nr	attribute(nr) 2
+//p:menge[@einheit][1]	element(p:menge) 2 | element(p:menge) 3.5
+(//p:menge)[1]	element(p:menge) 2
+(//p:menge[@einheit])[last()]	element(p:menge) 3.5
+//p:menge[1]/../@nr	attribute(nr) 1 | attribute(nr) 2 | attribute(nr) 3
+//p:rabatt/..	element(p:zeile) 1 7.00 S
+//p:rabatt/parent::p:zeile/@nr	attribute(nr) 3
+//p:rabatt/ancestor::*/name()	string p:rechnung | string p:zeile
+//p:rabatt/ancestor::*[1]/@nr	attribute(nr) 3
+//p:rabatt/ancestor-or-self::*[1]	element(p:rabatt) 
+//p:zeile[2]/preceding-sibling::p:zeile/@nr	attribute(nr) 1
+//p:zeile[3]/preceding-sibling::p:zeile[1]/@nr	attribute(nr) 2
+//p:zeile[3]/preceding-sibling::*[last()]	element(p:nummer) R-1
+//p:zeile[1]/following-sibling::p:zeile/@nr	attribute(nr) 2 | attribute(nr) 3
+//p:zeile[1]/following-sibling::*[1]/@nr	attribute(nr) 2
+//p:rabatt/preceding::p:menge	element(p:menge) 2 | element(p:menge) 3.5 | element(p:menge) 1
+//p:rabatt/preceding::p:menge[1]	element(p:menge) 1
+//p:nummer/following::p:menge[1]	element(p:menge) 2
+//p:nummer/following::*[1]/@nr	attribute(nr) 1
+/p:rechnung/child::*[3]/@nr	attribute(nr) 2
+/p:rechnung/descendant::p:menge[2]	element(p:menge) 3.5
+/descendant::p:menge[2]	element(p:menge) 3.5
+//p:menge/self::p:menge	element(p:menge) 2 | element(p:menge) 3.5 | element(p:menge) 1
+//p:menge/self::p:preis	()
+//p:menge/.	element(p:menge) 2 | element(p:menge) 3.5 | element(p:menge) 1
+//comment()	comment()  Kommentar 
+//processing-instruction()	processing_instruction(ziel) daten
+//processing-instruction('ziel')	processing_instruction(ziel) daten
+//processing-instruction('anders')	()
+//p:zeile[1]/text()	()
+//p:nummer/text()	text() R-1
+//p:nummer/node()	text() R-1
+//*:summe/@waehrung	attribute(waehrung) EUR | attribute(waehrung) USD
+//q:*[1]	element(q:summe) 378.00
+/*/q:*/local-name()	string summe | string summe | string datum | string text
+/*/*[last()]	element(ohne) ä€😀
+//ohne	element(ohne) ä€😀
+//ohne/@q:art	attribute(q:art) x
+//@q:*	attribute(q:art) x
+//@*:art	attribute(art) 380 | attribute(q:art) x
+//p:zeile/(p:menge | p:preis)	element(p:menge) 2 | element(p:preis) 10.50 | element(p:menge) 3.5 | element(p:preis) 100 | element(p:menge) 1 | element(p:preis)  7.00 
+//p:preis | //p:menge	element(p:menge) 2 | element(p:preis) 10.50 | element(p:menge) 3.5 | element(p:preis) 100 | element(p:menge) 1 | element(p:preis)  7.00 
+(//p:zeile, //p:nummer)/name()	string p:zeile | string p:zeile | string p:zeile | string p:nummer
+//p:zeile union //p:nummer	element(p:nummer) R-1 | element(p:zeile) 210.50S | element(p:zeile) 3.5100E | element(p:zeile) 1 7.00 S
+count(//* intersect //p:*)	integer 15
+(//* except //p:*)/name()	string q:summe | string q:summe | string q:datum | string q:text | string ohne
+//p:zeile[1] is //p:zeile[1]	boolean true
+//p:zeile[1] is //p:zeile[2]	boolean false
+//p:zeile[1] << //p:zeile[2]	boolean true
+//p:zeile[1] >> //p:zeile[2]	boolean false
+//p:zeile is //p:zeile	FEHLER XPTY0004
+//p:zeile/p:menge/number()	double 2 | double 3.5 | double 1
+//p:zeile/string(@nr)	string 1 | string 2 | string 3
+//p:zeile/concat(@nr, ':', p:steuer)	string 1:S | string 2:E | string 3:S
+//p:zeile/count(p:rabatt)	integer 0 | integer 0 | integer 1
+//p:zeile/position()	integer 1 | integer 2 | integer 3
+//p:zeile/p:menge/normalize-space(.)	string 2 | string 3.5 | string 1
+//p:zeile/normalize-space()	string 210.50S | string 3.5100E | string 1 7.00 S
+//p:zeile/string-length()	integer 7 | integer 7 | integer 8
+name(/*)	string p:rechnung
+name(//p:menge)	FEHLER XPTY0004
+name(())	string 
+local-name(//ohne)	string ohne
+local-name(//@q:art)	string art
+name(//@q:art)	string q:art
+namespace-uri(/*)	anyURI urn:p
+namespace-uri(//ohne)	anyURI 
+name(//comment())	string 
+name(//processing-instruction())	string ziel
+root(//p:rabatt)/*/name()	string p:rechnung
+//p:menge/root()/*/@art	attribute(art) 380
+//p:zeile[1]/p:menge * //p:zeile[1]/p:preis	double 21
+//p:menge * 2	FEHLER XPTY0004
+//p:nummer * 2	FEHLER FORG0001
+//p:rabatt * 2	FEHLER FORG0001
+//p:fehlt * 2	()
+-//p:zeile[1]/p:menge	double -2
+//p:zeile[p:menge = 3.5]/@nr	attribute(nr) 2
+//p:zeile[p:preis = 7]/@nr	attribute(nr) 3
+//p:zeile[xs:decimal(p:preis) = 7]/@nr	attribute(nr) 3
+//p:zeile[p:steuer = ('E', 'K')]/@nr	attribute(nr) 2
+//p:zeile[p:steuer = //p:zeile[3]/p:steuer]/@nr	attribute(nr) 1 | attribute(nr) 3
+//p:zeile[@nr]/p:steuer[. = 'S']/../@nr	attribute(nr) 1 | attribute(nr) 3
+1/2	FEHLER XPTY0019
+//p:zeile/1/2	FEHLER XPTY0019
+//p:zeile/(p:menge, 1)	FEHLER XPTY0018
+/p:rechnung[@art = 380]/p:nummer	element(p:nummer) R-1
+/p:rechnung[@art = '380.0']/p:nummer	()
+//p:zeile[0]	()
+//p:zeile[1.5]	()
+//p:zeile[1.0]/@nr	attribute(nr) 1
+//p:zeile['']/@nr	()
+//p:zeile['x']/@nr	attribute(nr) 1 | attribute(nr) 2 | attribute(nr) 3
+//p:zeile[count(p:*) - 1]/@nr	attribute(nr) 2 | attribute(nr) 3
+//p:zeile[(1, 2)]	FEHLER FORG0006
+('a', 'b', 'c')[2]	string b
+('a', 'b', 'c')[. = 'c']	string c
+('a', 'b', 'c')[position() != 2]	string a | string c
+1 instance of xs:integer	boolean true
+1 instance of xs:decimal	boolean true
+1.0 instance of xs:integer	boolean false
+1e0 instance of xs:decimal	boolean false
+'a' instance of xs:string	boolean true
+(1, 2) instance of xs:integer	boolean false
+(1, 2) instance of xs:integer+	boolean true
+() instance of xs:integer?	boolean true
+() instance of empty-sequence()	boolean true
+//p:zeile instance of element()*	boolean true
+//p:zeile[1] instance of element()	boolean true
+//@nr instance of attribute()+	boolean true
+//p:zeile[1] instance of item()	boolean true
+/ instance of document-node()	FEHLER XPST0003
+//p:nummer/text() instance of text()	boolean true
+1 treat as xs:integer	integer 1
+'a' treat as xs:integer	FEHLER XPDY0050

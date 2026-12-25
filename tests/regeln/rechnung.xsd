@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Schema zu den Beispielen in ../kosit -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:r="urn:beispiel:rechnung" xmlns:k="urn:beispiel:kern"
+           targetNamespace="urn:beispiel:rechnung" elementFormDefault="qualified">
+  <xs:import namespace="urn:beispiel:kern" schemaLocation="kern.xsd"/>
+  <xs:element name="rechnung">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="k:nummer"/>
+        <xs:element ref="k:land" maxOccurs="unbounded"/>
+        <xs:element name="zeile" type="r:Zeile" maxOccurs="unbounded"/>
+        <xs:element name="summe" type="xs:string"/>
+      </xs:sequence>
+      <xs:attribute name="version" type="xs:integer" use="required"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="Zeile">
+    <xs:sequence>
+      <xs:element ref="k:menge"/>
+      <xs:element ref="k:preis"/>
+      <xs:element ref="k:betrag"/>
+    </xs:sequence>
+    <xs:attribute name="nr" type="xs:integer" use="required"/>
+  </xs:complexType>
+</xs:schema>

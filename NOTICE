@@ -1,0 +1,104 @@
+Prüfkern für E-Rechnungen
+
+Die Fehlertexte zur XML-Prüfung und zu XML Schema folgen dem Wortlaut von Apache Xerces, damit
+sich die Ergebnisse mit denen der Java-Werkzeuge vergleichen lassen:
+
+  Apache Xerces Java
+  Copyright 1999-2022 The Apache Software Foundation
+  Apache-Lizenz 2.0, https://xerces.apache.org/
+
+Aufbau, Bewertung und Wortlaut der Prüfberichte folgen den Berichtsvorlagen der Prüfkonfiguration
+XRechnung. Kopien der Vorlagen liegen für die Tests in tests/regeln/ (default-report.xsl,
+xrechnung-report.xsl), ihr Aufbau in src/kosit/ (default-report.txt, xrechnung-report.txt):
+
+  Validator Configuration XRechnung
+  Koordinierungsstelle für IT-Standards (KoSIT)
+  Apache-Lizenz 2.0, https://github.com/itplr-kosit/validator-configuration-xrechnung
+
+Ablauf, Wortlaut und Berichtsaufbau der Prüfung in src/mustang/ und der Rechenweg beim Nachrechnen
+der Beträge folgen Mustang:
+
+  Mustangproject
+  Jochen Stärk und Mitwirkende
+  Apache-Lizenz 2.0, https://github.com/ZUGFeRD/mustangproject
+
+Was src/pdfa/ zu einem PDF ermittelt, heißt so wie im Prüfmodell von veraPDF, denn darauf beziehen
+sich dessen Prüfprofile. Code oder Profile von veraPDF enthält dieses Paket nicht:
+
+  veraPDF
+  veraPDF Consortium, https://verapdf.org/
+
+In tests/pdfa/font/ liegen für die Tests stark gekürzte Auszüge aus Tabellen von Adobe, die unter der
+BSD-Lizenz (3 Klauseln) stehen:
+
+  Adobe Glyph List (AdobeGlyphList.txt)
+  Copyright 2002-2019 Adobe (http://www.adobe.com/).
+  https://github.com/adobe-type-tools/agl-aglfn
+
+  CMap Resources (cmap/90ms-RKSJ-H, B5pc-H, GBK-EUC-H, H, UniKS-UTF16-H, UniKS-UTF16-V)
+  Copyright 1990-2009 Adobe Systems Incorporated. All rights reserved.
+  Copyright 1990-2019 Adobe. All rights reserved.
+  https://github.com/adobe-type-tools/cmap-resources
+
+  Mapping Resources for PDF (cmap/Adobe-CNS1-UCS2, Adobe-GB1-UCS2, Adobe-Japan1-UCS2, Adobe-Korea1-UCS2)
+  Copyright 1990-2023 Adobe. All rights reserved.
+  https://github.com/adobe-type-tools/mapping-resources-pdf
+
+In älteren Dateien nennt der dritte Absatz des folgenden Textes Adobe Systems Incorporated statt Adobe.
+
+  Redistribution and use in source and binary forms, with or without
+  modification, are permitted provided that the following conditions are
+  met:
+
+  Redistributions of source code must retain the above copyright notice,
+  this list of conditions and the following disclaimer.
+
+  Redistributions in binary form must reproduce the above copyright
+  notice, this list of conditions and the following disclaimer in the
+  documentation and/or other materials provided with the distribution.
+
+  Neither the name of Adobe nor the names of its contributors may be
+  used to endorse or promote products derived from this software without
+  specific prior written permission.
+
+  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+  "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+  LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+  A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+  HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+  THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+  OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+Die kleinen Regeldateien der Tests sind selbst geschrieben. Damit sie aufgebaut sind wie echte, enthalten sie
+einige Vorlagen, die zwei verbreitete Übersetzer für Schematron in jede Regeldatei schreiben. Beide Übersetzer
+stehen unter der MIT-Lizenz:
+
+  ISO Schematron, „Skeleton“ (tests/regeln/skeleton.xsl, tests/mustang/regeln.xsl)
+  Copyright (c) 2004-2010 Rick Jellife and Academia Sinica Computing Centre, Taiwan
+  https://github.com/Schematron/schematron
+
+  SchXslt (tests/regeln/schxslt.xsl)
+  Copyright (c) 2018-2021 David Maus
+  https://codeberg.org/SchXslt/schxslt
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.

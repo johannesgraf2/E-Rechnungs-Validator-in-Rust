@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<r:rechnung xmlns:r="urn:beispiel:rechnung">
+  <r:summe>99</r:zeile>
+</r:rechnung>

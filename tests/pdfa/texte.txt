@@ -1,0 +1,997 @@
+root CosDocument nrIndirects=364 headerOffset=0 header="%PDF-1.7" headerByte1=226 headerByte2=227 headerByte3=207 headerByte4=211 lastID="\0\0" postEOFDataSize=0 -NeedsRendering
+ xref[0] CosXRef +xrefEOLMarkersComplyPDFA
+ trailer[0] CosTrailer -isEncrypted
+ document[0] PDDocument -containsAA -containsMetadata -containsStructTreeRoot -containsAlternatePresentations
+  pages[0](4 0 obj PDPage) aus a-bits-x8 PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](5 0 obj PDContentStream)
+    operators[0]
+     xObject[0](32 0 obj PDXImage) PDXImage -containsAlternates -containsOPI -Interpolate -isMask BitsPerComponent=8 Subtype="Image"
+      imageCS[0] PDDeviceRGB
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+  pages[1](35 0 obj PDPage) aus a-bits-xxx PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](36 0 obj PDContentStream)
+    operators[0]
+     xObject[0](63 0 obj PDXImage) PDXImage -containsAlternates -containsOPI -Interpolate -isMask BitsPerComponent=3 Subtype="Image"
+      imageCS[0] PDDeviceRGB
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+  pages[2](66 0 obj PDPage) aus a-bits-verweis-x8 PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](67 0 obj PDContentStream)
+    operators[0]
+     xObject[0](94 0 obj PDXImage) PDXImage -containsAlternates -containsOPI -Interpolate -isMask BitsPerComponent=8 Subtype="Image"
+      imageCS[0] PDDeviceRGB
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+  pages[3](98 0 obj PDPage) aus a-bits-leer PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](99 0 obj PDContentStream)
+    operators[0]
+     xObject[0](126 0 obj PDXImage) PDXImage -containsAlternates -containsOPI -Interpolate -isMask BitsPerComponent=0 Subtype="Image"
+      imageCS[0] PDDeviceRGB
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+  pages[4](129 0 obj PDPage) aus b-muster-strom-x PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](130 0 obj PDContentStream)
+    operators[1]
+     colorSpace[0](140 0 obj PDTilingPattern)
+      contentStream[0](140 0 obj PDContentStream)
+       operators[0]
+        colorSpace[0] PDDeviceRGB
+       operators[2]
+        fillCS[0] PDDeviceRGB
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+  pages[5](143 0 obj PDPage) aus b-muster-dict-xx PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](144 0 obj PDContentStream)
+    operators[1]
+     colorSpace[0](154 0 obj PDShadingPattern)
+      shading[0]
+       colorSpace[0] PDDeviceRGB
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+  pages[6](157 0 obj PDPage) aus b-muster-dict-xxx PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](158 0 obj PDContentStream)
+    operators[1]
+     colorSpace[0] PDDeviceGray
+    operators[3]
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+  pages[7](171 0 obj PDPage) aus c-opm-x PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](172 0 obj PDContentStream)
+    operators[0]
+     extGState[0] PDExtGState -containsTR -containsTR2 -containsHTP
+    operators[1]
+     colorSpace[0](null 0 false) PDICCBasedCMYK -overprintFlag OPM=0
+      iccProfile[0] ICCInputProfile deviceClass="prtr" colorSpace="CMYK" version=2.1
+    operators[3]
+     fillCS[0](null 1 true) PDICCBasedCMYK +overprintFlag OPM=1
+      iccProfile[0] ICCInputProfile deviceClass="prtr" colorSpace="CMYK" version=2.1
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+  pages[8](191 0 obj PDPage) aus c-opm-leer PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](192 0 obj PDContentStream)
+    operators[0]
+     extGState[0] PDExtGState -containsTR -containsTR2 -containsHTP
+    operators[3]
+     fillCS[0](null 0 true) PDICCBasedCMYK +overprintFlag OPM=0
+      iccProfile[0] ICCInputProfile deviceClass="prtr" colorSpace="CMYK" version=2.1
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+  pages[9](211 0 obj PDPage) aus d-ca-leer PDPage -containsAA -containsPresSteps +containsTransparency -containsGroupCS
+   contentStream[0](212 0 obj PDContentStream)
+    operators[0]
+     extGState[0] PDExtGState -containsTR -containsTR2 -containsHTP
+    operators[2]
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+  pages[10](215 0 obj PDPage) aus d-ca-x PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](216 0 obj PDContentStream)
+    operators[0]
+     extGState[0] PDExtGState -containsTR -containsTR2 -containsHTP
+    operators[2]
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+  pages[11](219 0 obj PDPage) aus e-smaskin-x PDPage -containsAA -containsPresSteps +containsTransparency -containsGroupCS
+   contentStream[0](220 0 obj PDContentStream)
+    operators[0]
+     xObject[0](247 0 obj PDXImage) PDXImage -containsAlternates -containsOPI -Interpolate -isMask BitsPerComponent=8 Subtype="Image"
+      imageCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+  pages[12](250 0 obj PDPage) aus f-anm-F-xxxx PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   annots[0](278 0 obj PDLinkAnnot) PDAnnot Subtype="Link" F=4 -containsAppearances width=1 height=1
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+  pages[13](281 0 obj PDPage) aus f-anm-CA-leer PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   annots[0](309 0 obj PDLinkAnnot) PDAnnot Subtype="Link" F=4 -containsAppearances width=1 height=1
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+  pages[14](312 0 obj PDPage) aus f-anm-rect-x PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   annots[0](340 0 obj PDWidgetAnnot) PDWidgetAnnot -containsA -containsAA entries="Type&Subtype&T&Rect&F" Subtype="Widget" F=4 -containsAppearances width=0 height=1
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+  pages[15](343 0 obj PDPage) aus g-widths-xxx PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](344 0 obj PDContentStream)
+    operators[2]
+     font[0] PDSimpleFont -isStandard FirstChar=97 LastChar=97 Widths_size=1 Type="Font" Subtype="Type3" renderingMode=0 -containsFontFile
+     usedGlyphs[0] Glyph name="a" widthFromDictionary=3 widthFromFontProgram=8 +isGlyphPresent toUnicode="a" renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+  pages[16](365 0 obj PDPage) aus g-widths-x8 PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](366 0 obj PDContentStream)
+    operators[2]
+     font[0] PDSimpleFont -isStandard FirstChar=97 LastChar=97 Widths_size=1 Type="Font" Subtype="Type3" renderingMode=0 -containsFontFile
+     usedGlyphs[0] Glyph name="a" widthFromDictionary=8 widthFromFontProgram=8 +isGlyphPresent toUnicode="a" renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+  pages[17](387 0 obj PDPage) aus h-paint-xx PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+  pages[18](401 0 obj PDPage) aus i-ht-x PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](402 0 obj PDContentStream)
+    operators[0]
+     extGState[0] PDExtGState -containsTR -containsTR2 -containsHTP
+      HT[0] PDHalftone HalftoneType=1
+    operators[2]
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+  pages[19](405 0 obj PDPage) aus i-ht-xx PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](406 0 obj PDContentStream)
+    operators[0]
+     extGState[0] PDExtGState -containsTR -containsTR2 -containsHTP
+      HT[0] PDHalftone HalftoneType=2
+    operators[2]
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+  pages[20](409 0 obj PDPage) aus j-icc-n-xxx PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](410 0 obj PDContentStream)
+    operators[0]
+     colorSpace[0]
+      iccProfile[0] ICCInputProfile deviceClass="mntr" colorSpace="RGB " version=2.1
+    operators[2]
+     fillCS[0]
+      iccProfile[0] ICCInputProfile deviceClass="mntr" colorSpace="RGB " version=2.1
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+  pages[21](429 0 obj PDPage) aus j-icc-n-xxxx PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+  pages[22](449 0 obj PDPage) aus k-mcid-x PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](450 0 obj PDContentStream)
+    operators[2]
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+  pages[23](453 0 obj PDPage) aus m-inline-x8 PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](454 0 obj PDContentStream)
+    operators[2]
+     inlineImage[0] PDXImage -containsAlternates -containsOPI -Interpolate -isMask BitsPerComponent=8
+      imageCS[0] PDDeviceRGB
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+  pages[24](457 0 obj PDPage) aus a-ab-leer-mitte PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](458 0 obj PDContentStream)
+    operators[2]
+     font[0](AAAAAA+Sonde) PDType1Font CharSet="/A//B/C" -charSetListsAllGlyphs -isStandard FirstChar=0 LastChar=255 Widths_size=256 Type="Font" Subtype="Type1" fontName="AAAAAA+Sonde" fontFileSubtype="Type1C" renderingMode=0 +containsFontFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+     usedGlyphs[0] Glyph name=".notdef" widthFromDictionary=1000 widthFromFontProgram=100 +isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph name="A" widthFromDictionary=1065 widthFromFontProgram=1000 +isGlyphPresent toUnicode="A" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[2] Glyph name="B" widthFromDictionary=1066 widthFromFontProgram=610 +isGlyphPresent toUnicode="B" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[3] Glyph name="C" widthFromDictionary=1067 widthFromFontProgram=1000 +isGlyphPresent toUnicode="C" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[4] Glyph name="D" widthFromDictionary=1068 widthFromFontProgram=100 -isGlyphPresent toUnicode="D" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[5] Glyph name="E" widthFromDictionary=1069 widthFromFontProgram=100 -isGlyphPresent toUnicode="E" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[6] Glyph name="F" widthFromDictionary=1070 widthFromFontProgram=100 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+  pages[25](465 0 obj PDPage) aus a-ab-leer-zwischen PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](466 0 obj PDContentStream)
+    operators[2]
+     font[0](AAAAAA+Sonde) PDType1Font CharSet="/A /B /C" +charSetListsAllGlyphs -isStandard FirstChar=0 LastChar=255 Widths_size=256 Type="Font" Subtype="Type1" fontName="AAAAAA+Sonde" fontFileSubtype="Type1C" renderingMode=0 +containsFontFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+     usedGlyphs[0] Glyph name=".notdef" widthFromDictionary=1000 widthFromFontProgram=100 +isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph name="A" widthFromDictionary=1065 widthFromFontProgram=1000 +isGlyphPresent toUnicode="A" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[2] Glyph name="B" widthFromDictionary=1066 widthFromFontProgram=610 +isGlyphPresent toUnicode="B" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[3] Glyph name="C" widthFromDictionary=1067 widthFromFontProgram=1000 +isGlyphPresent toUnicode="C" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[4] Glyph name="D" widthFromDictionary=1068 widthFromFontProgram=100 -isGlyphPresent toUnicode="D" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[5] Glyph name="E" widthFromDictionary=1069 widthFromFontProgram=100 -isGlyphPresent toUnicode="E" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[6] Glyph name="F" widthFromDictionary=1070 widthFromFontProgram=100 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+  pages[26](473 0 obj PDPage) aus a-ab-leer-zwischen2 PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](474 0 obj PDContentStream)
+    operators[2]
+     font[0](AAAAAA+Sonde) PDType1Font CharSet="/A  /B\n/C\t" +charSetListsAllGlyphs -isStandard FirstChar=0 LastChar=255 Widths_size=256 Type="Font" Subtype="Type1" fontName="AAAAAA+Sonde" fontFileSubtype="Type1C" renderingMode=0 +containsFontFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+     usedGlyphs[0] Glyph name=".notdef" widthFromDictionary=1000 widthFromFontProgram=100 +isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph name="A" widthFromDictionary=1065 widthFromFontProgram=1000 +isGlyphPresent toUnicode="A" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[2] Glyph name="B" widthFromDictionary=1066 widthFromFontProgram=610 +isGlyphPresent toUnicode="B" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[3] Glyph name="C" widthFromDictionary=1067 widthFromFontProgram=1000 +isGlyphPresent toUnicode="C" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[4] Glyph name="D" widthFromDictionary=1068 widthFromFontProgram=100 -isGlyphPresent toUnicode="D" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[5] Glyph name="E" widthFromDictionary=1069 widthFromFontProgram=100 -isGlyphPresent toUnicode="E" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[6] Glyph name="F" widthFromDictionary=1070 widthFromFontProgram=100 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+  pages[27](481 0 obj PDPage) aus a-ab-ohne-strich PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](482 0 obj PDContentStream)
+    operators[2]
+     font[0](AAAAAA+Sonde) PDType1Font CharSet="A/B/C" -charSetListsAllGlyphs -isStandard FirstChar=0 LastChar=255 Widths_size=256 Type="Font" Subtype="Type1" fontName="AAAAAA+Sonde" fontFileSubtype="Type1C" renderingMode=0 +containsFontFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+     usedGlyphs[0] Glyph name=".notdef" widthFromDictionary=1000 widthFromFontProgram=100 +isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph name="A" widthFromDictionary=1065 widthFromFontProgram=1000 +isGlyphPresent toUnicode="A" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[2] Glyph name="B" widthFromDictionary=1066 widthFromFontProgram=610 +isGlyphPresent toUnicode="B" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[3] Glyph name="C" widthFromDictionary=1067 widthFromFontProgram=1000 +isGlyphPresent toUnicode="C" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[4] Glyph name="D" widthFromDictionary=1068 widthFromFontProgram=100 -isGlyphPresent toUnicode="D" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[5] Glyph name="E" widthFromDictionary=1069 widthFromFontProgram=100 -isGlyphPresent toUnicode="E" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[6] Glyph name="F" widthFromDictionary=1070 widthFromFontProgram=100 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+  pages[28](489 0 obj PDPage) aus a-ab-text-davor PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](490 0 obj PDContentStream)
+    operators[2]
+     font[0](AAAAAA+Sonde) PDType1Font CharSet="x/A/B/C" -charSetListsAllGlyphs -isStandard FirstChar=0 LastChar=255 Widths_size=256 Type="Font" Subtype="Type1" fontName="AAAAAA+Sonde" fontFileSubtype="Type1C" renderingMode=0 +containsFontFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+     usedGlyphs[0] Glyph name=".notdef" widthFromDictionary=1000 widthFromFontProgram=100 +isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph name="A" widthFromDictionary=1065 widthFromFontProgram=1000 +isGlyphPresent toUnicode="A" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[2] Glyph name="B" widthFromDictionary=1066 widthFromFontProgram=610 +isGlyphPresent toUnicode="B" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[3] Glyph name="C" widthFromDictionary=1067 widthFromFontProgram=1000 +isGlyphPresent toUnicode="C" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[4] Glyph name="D" widthFromDictionary=1068 widthFromFontProgram=100 -isGlyphPresent toUnicode="D" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[5] Glyph name="E" widthFromDictionary=1069 widthFromFontProgram=100 -isGlyphPresent toUnicode="E" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[6] Glyph name="F" widthFromDictionary=1070 widthFromFontProgram=100 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+  pages[29](497 0 obj PDPage) aus a-ab-doppelt PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](498 0 obj PDContentStream)
+    operators[2]
+     font[0](AAAAAA+Sonde) PDType1Font CharSet="/A/B/C/A" +charSetListsAllGlyphs -isStandard FirstChar=0 LastChar=255 Widths_size=256 Type="Font" Subtype="Type1" fontName="AAAAAA+Sonde" fontFileSubtype="Type1C" renderingMode=0 +containsFontFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+     usedGlyphs[0] Glyph name=".notdef" widthFromDictionary=1000 widthFromFontProgram=100 +isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph name="A" widthFromDictionary=1065 widthFromFontProgram=1000 +isGlyphPresent toUnicode="A" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[2] Glyph name="B" widthFromDictionary=1066 widthFromFontProgram=610 +isGlyphPresent toUnicode="B" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[3] Glyph name="C" widthFromDictionary=1067 widthFromFontProgram=1000 +isGlyphPresent toUnicode="C" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[4] Glyph name="D" widthFromDictionary=1068 widthFromFontProgram=100 -isGlyphPresent toUnicode="D" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[5] Glyph name="E" widthFromDictionary=1069 widthFromFontProgram=100 -isGlyphPresent toUnicode="E" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[6] Glyph name="F" widthFromDictionary=1070 widthFromFontProgram=100 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+  pages[30](505 0 obj PDPage) aus a-ab-nul2 PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](506 0 obj PDContentStream)
+    operators[2]
+     font[0](AAAAAA+Sonde) PDType1Font CharSet="/A/B/C\0" +charSetListsAllGlyphs -isStandard FirstChar=0 LastChar=255 Widths_size=256 Type="Font" Subtype="Type1" fontName="AAAAAA+Sonde" fontFileSubtype="Type1C" renderingMode=0 +containsFontFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+     usedGlyphs[0] Glyph name=".notdef" widthFromDictionary=1000 widthFromFontProgram=100 +isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph name="A" widthFromDictionary=1065 widthFromFontProgram=1000 +isGlyphPresent toUnicode="A" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[2] Glyph name="B" widthFromDictionary=1066 widthFromFontProgram=610 +isGlyphPresent toUnicode="B" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[3] Glyph name="C" widthFromDictionary=1067 widthFromFontProgram=1000 +isGlyphPresent toUnicode="C" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[4] Glyph name="D" widthFromDictionary=1068 widthFromFontProgram=100 -isGlyphPresent toUnicode="D" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[5] Glyph name="E" widthFromDictionary=1069 widthFromFontProgram=100 -isGlyphPresent toUnicode="E" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[6] Glyph name="F" widthFromDictionary=1070 widthFromFontProgram=100 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+  pages[31](513 0 obj PDPage) aus a-raute--ab PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](514 0 obj PDContentStream)
+    operators[2]
+     font[0](AAAAAA+Sonde) PDType1Font CharSet="/A/B/C/AB" -charSetListsAllGlyphs -isStandard FirstChar=0 LastChar=255 Widths_size=256 Type="Font" Subtype="Type1" fontName="AAAAAA+Sonde" renderingMode=0 +containsFontFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+     usedGlyphs[0] Glyph widthFromDictionary=1065 widthFromFontProgram=1065 +isGlyphPresent toUnicode="A" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph widthFromDictionary=1066 widthFromFontProgram=1066 +isGlyphPresent toUnicode="B" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[2] Glyph widthFromDictionary=1067 widthFromFontProgram=1067 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[3] Glyph widthFromDictionary=1068 widthFromFontProgram=1068 +isGlyphPresent toUnicode="C" renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+  pages[32](521 0 obj PDPage) aus a-raute--raute PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](522 0 obj PDContentStream)
+    operators[2]
+     font[0](AAAAAA+Sonde) PDType1Font CharSet="/A/B/C/A#42" +charSetListsAllGlyphs -isStandard FirstChar=0 LastChar=255 Widths_size=256 Type="Font" Subtype="Type1" fontName="AAAAAA+Sonde" renderingMode=0 +containsFontFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+     usedGlyphs[0] Glyph widthFromDictionary=1065 widthFromFontProgram=1065 +isGlyphPresent toUnicode="A" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph widthFromDictionary=1066 widthFromFontProgram=1066 +isGlyphPresent toUnicode="B" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[2] Glyph widthFromDictionary=1067 widthFromFontProgram=1067 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[3] Glyph widthFromDictionary=1068 widthFromFontProgram=1068 +isGlyphPresent toUnicode="C" renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+  pages[33](529 0 obj PDPage) aus a-raute-ende--raute-ende PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](530 0 obj PDContentStream)
+    operators[2]
+     font[0](AAAAAA+Sonde) PDType1Font CharSet="/A/B/C/A#" -charSetListsAllGlyphs -isStandard FirstChar=0 LastChar=255 Widths_size=256 Type="Font" Subtype="Type1" fontName="AAAAAA+Sonde" renderingMode=0 +containsFontFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+     usedGlyphs[0] Glyph widthFromDictionary=1065 widthFromFontProgram=1065 +isGlyphPresent toUnicode="A" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph widthFromDictionary=1066 widthFromFontProgram=1066 +isGlyphPresent toUnicode="B" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[2] Glyph widthFromDictionary=1067 widthFromFontProgram=1067 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[3] Glyph widthFromDictionary=1068 widthFromFontProgram=1068 +isGlyphPresent toUnicode="C" renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+  pages[34](537 0 obj PDPage) aus b-raute--raute PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](538 0 obj PDContentStream)
+    operators[2]
+     font[0](AAAAAA+Sonde) PDType1Font CharSet="/A/B/C/A#42" +charSetListsAllGlyphs -isStandard FirstChar=0 LastChar=255 Widths_size=256 Type="Font" Subtype="Type1" fontName="AAAAAA+Sonde" renderingMode=0 +containsFontFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+     usedGlyphs[0] Glyph name="A" widthFromDictionary=1065 widthFromFontProgram=1065 +isGlyphPresent toUnicode="A" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph name="B" widthFromDictionary=1066 widthFromFontProgram=1066 +isGlyphPresent toUnicode="B" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[2] Glyph name="AB" widthFromDictionary=1067 widthFromFontProgram=0 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[3] Glyph name="C" widthFromDictionary=1068 widthFromFontProgram=1068 +isGlyphPresent toUnicode="C" renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+  pages[35](545 0 obj PDPage) aus c-raute--ab PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](546 0 obj PDContentStream)
+    operators[2]
+     font[0](AAAAAA+Sonde) PDType1Font CharSet="/A/B/C/A#42" +charSetListsAllGlyphs -isStandard FirstChar=0 LastChar=255 Widths_size=256 Type="Font" Subtype="Type1" fontName="AAAAAA+Sonde" renderingMode=0 +containsFontFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+     usedGlyphs[0] Glyph widthFromDictionary=1065 widthFromFontProgram=1065 +isGlyphPresent toUnicode="A" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph widthFromDictionary=1066 widthFromFontProgram=1066 +isGlyphPresent toUnicode="B" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[2] Glyph widthFromDictionary=1067 widthFromFontProgram=0 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[3] Glyph widthFromDictionary=1068 widthFromFontProgram=1068 +isGlyphPresent toUnicode="C" renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+  pages[36](553 0 obj PDPage) aus a-hoch--hoch PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](554 0 obj PDContentStream)
+    operators[2]
+     font[0](AAAAAA+Sonde) PDType1Font CharSet="/A/B/C/Aä" -charSetListsAllGlyphs -isStandard FirstChar=0 LastChar=255 Widths_size=256 Type="Font" Subtype="Type1" fontName="AAAAAA+Sonde" renderingMode=0 +containsFontFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+     usedGlyphs[0] Glyph widthFromDictionary=1065 widthFromFontProgram=1065 +isGlyphPresent toUnicode="A" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph widthFromDictionary=1066 widthFromFontProgram=1066 +isGlyphPresent toUnicode="B" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[2] Glyph widthFromDictionary=1067 widthFromFontProgram=0 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[3] Glyph widthFromDictionary=1068 widthFromFontProgram=1068 +isGlyphPresent toUnicode="C" renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+  pages[37](561 0 obj PDPage) aus a000-t1-ae PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](562 0 obj PDContentStream)
+    operators[2]
+     font[0](ABÃ¤) PDType1Font -charSetListsAllGlyphs -isStandard FirstChar=97 LastChar=97 Widths_size=1 Type="Font" Subtype="Type1" fontName="ABÃ¤" renderingMode=0 -containsFontFile
+      BaseFont[0] CosUnicodeName -isValidUtf8 unicodeValue="ABä" internalRepresentation="ABä"
+     usedGlyphs[0] Glyph name="a" toUnicode="a" renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="ABä" internalRepresentation="ABä"
+  pages[38](567 0 obj PDPage) aus a006-t1-doppelt-ae PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](568 0 obj PDContentStream)
+    operators[2]
+     font[0](ABÃÂ¤) PDType1Font -charSetListsAllGlyphs -isStandard FirstChar=97 LastChar=97 Widths_size=1 Type="Font" Subtype="Type1" fontName="ABÃ\u{83}Â¤" renderingMode=0 -containsFontFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="ABä" internalRepresentation="ABä"
+     usedGlyphs[0] Glyph name="a" toUnicode="a" renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="ABÃ¤" internalRepresentation="ABÃ¤"
+  pages[39](573 0 obj PDPage) aus b001-t3-ae PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](574 0 obj PDContentStream)
+    operators[2]
+     font[0](ABÃ¤) PDSimpleFont -isStandard FirstChar=97 LastChar=97 Widths_size=1 Type="Font" Subtype="Type3" fontName="ABÃ¤" renderingMode=0 -containsFontFile
+      charStrings[0](577 0 obj PDContentStream)
+       operators[2]
+        fillCS[0] PDDeviceGray
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="ABä" internalRepresentation="ABä"
+     usedGlyphs[0] Glyph name="a" widthFromDictionary=500 widthFromFontProgram=500 +isGlyphPresent toUnicode="a" renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+  pages[40](580 0 obj PDPage) aus c002-t0-ae PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](581 0 obj PDContentStream)
+    operators[2]
+     font[0](XY) PDType0Font cmapName="Identity-H" CMapOrdering="Identity" CMapRegistry="Adobe" CMapSupplement=0 CIDFontOrdering="Identity" CIDFontRegistry="Adobe" CIDFontSupplement=0 Type="Font" Subtype="Type0" fontName="XY" renderingMode=0 -containsFontFile
+      DescendantFonts[0](XY) PDCIDFont CIDToGIDMap="Identity" -containsCIDSet -cidSetListsAllGlyphs Type="Font" Subtype="CIDFontType2" fontName="XY" renderingMode=0 -containsFontFile
+       BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="XY" internalRepresentation="XY"
+      Encoding[0] PDCMap CMapName="Identity-H" -containsEmbeddedFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="XY" internalRepresentation="XY"
+     usedGlyphs[0] Glyph renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="XY" internalRepresentation="XY"
+  pages[41](587 0 obj PDPage) aus d003-cid-ae PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](588 0 obj PDContentStream)
+    operators[2]
+     font[0](ABÃ¤) PDType0Font cmapName="Identity-H" CMapOrdering="Identity" CMapRegistry="Adobe" CMapSupplement=0 CIDFontOrdering="Identity" CIDFontRegistry="Adobe" CIDFontSupplement=0 Type="Font" Subtype="Type0" fontName="ABÃ¤" renderingMode=0 -containsFontFile
+      DescendantFonts[0](ABÃ¤) PDCIDFont CIDToGIDMap="Identity" -containsCIDSet -cidSetListsAllGlyphs Type="Font" Subtype="CIDFontType2" fontName="ABÃ¤" renderingMode=0 -containsFontFile
+       BaseFont[0] CosUnicodeName -isValidUtf8 unicodeValue="ABä" internalRepresentation="ABä"
+      Encoding[0] PDCMap CMapName="Identity-H" -containsEmbeddedFile
+      BaseFont[0] CosUnicodeName -isValidUtf8 unicodeValue="ABä" internalRepresentation="ABä"
+     usedGlyphs[0] Glyph renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="ABä" internalRepresentation="ABä"
+  pages[42](594 0 obj PDPage) aus e082-gs-roh-e4 PDPage -containsAA -containsPresSteps +containsTransparency -containsGroupCS
+   contentStream[0](595 0 obj PDContentStream)
+    operators[0]
+     extGState[0] PDExtGState -containsTR -containsTR2 -containsHTP
+    operators[2]
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+  pages[43](598 0 obj PDPage) aus f083-sep-roh-e4 PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](599 0 obj PDContentStream)
+    operators[0]
+     colorSpace[0] PDSeparation +areTintAndAlternateConsistent
+      alternate[0] PDDeviceGray
+      colorantName[0] CosUnicodeName -isValidUtf8 unicodeValue="ABä" internalRepresentation="ABä"
+    operators[1]
+     colorSpace[0] PDSeparation +areTintAndAlternateConsistent
+      alternate[0] PDDeviceGray
+      colorantName[0] CosUnicodeName -isValidUtf8 unicodeValue="ABä" internalRepresentation="ABä"
+    operators[3]
+     fillCS[0] PDSeparation +areTintAndAlternateConsistent
+      alternate[0] PDDeviceGray
+      colorantName[0] CosUnicodeName -isValidUtf8 unicodeValue="ABä" internalRepresentation="ABä"
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName -isValidUtf8 unicodeValue="ABä" internalRepresentation="ABä"
+  pages[44](604 0 obj PDPage) aus a-mediabox-2-x200 PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](605 0 obj PDContentStream)
+    operators[1]
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0
+  pages[45](608 0 obj PDPage) aus a-cropbox-0-x5 PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](609 0 obj PDContentStream)
+    operators[1]
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   CropBox[0] CosBBox top=200 bottom=0 right=200
+  pages[46](612 0 obj PDPage) aus b-w-innen PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](613 0 obj PDContentStream)
+    operators[2]
+     font[0](AAAAAA+Sonde) PDType0Font cmapName="Identity-H" CMapOrdering="Identity" CMapRegistry="Adobe" CMapSupplement=0 CIDFontOrdering="Identity" CIDFontRegistry="Adobe" CIDFontSupplement=0 Type="Font" Subtype="Type0" fontName="AAAAAA+Sonde" renderingMode=0 +containsFontFile
+      DescendantFonts[0](AAAAAA+Sonde) PDCIDFont CIDToGIDMap="Identity" -containsCIDSet +cidSetListsAllGlyphs Type="Font" Subtype="CIDFontType2" fontName="AAAAAA+Sonde" renderingMode=0 +containsFontFile
+       BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+      Encoding[0] PDCMap CMapName="Identity-H" -containsEmbeddedFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+     usedGlyphs[0] Glyph name=".notdef" widthFromDictionary=777 widthFromFontProgram=100 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph widthFromDictionary=777 widthFromFontProgram=110 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[2] Glyph widthFromDictionary=502 widthFromFontProgram=120 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[3] Glyph widthFromDictionary=777 widthFromFontProgram=130 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[4] Glyph widthFromDictionary=777 widthFromFontProgram=140 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[5] Glyph widthFromDictionary=777 widthFromFontProgram=150 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+  pages[47](621 0 obj PDPage) aus b-w-innen-2 PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](622 0 obj PDContentStream)
+    operators[2]
+     font[0](AAAAAA+Sonde) PDType0Font cmapName="Identity-H" CMapOrdering="Identity" CMapRegistry="Adobe" CMapSupplement=0 CIDFontOrdering="Identity" CIDFontRegistry="Adobe" CIDFontSupplement=0 Type="Font" Subtype="Type0" fontName="AAAAAA+Sonde" renderingMode=0 +containsFontFile
+      DescendantFonts[0](AAAAAA+Sonde) PDCIDFont CIDToGIDMap="Identity" -containsCIDSet +cidSetListsAllGlyphs Type="Font" Subtype="CIDFontType2" fontName="AAAAAA+Sonde" renderingMode=0 +containsFontFile
+       BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+      Encoding[0] PDCMap CMapName="Identity-H" -containsEmbeddedFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+     usedGlyphs[0] Glyph name=".notdef" widthFromDictionary=777 widthFromFontProgram=100 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph widthFromDictionary=501 widthFromFontProgram=110 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[2] Glyph widthFromDictionary=777 widthFromFontProgram=120 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[3] Glyph widthFromDictionary=503 widthFromFontProgram=130 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[4] Glyph widthFromDictionary=503 widthFromFontProgram=140 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[5] Glyph widthFromDictionary=777 widthFromFontProgram=150 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+  pages[48](630 0 obj PDPage) aus c-dw-text PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](631 0 obj PDContentStream)
+    operators[2]
+     font[0](AAAAAA+Sonde) PDType0Font cmapName="Identity-H" CMapOrdering="Identity" CMapRegistry="Adobe" CMapSupplement=0 CIDFontOrdering="Identity" CIDFontRegistry="Adobe" CIDFontSupplement=0 Type="Font" Subtype="Type0" fontName="AAAAAA+Sonde" renderingMode=0 +containsFontFile
+      DescendantFonts[0](AAAAAA+Sonde) PDCIDFont CIDToGIDMap="Identity" -containsCIDSet +cidSetListsAllGlyphs Type="Font" Subtype="CIDFontType2" fontName="AAAAAA+Sonde" renderingMode=0 +containsFontFile
+       BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+      Encoding[0] PDCMap CMapName="Identity-H" -containsEmbeddedFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+     usedGlyphs[0] Glyph name=".notdef" widthFromDictionary=1000 widthFromFontProgram=100 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph widthFromDictionary=1000 widthFromFontProgram=110 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[2] Glyph widthFromDictionary=1000 widthFromFontProgram=120 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[3] Glyph widthFromDictionary=1000 widthFromFontProgram=130 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[4] Glyph widthFromDictionary=1000 widthFromFontProgram=140 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[5] Glyph widthFromDictionary=1000 widthFromFontProgram=150 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+  pages[49](639 0 obj PDPage) aus c-missing-text PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](640 0 obj PDContentStream)
+    operators[2]
+     font[0](AAAAAA+Sonde) PDTrueTypeFont -isSymbolic Encoding="WinAnsiEncoding" -containsDifferences +differencesAreUnicodeCompliant -isStandard FirstChar=65 LastChar=65 Widths_size=1 Type="Font" Subtype="TrueType" fontName="AAAAAA+Sonde" renderingMode=0 +containsFontFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+      fontFile[0] TrueTypeFontProgram -isSymbolic -cmap30Present nrCmaps=2
+     usedGlyphs[0] Glyph name="space" widthFromDictionary=555 widthFromFontProgram=110 +isGlyphPresent toUnicode=" " renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph name="A" widthFromDictionary=500 widthFromFontProgram=120 +isGlyphPresent toUnicode="A" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[2] Glyph name="B" widthFromDictionary=555 widthFromFontProgram=130 +isGlyphPresent toUnicode="B" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[3] Glyph name="C" widthFromDictionary=555 widthFromFontProgram=210 +isGlyphPresent toUnicode="C" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[4] Glyph name="D" widthFromDictionary=555 widthFromFontProgram=100 -isGlyphPresent toUnicode="D" renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+  pages[50](647 0 obj PDPage) aus d-flags-t4 PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](648 0 obj PDContentStream)
+    operators[2]
+     font[0](AAAAAA+Sonde) PDTrueTypeFont +isSymbolic Encoding="WinAnsiEncoding" -containsDifferences +differencesAreUnicodeCompliant -isStandard FirstChar=0 LastChar=255 Widths_size=256 Type="Font" Subtype="TrueType" fontName="AAAAAA+Sonde" renderingMode=0 +containsFontFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+      fontFile[0] TrueTypeFontProgram +isSymbolic -cmap30Present nrCmaps=2
+     usedGlyphs[0] Glyph name=" " widthFromDictionary=1032 widthFromFontProgram=110 +isGlyphPresent toUnicode=" " renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph name=" " widthFromDictionary=1065 widthFromFontProgram=130 +isGlyphPresent toUnicode="A" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[2] Glyph name=" " widthFromDictionary=1066 widthFromFontProgram=120 +isGlyphPresent toUnicode="B" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[3] Glyph name=" " widthFromDictionary=1067 widthFromFontProgram=210 +isGlyphPresent toUnicode="C" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[4] Glyph name=" " widthFromDictionary=1068 widthFromFontProgram=100 -isGlyphPresent toUnicode="D" renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+  pages[51](655 0 obj PDPage) aus d-flags-ohne-enc-t32 PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](656 0 obj PDContentStream)
+    operators[2]
+     font[0](AAAAAA+Sonde) PDTrueTypeFont -isSymbolic -containsDifferences +differencesAreUnicodeCompliant -isStandard FirstChar=0 LastChar=255 Widths_size=256 Type="Font" Subtype="TrueType" fontName="AAAAAA+Sonde" renderingMode=0 +containsFontFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+      fontFile[0] TrueTypeFontProgram -isSymbolic -cmap30Present nrCmaps=2
+     usedGlyphs[0] Glyph name=" " widthFromDictionary=1032 widthFromFontProgram=110 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph name=" " widthFromDictionary=1065 widthFromFontProgram=130 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[2] Glyph name=" " widthFromDictionary=1066 widthFromFontProgram=120 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[3] Glyph name=" " widthFromDictionary=1067 widthFromFontProgram=210 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[4] Glyph name=" " widthFromDictionary=1068 widthFromFontProgram=100 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+  pages[52](663 0 obj PDPage) aus e-diff-text PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](664 0 obj PDContentStream)
+    operators[2]
+     font[0](AAAAAA+Sonde) PDTrueTypeFont -isSymbolic Encoding="WinAnsiEncoding" +containsDifferences +differencesAreUnicodeCompliant -isStandard FirstChar=0 LastChar=255 Widths_size=256 Type="Font" Subtype="TrueType" fontName="AAAAAA+Sonde" renderingMode=0 +containsFontFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+      fontFile[0] TrueTypeFontProgram -isSymbolic -cmap30Present nrCmaps=2
+     usedGlyphs[0] Glyph name="space" widthFromDictionary=1032 widthFromFontProgram=110 +isGlyphPresent toUnicode=" " renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph name="A" widthFromDictionary=1065 widthFromFontProgram=120 +isGlyphPresent toUnicode="A" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[2] Glyph name="B" widthFromDictionary=1066 widthFromFontProgram=130 +isGlyphPresent toUnicode="B" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[3] Glyph name="C" widthFromDictionary=1067 widthFromFontProgram=210 +isGlyphPresent toUnicode="C" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[4] Glyph name="A" widthFromDictionary=1068 widthFromFontProgram=120 +isGlyphPresent toUnicode="A" renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+  pages[53](671 0 obj PDPage) aus e-diff-text-mitte PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](672 0 obj PDContentStream)
+    operators[2]
+     font[0](AAAAAA+Sonde) PDTrueTypeFont -isSymbolic Encoding="WinAnsiEncoding" +containsDifferences +differencesAreUnicodeCompliant -isStandard FirstChar=0 LastChar=255 Widths_size=256 Type="Font" Subtype="TrueType" fontName="AAAAAA+Sonde" renderingMode=0 +containsFontFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+      fontFile[0] TrueTypeFontProgram -isSymbolic -cmap30Present nrCmaps=2
+     usedGlyphs[0] Glyph name="space" widthFromDictionary=1032 widthFromFontProgram=110 +isGlyphPresent toUnicode=" " renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph name="B" widthFromDictionary=1065 widthFromFontProgram=130 +isGlyphPresent toUnicode="B" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[2] Glyph name="C" widthFromDictionary=1066 widthFromFontProgram=210 +isGlyphPresent toUnicode="C" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[3] Glyph name="C" widthFromDictionary=1067 widthFromFontProgram=210 +isGlyphPresent toUnicode="C" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[4] Glyph name="D" widthFromDictionary=1068 widthFromFontProgram=100 -isGlyphPresent toUnicode="D" renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+  pages[54](679 0 obj PDPage) aus e-diff-real PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](680 0 obj PDContentStream)
+    operators[2]
+     font[0](AAAAAA+Sonde) PDTrueTypeFont -isSymbolic Encoding="WinAnsiEncoding" +containsDifferences +differencesAreUnicodeCompliant -isStandard FirstChar=0 LastChar=255 Widths_size=256 Type="Font" Subtype="TrueType" fontName="AAAAAA+Sonde" renderingMode=0 +containsFontFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+      fontFile[0] TrueTypeFontProgram -isSymbolic -cmap30Present nrCmaps=2
+     usedGlyphs[0] Glyph name="space" widthFromDictionary=1032 widthFromFontProgram=110 +isGlyphPresent toUnicode=" " renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph name="A" widthFromDictionary=1065 widthFromFontProgram=120 +isGlyphPresent toUnicode="A" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[2] Glyph name="B" widthFromDictionary=1066 widthFromFontProgram=130 +isGlyphPresent toUnicode="B" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[3] Glyph name="C" widthFromDictionary=1067 widthFromFontProgram=210 +isGlyphPresent toUnicode="C" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[4] Glyph name="D" widthFromDictionary=1068 widthFromFontProgram=100 -isGlyphPresent toUnicode="D" renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+  pages[55](687 0 obj PDPage) aus f-supp-cid-t1 PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](688 0 obj PDContentStream)
+    operators[2]
+     font[0](AAAAAA+Sonde) PDType0Font cmapName="Identity-H" CMapOrdering="Identity" CMapRegistry="Adobe" CMapSupplement=0 CIDFontOrdering="Identity" CIDFontRegistry="Adobe" CIDFontSupplement=1 Type="Font" Subtype="Type0" fontName="AAAAAA+Sonde" renderingMode=0 +containsFontFile
+      DescendantFonts[0](AAAAAA+Sonde) PDCIDFont CIDToGIDMap="Identity" -containsCIDSet +cidSetListsAllGlyphs Type="Font" Subtype="CIDFontType2" fontName="AAAAAA+Sonde" renderingMode=0 +containsFontFile
+       BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+      Encoding[0] PDCMap CMapName="Identity-H" -containsEmbeddedFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+     usedGlyphs[0] Glyph name=".notdef" widthFromDictionary=777 widthFromFontProgram=100 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph widthFromDictionary=777 widthFromFontProgram=110 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[2] Glyph widthFromDictionary=777 widthFromFontProgram=120 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[3] Glyph widthFromDictionary=777 widthFromFontProgram=130 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[4] Glyph widthFromDictionary=777 widthFromFontProgram=140 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[5] Glyph widthFromDictionary=777 widthFromFontProgram=150 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+  pages[56](696 0 obj PDPage) aus f-supp-cmap-t1 PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](697 0 obj PDContentStream)
+    operators[2]
+     font[0](AAAAAA+Sonde) PDType0Font cmapName="Eigen" CMapOrdering="Identity" CMapRegistry="Adobe" CMapSupplement=1 CIDFontOrdering="Identity" CIDFontRegistry="Adobe" CIDFontSupplement=0 Type="Font" Subtype="Type0" fontName="AAAAAA+Sonde" renderingMode=0 +containsFontFile
+      DescendantFonts[0](AAAAAA+Sonde) PDCIDFont CIDToGIDMap="Identity" -containsCIDSet +cidSetListsAllGlyphs Type="Font" Subtype="CIDFontType2" fontName="AAAAAA+Sonde" renderingMode=0 +containsFontFile
+       BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+      Encoding[0] PDCMap CMapName="Eigen" +containsEmbeddedFile
+       embeddedFile[0] CMapFile WMode=0 dictWMode=0 maximalCID=65535
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+     usedGlyphs[0] Glyph name=".notdef" widthFromDictionary=777 widthFromFontProgram=100 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph widthFromDictionary=777 widthFromFontProgram=110 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[2] Glyph widthFromDictionary=777 widthFromFontProgram=120 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[3] Glyph widthFromDictionary=777 widthFromFontProgram=130 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[4] Glyph widthFromDictionary=777 widthFromFontProgram=140 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[5] Glyph widthFromDictionary=777 widthFromFontProgram=150 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+  pages[57](706 0 obj PDPage) aus f-wmode-1-t1 PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](707 0 obj PDContentStream)
+    operators[2]
+     font[0](AAAAAA+Sonde) PDType0Font cmapName="Eigen" CMapOrdering="Identity" CMapRegistry="Adobe" CMapSupplement=0 CIDFontOrdering="Identity" CIDFontRegistry="Adobe" CIDFontSupplement=0 Type="Font" Subtype="Type0" fontName="AAAAAA+Sonde" renderingMode=0 +containsFontFile
+      DescendantFonts[0](AAAAAA+Sonde) PDCIDFont CIDToGIDMap="Identity" -containsCIDSet +cidSetListsAllGlyphs Type="Font" Subtype="CIDFontType2" fontName="AAAAAA+Sonde" renderingMode=0 +containsFontFile
+       BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+      Encoding[0] PDCMap CMapName="Eigen" +containsEmbeddedFile
+       embeddedFile[0] CMapFile WMode=1 dictWMode=1 maximalCID=65535
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+     usedGlyphs[0] Glyph name=".notdef" widthFromDictionary=777 widthFromFontProgram=100 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph widthFromDictionary=777 widthFromFontProgram=110 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[2] Glyph widthFromDictionary=777 widthFromFontProgram=120 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[3] Glyph widthFromDictionary=777 widthFromFontProgram=130 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[4] Glyph widthFromDictionary=777 widthFromFontProgram=140 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[5] Glyph widthFromDictionary=777 widthFromFontProgram=150 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+  pages[58](716 0 obj PDPage) aus f-wmode-0-t1 PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](717 0 obj PDContentStream)
+    operators[2]
+     font[0](AAAAAA+Sonde) PDType0Font cmapName="Eigen" CMapOrdering="Identity" CMapRegistry="Adobe" CMapSupplement=0 CIDFontOrdering="Identity" CIDFontRegistry="Adobe" CIDFontSupplement=0 Type="Font" Subtype="Type0" fontName="AAAAAA+Sonde" renderingMode=0 +containsFontFile
+      DescendantFonts[0](AAAAAA+Sonde) PDCIDFont CIDToGIDMap="Identity" -containsCIDSet +cidSetListsAllGlyphs Type="Font" Subtype="CIDFontType2" fontName="AAAAAA+Sonde" renderingMode=0 +containsFontFile
+       BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+      Encoding[0] PDCMap CMapName="Eigen" +containsEmbeddedFile
+       embeddedFile[0] CMapFile WMode=0 dictWMode=1 maximalCID=65535
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+     usedGlyphs[0] Glyph name=".notdef" widthFromDictionary=777 widthFromFontProgram=100 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph widthFromDictionary=777 widthFromFontProgram=110 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[2] Glyph widthFromDictionary=777 widthFromFontProgram=120 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[3] Glyph widthFromDictionary=777 widthFromFontProgram=130 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[4] Glyph widthFromDictionary=777 widthFromFontProgram=140 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[5] Glyph widthFromDictionary=777 widthFromFontProgram=150 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+  pages[59](726 0 obj PDPage) aus g-t3-text PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](727 0 obj PDContentStream)
+    operators[2]
+     font[0] PDSimpleFont -isStandard FirstChar=97 LastChar=97 Widths_size=1 Type="Font" Subtype="Type3" renderingMode=0 -containsFontFile
+     usedGlyphs[0] Glyph name="a" widthFromDictionary=500 widthFromFontProgram=0 +isGlyphPresent toUnicode="a" renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+  pages[60](748 0 obj PDPage) aus g-t3-text-2 PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](749 0 obj PDContentStream)
+    operators[2]
+     font[0] PDSimpleFont -isStandard FirstChar=97 LastChar=97 Widths_size=1 Type="Font" Subtype="Type3" renderingMode=0 -containsFontFile
+     usedGlyphs[0] Glyph name="a" widthFromDictionary=500 widthFromFontProgram=500 +isGlyphPresent toUnicode="a" renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+  pages[61](770 0 obj PDPage) aus g-t3-d1-text PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](771 0 obj PDContentStream)
+    operators[2]
+     font[0] PDSimpleFont -isStandard FirstChar=97 LastChar=97 Widths_size=1 Type="Font" Subtype="Type3" renderingMode=0 -containsFontFile
+     usedGlyphs[0] Glyph name="a" widthFromDictionary=500 widthFromFontProgram=0 +isGlyphPresent toUnicode="a" renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+  pages[62](792 0 obj PDPage) aus g-t3-ohne-text PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](793 0 obj PDContentStream)
+    operators[2]
+     font[0] PDSimpleFont -isStandard FirstChar=97 LastChar=97 Widths_size=1 Type="Font" Subtype="Type3" renderingMode=0 -containsFontFile
+     usedGlyphs[0] Glyph name="a" widthFromDictionary=500 widthFromFontProgram=0 +isGlyphPresent toUnicode="a" renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+  pages[63](814 0 obj PDPage) aus i-funktion-t2 PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](815 0 obj PDContentStream)
+    operators[0]
+     colorSpace[0] PDSeparation +areTintAndAlternateConsistent
+      alternate[0] PDDeviceGray
+      colorantName[0] CosUnicodeName +isValidUtf8 unicodeValue="X" internalRepresentation="X"
+    operators[1]
+     colorSpace[0] PDSeparation +areTintAndAlternateConsistent
+      alternate[0] PDDeviceGray
+      colorantName[0] CosUnicodeName +isValidUtf8 unicodeValue="X" internalRepresentation="X"
+    operators[3]
+     fillCS[0] PDSeparation +areTintAndAlternateConsistent
+      alternate[0] PDDeviceGray
+      colorantName[0] CosUnicodeName +isValidUtf8 unicodeValue="X" internalRepresentation="X"
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="X" internalRepresentation="X"
+  pages[64](829 0 obj PDPage) aus i-funktion-strom-t4 PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](830 0 obj PDContentStream)
+    operators[0]
+     colorSpace[0] PDSeparation -areTintAndAlternateConsistent
+      alternate[0] PDDeviceGray
+      colorantName[0] CosUnicodeName +isValidUtf8 unicodeValue="X" internalRepresentation="X"
+    operators[1]
+     colorSpace[0] PDSeparation -areTintAndAlternateConsistent
+      alternate[0] PDDeviceGray
+      colorantName[0] CosUnicodeName +isValidUtf8 unicodeValue="X" internalRepresentation="X"
+    operators[3]
+     fillCS[0] PDSeparation -areTintAndAlternateConsistent
+      alternate[0] PDDeviceGray
+      colorantName[0] CosUnicodeName +isValidUtf8 unicodeValue="X" internalRepresentation="X"
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="X" internalRepresentation="X"
+  pages[65](843 0 obj PDPage) aus a001-strich PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](844 0 obj PDContentStream)
+    operators[2]
+     font[0](ABA) PDType1Font -charSetListsAllGlyphs -isStandard FirstChar=97 LastChar=97 Widths_size=1 Type="Font" Subtype="Type1" fontName="ABA" renderingMode=0 -containsFontFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="ABA" internalRepresentation="ABA"
+     usedGlyphs[0] Glyph name="a" toUnicode="a" renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="ABA" internalRepresentation="ABA"
+  pages[66](849 0 obj PDPage) aus a009-strich PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](850 0 obj PDContentStream)
+    operators[2]
+     font[0](AB#4) PDType1Font -charSetListsAllGlyphs -isStandard FirstChar=97 LastChar=97 Widths_size=1 Type="Font" Subtype="Type1" fontName="AB#4" renderingMode=0 -containsFontFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AB#4" internalRepresentation="AB#4"
+     usedGlyphs[0] Glyph name="a" toUnicode="a" renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AB#4" internalRepresentation="AB#4"
+  pages[67](855 0 obj PDPage) aus a017-strich PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](856 0 obj PDContentStream)
+    operators[2]
+     font[0](AB#) PDType1Font -charSetListsAllGlyphs -isStandard FirstChar=97 LastChar=97 Widths_size=1 Type="Font" Subtype="Type1" fontName="AB#" renderingMode=0 -containsFontFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AB#" internalRepresentation="AB#"
+     usedGlyphs[0] Glyph name="a" toUnicode="a" renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AB#" internalRepresentation="AB#"
+  pages[68](861 0 obj PDPage) aus a025-strich PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](862 0 obj PDContentStream)
+    operators[2]
+     font[0](AB#A) PDType1Font -charSetListsAllGlyphs -isStandard FirstChar=97 LastChar=97 Widths_size=1 Type="Font" Subtype="Type1" fontName="AB#A" renderingMode=0 -containsFontFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AB#A" internalRepresentation="AB#A"
+     usedGlyphs[0] Glyph name="a" toUnicode="a" renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AB#A" internalRepresentation="AB#A"
+  pages[69](867 0 obj PDPage) aus a033-strich PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](868 0 obj PDContentStream)
+    operators[2]
+     font[0](AB#4G) PDType1Font -charSetListsAllGlyphs -isStandard FirstChar=97 LastChar=97 Widths_size=1 Type="Font" Subtype="Type1" fontName="AB#4G" renderingMode=0 -containsFontFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AB#4G" internalRepresentation="AB#4G"
+     usedGlyphs[0] Glyph name="a" toUnicode="a" renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AB#4G" internalRepresentation="AB#4G"
+  pages[70](873 0 obj PDPage) aus a065-strich PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](874 0 obj PDContentStream)
+    operators[2]
+     font[0](A) PDType1Font -charSetListsAllGlyphs -isStandard FirstChar=97 LastChar=97 Widths_size=1 Type="Font" Subtype="Type1" fontName="A" renderingMode=0 -containsFontFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="A" internalRepresentation="A"
+     usedGlyphs[0] Glyph name="a" toUnicode="a" renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="A" internalRepresentation="A"
+  pages[71](879 0 obj PDPage) aus a129-strich PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](880 0 obj PDContentStream)
+    operators[2]
+     font[0](A ) PDType1Font -charSetListsAllGlyphs -isStandard FirstChar=97 LastChar=97 Widths_size=1 Type="Font" Subtype="Type1" fontName="A\0" renderingMode=0 -containsFontFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="A\0" internalRepresentation="A\0"
+     usedGlyphs[0] Glyph name="a" toUnicode="a" renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="A\0" internalRepresentation="A\0"
+  pages[72](885 0 obj PDPage) aus a153-strich PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](886 0 obj PDContentStream)
+    operators[2]
+     font[0](A/B) PDType1Font -charSetListsAllGlyphs -isStandard FirstChar=97 LastChar=97 Widths_size=1 Type="Font" Subtype="Type1" fontName="A/B" renderingMode=0 -containsFontFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="A/B" internalRepresentation="A/B"
+     usedGlyphs[0] Glyph name="a" toUnicode="a" renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="A/B" internalRepresentation="A/B"
+  pages[73](891 0 obj PDPage) aus b216-gleich PDPage -containsAA -containsPresSteps +containsTransparency -containsGroupCS
+   contentStream[0](892 0 obj PDContentStream)
+    operators[0]
+     extGState[0] PDExtGState -containsTR -containsTR2 -containsHTP
+    operators[2]
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+  pages[74](895 0 obj PDPage) aus b234-gleich PDPage -containsAA -containsPresSteps +containsTransparency -containsGroupCS
+   contentStream[0](896 0 obj PDContentStream)
+    operators[0]
+     extGState[0] PDExtGState -containsTR -containsTR2 -containsHTP
+    operators[2]
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+  pages[0](4 0 obj PDPage) aus a-bits-x8
+   contentStream[0](5 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[1](35 0 obj PDPage) aus a-bits-xxx
+   contentStream[0](36 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[2](66 0 obj PDPage) aus a-bits-verweis-x8
+   contentStream[0](67 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[3](98 0 obj PDPage) aus a-bits-leer
+   contentStream[0](99 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[4](129 0 obj PDPage) aus b-muster-strom-x
+   contentStream[0](130 0 obj PDContentStream)
+    operators[1]
+     colorSpace[0](140 0 obj PDTilingPattern)
+      contentStream[0](140 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+   contentStream[0](130 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[5](143 0 obj PDPage) aus b-muster-dict-xx
+   contentStream[0](144 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[6](157 0 obj PDPage) aus b-muster-dict-xxx
+   contentStream[0](158 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[7](171 0 obj PDPage) aus c-opm-x
+   contentStream[0](172 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[8](191 0 obj PDPage) aus c-opm-leer
+   contentStream[0](192 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[9](211 0 obj PDPage) aus d-ca-leer
+   contentStream[0](212 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[10](215 0 obj PDPage) aus d-ca-x
+   contentStream[0](216 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[11](219 0 obj PDPage) aus e-smaskin-x
+   contentStream[0](220 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[12](250 0 obj PDPage) aus f-anm-F-xxxx
+   contentStream[0](251 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[13](281 0 obj PDPage) aus f-anm-CA-leer
+   contentStream[0](282 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[14](312 0 obj PDPage) aus f-anm-rect-x
+   contentStream[0](313 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[15](343 0 obj PDPage) aus g-widths-xxx
+   contentStream[0](344 0 obj PDContentStream)
+    operators[2]
+     font[0]
+      charStrings[0](362 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+   contentStream[0](344 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[16](365 0 obj PDPage) aus g-widths-x8
+   contentStream[0](366 0 obj PDContentStream)
+    operators[2]
+     font[0]
+      charStrings[0](384 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+   contentStream[0](366 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[17](387 0 obj PDPage) aus h-paint-xx
+   contentStream[0](388 0 obj PDContentStream)
+    operators[1]
+     colorSpace[0](398 0 obj PDTilingPattern)
+      contentStream[0](398 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+   contentStream[0](388 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[18](401 0 obj PDPage) aus i-ht-x
+   contentStream[0](402 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[19](405 0 obj PDPage) aus i-ht-xx
+   contentStream[0](406 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[20](409 0 obj PDPage) aus j-icc-n-xxx
+   contentStream[0](410 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[21](429 0 obj PDPage) aus j-icc-n-xxxx
+   contentStream[0](430 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[22](449 0 obj PDPage) aus k-mcid-x
+   contentStream[0](450 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[23](453 0 obj PDPage) aus m-inline-x8
+   contentStream[0](454 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[24](457 0 obj PDPage) aus a-ab-leer-mitte
+   contentStream[0](458 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[25](465 0 obj PDPage) aus a-ab-leer-zwischen
+   contentStream[0](466 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[26](473 0 obj PDPage) aus a-ab-leer-zwischen2
+   contentStream[0](474 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[27](481 0 obj PDPage) aus a-ab-ohne-strich
+   contentStream[0](482 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[28](489 0 obj PDPage) aus a-ab-text-davor
+   contentStream[0](490 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[29](497 0 obj PDPage) aus a-ab-doppelt
+   contentStream[0](498 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[30](505 0 obj PDPage) aus a-ab-nul2
+   contentStream[0](506 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[31](513 0 obj PDPage) aus a-raute--ab
+   contentStream[0](514 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[32](521 0 obj PDPage) aus a-raute--raute
+   contentStream[0](522 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[33](529 0 obj PDPage) aus a-raute-ende--raute-ende
+   contentStream[0](530 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[34](537 0 obj PDPage) aus b-raute--raute
+   contentStream[0](538 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[35](545 0 obj PDPage) aus c-raute--ab
+   contentStream[0](546 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[36](553 0 obj PDPage) aus a-hoch--hoch
+   contentStream[0](554 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[37](561 0 obj PDPage) aus a000-t1-ae
+   contentStream[0](562 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[38](567 0 obj PDPage) aus a006-t1-doppelt-ae
+   contentStream[0](568 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[39](573 0 obj PDPage) aus b001-t3-ae
+   contentStream[0](574 0 obj PDContentStream)
+    operators[2]
+     font[0](ABÃ¤)
+      charStrings[0](577 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+   contentStream[0](574 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[40](580 0 obj PDPage) aus c002-t0-ae
+   contentStream[0](581 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[41](587 0 obj PDPage) aus d003-cid-ae
+   contentStream[0](588 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[42](594 0 obj PDPage) aus e082-gs-roh-e4
+   contentStream[0](595 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[43](598 0 obj PDPage) aus f083-sep-roh-e4
+   contentStream[0](599 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[44](604 0 obj PDPage) aus a-mediabox-2-x200
+   contentStream[0](605 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[45](608 0 obj PDPage) aus a-cropbox-0-x5
+   contentStream[0](609 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[46](612 0 obj PDPage) aus b-w-innen
+   contentStream[0](613 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[47](621 0 obj PDPage) aus b-w-innen-2
+   contentStream[0](622 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[48](630 0 obj PDPage) aus c-dw-text
+   contentStream[0](631 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[49](639 0 obj PDPage) aus c-missing-text
+   contentStream[0](640 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[50](647 0 obj PDPage) aus d-flags-t4
+   contentStream[0](648 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[51](655 0 obj PDPage) aus d-flags-ohne-enc-t32
+   contentStream[0](656 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[52](663 0 obj PDPage) aus e-diff-text
+   contentStream[0](664 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[53](671 0 obj PDPage) aus e-diff-text-mitte
+   contentStream[0](672 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[54](679 0 obj PDPage) aus e-diff-real
+   contentStream[0](680 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[55](687 0 obj PDPage) aus f-supp-cid-t1
+   contentStream[0](688 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[56](696 0 obj PDPage) aus f-supp-cmap-t1
+   contentStream[0](697 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[57](706 0 obj PDPage) aus f-wmode-1-t1
+   contentStream[0](707 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[58](716 0 obj PDPage) aus f-wmode-0-t1
+   contentStream[0](717 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[59](726 0 obj PDPage) aus g-t3-text
+   contentStream[0](727 0 obj PDContentStream)
+    operators[2]
+     font[0]
+      charStrings[0](745 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+   contentStream[0](727 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[60](748 0 obj PDPage) aus g-t3-text-2
+   contentStream[0](749 0 obj PDContentStream)
+    operators[2]
+     font[0]
+      charStrings[0](767 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+   contentStream[0](749 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[61](770 0 obj PDPage) aus g-t3-d1-text
+   contentStream[0](771 0 obj PDContentStream)
+    operators[2]
+     font[0]
+      charStrings[0](789 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+   contentStream[0](771 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[62](792 0 obj PDPage) aus g-t3-ohne-text
+   contentStream[0](793 0 obj PDContentStream)
+    operators[2]
+     font[0]
+      charStrings[0](811 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+   contentStream[0](793 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[63](814 0 obj PDPage) aus i-funktion-t2
+   contentStream[0](815 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[64](829 0 obj PDPage) aus i-funktion-strom-t4
+   contentStream[0](830 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[65](843 0 obj PDPage) aus a001-strich
+   contentStream[0](844 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[66](849 0 obj PDPage) aus a009-strich
+   contentStream[0](850 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[67](855 0 obj PDPage) aus a017-strich
+   contentStream[0](856 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[68](861 0 obj PDPage) aus a025-strich
+   contentStream[0](862 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[69](867 0 obj PDPage) aus a033-strich
+   contentStream[0](868 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[70](873 0 obj PDPage) aus a065-strich
+   contentStream[0](874 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[71](879 0 obj PDPage) aus a129-strich
+   contentStream[0](880 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[72](885 0 obj PDPage) aus a153-strich
+   contentStream[0](886 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[73](891 0 obj PDPage) aus b216-gleich
+   contentStream[0](892 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[74](895 0 obj PDPage) aus b234-gleich
+   contentStream[0](896 0 obj PDContentStream) PDContentStream inheritedResourceNames=""

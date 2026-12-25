@@ -1,0 +1,7 @@
+/CMapName /B5pc-H def
+1 begincodespacerange
+<00> <80>
+endcodespacerange
+1 begincidrange
+<20> <7e> 1
+endcidrange

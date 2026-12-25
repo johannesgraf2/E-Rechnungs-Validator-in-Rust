@@ -1,0 +1,10 @@
+/CMapName /GBK-EUC-H def
+2 begincodespacerange
+<00> <80>
+<8140> <FEFE>
+endcodespacerange
+3 begincidrange
+<20> <20> 7716
+<a1a1> <a1fe> 96
+<b0a1> <b0fe> 940
+endcidrange

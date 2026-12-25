@@ -1,0 +1,12 @@
+validation
+xml
+info
+version 2
+profile urn:cen.eu:en16931:2017#conformant#urn:factur-x.eu:1p0:extended
+rules
+failed 0
+messages
+warning type=10 Sub invoice line hierarchy mismatch: GROUP line 1 has total 99.00 but sum of child lines is 96.50
+summary status=valid
+messages
+summary status=valid

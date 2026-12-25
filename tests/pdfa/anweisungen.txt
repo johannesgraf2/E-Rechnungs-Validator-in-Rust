@@ -1,0 +1,95 @@
+root
+ document[0]
+  pages[0](3 0 obj PDPage) PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](4 0 obj PDContentStream)
+    operators[5]
+     strokeCS[0] PDDeviceGray
+    operators[6]
+     extGState[0] PDExtGState -containsTR -containsTR2 -containsHTP
+      HT[0](6 0 obj PDHalftone) PDHalftone HalftoneType=5 HalftoneName="Raster"
+       halftones[0] PDHalftone HalftoneType=1 colorantName="Default" TransferFunction="Identity"
+       halftones[1] PDHalftone HalftoneType=1 colorantName="Eins" TransferFunction="Custom"
+       halftones[2](16 0 obj PDHalftone) PDHalftone HalftoneType=6 colorantName="Zwei"
+    operators[16]
+     font[0] PDSimpleFont -isStandard FirstChar=97 LastChar=98 Widths_size=2 Type="Font" Subtype="Type3" renderingMode=0 -containsFontFile
+      charStrings[0](14 0 obj PDContentStream)
+       operators[1]
+        xObject[0](9 0 obj PDXImage) PDXImage +containsAlternates -containsOPI -Interpolate -isMask BitsPerComponent=8 Subtype="Image"
+         imageCS[0] PDDeviceGray
+         Alternates[0](10 0 obj PDXImage) PDXImage -containsAlternates -containsOPI -Interpolate -isMask BitsPerComponent=1 Subtype="Image"
+          imageCS[0] PDDeviceGray
+      charStrings[1](15 0 obj PDContentStream)
+       operators[1]
+        colorSpace[0] PDDeviceRGB
+       operators[3]
+        fillCS[0] PDDeviceRGB
+     usedGlyphs[0] Glyph name="a" widthFromDictionary=3 widthFromFontProgram=3 +isGlyphPresent toUnicode="a" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph name="b" widthFromDictionary=4 widthFromFontProgram=4 +isGlyphPresent toUnicode="b" renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+    operators[17]
+     usedGlyphs[0] Glyph widthFromDictionary=0 widthFromFontProgram=0 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+    operators[18]
+     fillCS[0] PDDeviceGray
+    operators[20]
+     colorSpace[0](7 0 obj PDDeviceN) PDDeviceN nrComponents=3 -areColorantsPresent
+      alternate[0] PDDeviceCMYK
+      colorantNames[0] CosUnicodeName +isValidUtf8 unicodeValue="Eins" internalRepresentation="Eins"
+      colorantNames[1] CosUnicodeName +isValidUtf8 unicodeValue="Cyan" internalRepresentation="Cyan"
+      colorantNames[2] CosUnicodeName +isValidUtf8 unicodeValue="Drei" internalRepresentation="Drei"
+      Colorants[0] PDSeparation +areTintAndAlternateConsistent
+       alternate[0] PDDeviceGray
+       colorantName[0] CosUnicodeName +isValidUtf8 unicodeValue="Eins" internalRepresentation="Eins"
+      processColor[0] PDDeviceCMYK
+    operators[22]
+     colorSpace[0] PDSeparation +areTintAndAlternateConsistent
+      alternate[0] PDDeviceGray
+      colorantName[0] CosUnicodeName +isValidUtf8 unicodeValue="Eins" internalRepresentation="Eins"
+    operators[24]
+     fillCS[0] PDSeparation +areTintAndAlternateConsistent
+      alternate[0] PDDeviceGray
+      colorantName[0] CosUnicodeName +isValidUtf8 unicodeValue="Eins" internalRepresentation="Eins"
+    operators[25]
+     colorSpace[0] PDSeparation +areTintAndAlternateConsistent
+      alternate[0] PDDeviceGray
+      colorantName[0] CosUnicodeName +isValidUtf8 unicodeValue="Eins" internalRepresentation="Eins"
+    operators[27]
+     fillCS[0] PDSeparation +areTintAndAlternateConsistent
+      alternate[0] PDDeviceGray
+      colorantName[0] CosUnicodeName +isValidUtf8 unicodeValue="Eins" internalRepresentation="Eins"
+    operators[28]
+     colorSpace[0] PDSeparation -areTintAndAlternateConsistent
+      alternate[0] PDDeviceGray
+      colorantName[0] CosUnicodeName +isValidUtf8 unicodeValue="Eins" internalRepresentation="Eins"
+    operators[30]
+     fillCS[0] PDSeparation -areTintAndAlternateConsistent
+      alternate[0] PDDeviceGray
+      colorantName[0] CosUnicodeName +isValidUtf8 unicodeValue="Eins" internalRepresentation="Eins"
+    operators[31]
+     colorSpace[0] PDSeparation -areTintAndAlternateConsistent
+      alternate[0] PDDeviceRGB
+      colorantName[0] CosUnicodeName +isValidUtf8 unicodeValue="Eins" internalRepresentation="Eins"
+    operators[33]
+     fillCS[0] PDSeparation -areTintAndAlternateConsistent
+      alternate[0] PDDeviceRGB
+      colorantName[0] CosUnicodeName +isValidUtf8 unicodeValue="Eins" internalRepresentation="Eins"
+    operators[37]
+     inlineImage[0] PDXImage -containsAlternates -containsOPI -Interpolate -isMask BitsPerComponent=8
+      F[0] CosIIFilter internalRepresentation="AHx"
+      F[1] CosIIFilter internalRepresentation="RL"
+      imageCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=9 bottom=0 left=0 right=9
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="Eins" internalRepresentation="Eins"
+    resourcesNames[1] CosUnicodeName +isValidUtf8 unicodeValue="Cyan" internalRepresentation="Cyan"
+    resourcesNames[2] CosUnicodeName +isValidUtf8 unicodeValue="Drei" internalRepresentation="Drei"
+    resourcesNames[3] CosUnicodeName +isValidUtf8 unicodeValue="Eins" internalRepresentation="Eins"
+    resourcesNames[4] CosUnicodeName +isValidUtf8 unicodeValue="Eins" internalRepresentation="Eins"
+    resourcesNames[5] CosUnicodeName +isValidUtf8 unicodeValue="Eins" internalRepresentation="Eins"
+    resourcesNames[6] CosUnicodeName +isValidUtf8 unicodeValue="Eins" internalRepresentation="Eins"
+   contentStream[0](4 0 obj PDContentStream)
+    operators[16]
+     font[0]
+      charStrings[0](14 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+      charStrings[1](15 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+   contentStream[0](4 0 obj PDContentStream) PDContentStream inheritedResourceNames=""

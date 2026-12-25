@@ -1,0 +1,656 @@
+20:28 cvc-pattern-valid: Value '' is not facet-valid with respect to pattern '([a-zA-Z]{1,8})(-[a-zA-Z0-9]{1,8})*' for type 'language'.
+20:28 cvc-type.3.1.3: The value '' of element 'p:language' is not valid.
+21:29 cvc-pattern-valid: Value ' ' is not facet-valid with respect to pattern '([a-zA-Z]{1,8})(-[a-zA-Z0-9]{1,8})*' for type 'language'.
+21:29 cvc-type.3.1.3: The value ' ' of element 'p:language' is not valid.
+23:34 cvc-pattern-valid: Value ' a  b ' is not facet-valid with respect to pattern '([a-zA-Z]{1,8})(-[a-zA-Z0-9]{1,8})*' for type 'language'.
+23:34 cvc-type.3.1.3: The value ' a  b ' of element 'p:language' is not valid.
+27:26 cvc-datatype-valid.1.2.1: '' is not a valid value for 'NMTOKEN'.
+27:26 cvc-type.3.1.3: The value '' of element 'p:NMTOKEN' is not valid.
+28:27 cvc-datatype-valid.1.2.1: '' is not a valid value for 'NMTOKEN'.
+28:27 cvc-type.3.1.3: The value ' ' of element 'p:NMTOKEN' is not valid.
+30:32 cvc-datatype-valid.1.2.1: 'a b' is not a valid value for 'NMTOKEN'.
+30:32 cvc-type.3.1.3: The value ' a  b ' of element 'p:NMTOKEN' is not valid.
+34:20 cvc-datatype-valid.1.2.1: '' is not a valid value for 'Name'.
+34:20 cvc-type.3.1.3: The value '' of element 'p:Name' is not valid.
+35:21 cvc-datatype-valid.1.2.1: '' is not a valid value for 'Name'.
+35:21 cvc-type.3.1.3: The value ' ' of element 'p:Name' is not valid.
+37:26 cvc-datatype-valid.1.2.1: 'a b' is not a valid value for 'Name'.
+37:26 cvc-type.3.1.3: The value ' a  b ' of element 'p:Name' is not valid.
+41:24 cvc-datatype-valid.1.2.1: '' is not a valid value for 'NCName'.
+41:24 cvc-type.3.1.3: The value '' of element 'p:NCName' is not valid.
+42:25 cvc-datatype-valid.1.2.1: '' is not a valid value for 'NCName'.
+42:25 cvc-type.3.1.3: The value ' ' of element 'p:NCName' is not valid.
+44:30 cvc-datatype-valid.1.2.1: 'a b' is not a valid value for 'NCName'.
+44:30 cvc-type.3.1.3: The value ' a  b ' of element 'p:NCName' is not valid.
+52:40 cvc-datatype-valid.1.2.1: '2026-11-02+14:00' is not a valid value for 'anyURI'.
+52:40 cvc-type.3.1.3: The value '2026-11-02+14:00' of element 'p:anyURI' is not valid.
+53:40 cvc-datatype-valid.1.2.1: '2026-11-02+14:01' is not a valid value for 'anyURI'.
+53:40 cvc-type.3.1.3: The value '2026-11-02+14:01' of element 'p:anyURI' is not valid.
+54:43 cvc-datatype-valid.1.2.1: '2026-11-02T10:00:00' is not a valid value for 'anyURI'.
+54:43 cvc-type.3.1.3: The value '2026-11-02T10:00:00' of element 'p:anyURI' is not valid.
+55:26 cvc-datatype-valid.1.2.1: '' is not a valid value for 'boolean'.
+55:26 cvc-type.3.1.3: The value '' of element 'p:boolean' is not valid.
+56:27 cvc-datatype-valid.1.2.1: '' is not a valid value for 'boolean'.
+56:27 cvc-type.3.1.3: The value ' ' of element 'p:boolean' is not valid.
+57:29 cvc-datatype-valid.1.2.1: 'abc' is not a valid value for 'boolean'.
+57:29 cvc-type.3.1.3: The value 'abc' of element 'p:boolean' is not valid.
+61:26 cvc-datatype-valid.1.2.1: '' is not a valid value for 'decimal'.
+61:26 cvc-type.3.1.3: The value '' of element 'p:decimal' is not valid.
+62:27 cvc-datatype-valid.1.2.1: '' is not a valid value for 'decimal'.
+62:27 cvc-type.3.1.3: The value ' ' of element 'p:decimal' is not valid.
+63:29 cvc-datatype-valid.1.2.1: 'abc' is not a valid value for 'decimal'.
+63:29 cvc-type.3.1.3: The value 'abc' of element 'p:decimal' is not valid.
+68:26 cvc-datatype-valid.1.2.1: '' is not a valid value for 'integer'.
+68:26 cvc-type.3.1.3: The value '' of element 'p:integer' is not valid.
+69:27 cvc-datatype-valid.1.2.1: '' is not a valid value for 'integer'.
+69:27 cvc-type.3.1.3: The value ' ' of element 'p:integer' is not valid.
+70:29 cvc-datatype-valid.1.2.1: 'abc' is not a valid value for 'integer'.
+70:29 cvc-type.3.1.3: The value 'abc' of element 'p:integer' is not valid.
+75:48 cvc-datatype-valid.1.2.1: '' is not a valid value for 'integer'.
+75:48 cvc-type.3.1.3: The value '' of element 'p:nonPositiveInteger' is not valid.
+76:49 cvc-datatype-valid.1.2.1: '' is not a valid value for 'integer'.
+76:49 cvc-type.3.1.3: The value ' ' of element 'p:nonPositiveInteger' is not valid.
+77:51 cvc-datatype-valid.1.2.1: 'abc' is not a valid value for 'integer'.
+77:51 cvc-type.3.1.3: The value 'abc' of element 'p:nonPositiveInteger' is not valid.
+80:50 cvc-maxInclusive-valid: Value '+1' is not facet-valid with respect to maxInclusive '0' for type 'nonPositiveInteger'.
+80:50 cvc-type.3.1.3: The value '+1' of element 'p:nonPositiveInteger' is not valid.
+81:49 cvc-maxInclusive-valid: Value '1' is not facet-valid with respect to maxInclusive '0' for type 'nonPositiveInteger'.
+81:49 cvc-type.3.1.3: The value '1' of element 'p:nonPositiveInteger' is not valid.
+82:51 cvc-maxInclusive-valid: Value '7' is not facet-valid with respect to maxInclusive '0' for type 'nonPositiveInteger'.
+82:51 cvc-type.3.1.3: The value ' 7 ' of element 'p:nonPositiveInteger' is not valid.
+85:42 cvc-datatype-valid.1.2.1: '' is not a valid value for 'integer'.
+85:42 cvc-type.3.1.3: The value '' of element 'p:negativeInteger' is not valid.
+86:43 cvc-datatype-valid.1.2.1: '' is not a valid value for 'integer'.
+86:43 cvc-type.3.1.3: The value ' ' of element 'p:negativeInteger' is not valid.
+87:45 cvc-datatype-valid.1.2.1: 'abc' is not a valid value for 'integer'.
+87:45 cvc-type.3.1.3: The value 'abc' of element 'p:negativeInteger' is not valid.
+88:43 cvc-maxInclusive-valid: Value '0' is not facet-valid with respect to maxInclusive '-1' for type 'negativeInteger'.
+88:43 cvc-type.3.1.3: The value '0' of element 'p:negativeInteger' is not valid.
+89:44 cvc-maxInclusive-valid: Value '-0' is not facet-valid with respect to maxInclusive '-1' for type 'negativeInteger'.
+89:44 cvc-type.3.1.3: The value '-0' of element 'p:negativeInteger' is not valid.
+90:44 cvc-maxInclusive-valid: Value '+1' is not facet-valid with respect to maxInclusive '-1' for type 'negativeInteger'.
+90:44 cvc-type.3.1.3: The value '+1' of element 'p:negativeInteger' is not valid.
+93:48 cvc-datatype-valid.1.2.1: '' is not a valid value for 'integer'.
+93:48 cvc-type.3.1.3: The value '' of element 'p:nonNegativeInteger' is not valid.
+94:49 cvc-datatype-valid.1.2.1: '' is not a valid value for 'integer'.
+94:49 cvc-type.3.1.3: The value ' ' of element 'p:nonNegativeInteger' is not valid.
+95:51 cvc-datatype-valid.1.2.1: 'abc' is not a valid value for 'integer'.
+95:51 cvc-type.3.1.3: The value 'abc' of element 'p:nonNegativeInteger' is not valid.
+100:52 cvc-minInclusive-valid: Value '-129' is not facet-valid with respect to minInclusive '0' for type 'nonNegativeInteger'.
+100:52 cvc-type.3.1.3: The value '-129' of element 'p:nonNegativeInteger' is not valid.
+101:59 cvc-minInclusive-valid: Value '-2147483649' is not facet-valid with respect to minInclusive '0' for type 'nonNegativeInteger'.
+101:59 cvc-type.3.1.3: The value '-2147483649' of element 'p:nonNegativeInteger' is not valid.
+102:42 cvc-datatype-valid.1.2.1: '' is not a valid value for 'integer'.
+102:42 cvc-type.3.1.3: The value '' of element 'p:positiveInteger' is not valid.
+103:43 cvc-datatype-valid.1.2.1: '' is not a valid value for 'integer'.
+103:43 cvc-type.3.1.3: The value ' ' of element 'p:positiveInteger' is not valid.
+104:45 cvc-datatype-valid.1.2.1: 'abc' is not a valid value for 'integer'.
+104:45 cvc-type.3.1.3: The value 'abc' of element 'p:positiveInteger' is not valid.
+105:43 cvc-minInclusive-valid: Value '0' is not facet-valid with respect to minInclusive '1' for type 'positiveInteger'.
+105:43 cvc-type.3.1.3: The value '0' of element 'p:positiveInteger' is not valid.
+106:44 cvc-minInclusive-valid: Value '-0' is not facet-valid with respect to minInclusive '1' for type 'positiveInteger'.
+106:44 cvc-type.3.1.3: The value '-0' of element 'p:positiveInteger' is not valid.
+111:46 cvc-minInclusive-valid: Value '-129' is not facet-valid with respect to minInclusive '1' for type 'positiveInteger'.
+111:46 cvc-type.3.1.3: The value '-129' of element 'p:positiveInteger' is not valid.
+112:20 cvc-datatype-valid.1.2.1: '' is not a valid value for 'integer'.
+112:20 cvc-type.3.1.3: The value '' of element 'p:long' is not valid.
+113:21 cvc-datatype-valid.1.2.1: '' is not a valid value for 'integer'.
+113:21 cvc-type.3.1.3: The value ' ' of element 'p:long' is not valid.
+114:23 cvc-datatype-valid.1.2.1: 'abc' is not a valid value for 'integer'.
+114:23 cvc-type.3.1.3: The value 'abc' of element 'p:long' is not valid.
+119:39 cvc-maxInclusive-valid: Value '9223372036854775808' is not facet-valid with respect to maxInclusive '9223372036854775807' for type 'long'.
+119:39 cvc-type.3.1.3: The value '9223372036854775808' of element 'p:long' is not valid.
+120:40 cvc-maxInclusive-valid: Value '18446744073709551616' is not facet-valid with respect to maxInclusive '9223372036854775807' for type 'long'.
+120:40 cvc-type.3.1.3: The value '18446744073709551616' of element 'p:long' is not valid.
+121:18 cvc-datatype-valid.1.2.1: '' is not a valid value for 'integer'.
+121:18 cvc-type.3.1.3: The value '' of element 'p:int' is not valid.
+122:19 cvc-datatype-valid.1.2.1: '' is not a valid value for 'integer'.
+122:19 cvc-type.3.1.3: The value ' ' of element 'p:int' is not valid.
+123:21 cvc-datatype-valid.1.2.1: 'abc' is not a valid value for 'integer'.
+123:21 cvc-type.3.1.3: The value 'abc' of element 'p:int' is not valid.
+128:28 cvc-maxInclusive-valid: Value '2147483648' is not facet-valid with respect to maxInclusive '2147483647' for type 'int'.
+128:28 cvc-type.3.1.3: The value '2147483648' of element 'p:int' is not valid.
+129:29 cvc-minInclusive-valid: Value '-2147483649' is not facet-valid with respect to minInclusive '-2147483648' for type 'int'.
+129:29 cvc-type.3.1.3: The value '-2147483649' of element 'p:int' is not valid.
+130:28 cvc-maxInclusive-valid: Value '4294967296' is not facet-valid with respect to maxInclusive '2147483647' for type 'int'.
+130:28 cvc-type.3.1.3: The value '4294967296' of element 'p:int' is not valid.
+131:37 cvc-maxInclusive-valid: Value '9223372036854775808' is not facet-valid with respect to maxInclusive '2147483647' for type 'int'.
+131:37 cvc-type.3.1.3: The value '9223372036854775808' of element 'p:int' is not valid.
+132:22 cvc-datatype-valid.1.2.1: '' is not a valid value for 'integer'.
+132:22 cvc-type.3.1.3: The value '' of element 'p:short' is not valid.
+133:23 cvc-datatype-valid.1.2.1: '' is not a valid value for 'integer'.
+133:23 cvc-type.3.1.3: The value ' ' of element 'p:short' is not valid.
+134:25 cvc-datatype-valid.1.2.1: 'abc' is not a valid value for 'integer'.
+134:25 cvc-type.3.1.3: The value 'abc' of element 'p:short' is not valid.
+139:27 cvc-maxInclusive-valid: Value '32768' is not facet-valid with respect to maxInclusive '32767' for type 'short'.
+139:27 cvc-type.3.1.3: The value '32768' of element 'p:short' is not valid.
+140:27 cvc-maxInclusive-valid: Value '65536' is not facet-valid with respect to maxInclusive '32767' for type 'short'.
+140:27 cvc-type.3.1.3: The value '65536' of element 'p:short' is not valid.
+141:32 cvc-maxInclusive-valid: Value '2147483648' is not facet-valid with respect to maxInclusive '32767' for type 'short'.
+141:32 cvc-type.3.1.3: The value '2147483648' of element 'p:short' is not valid.
+142:33 cvc-minInclusive-valid: Value '-2147483649' is not facet-valid with respect to minInclusive '-32768' for type 'short'.
+142:33 cvc-type.3.1.3: The value '-2147483649' of element 'p:short' is not valid.
+143:20 cvc-datatype-valid.1.2.1: '' is not a valid value for 'integer'.
+143:20 cvc-type.3.1.3: The value '' of element 'p:byte' is not valid.
+144:21 cvc-datatype-valid.1.2.1: '' is not a valid value for 'integer'.
+144:21 cvc-type.3.1.3: The value ' ' of element 'p:byte' is not valid.
+145:23 cvc-datatype-valid.1.2.1: 'abc' is not a valid value for 'integer'.
+145:23 cvc-type.3.1.3: The value 'abc' of element 'p:byte' is not valid.
+150:23 cvc-maxInclusive-valid: Value '128' is not facet-valid with respect to maxInclusive '127' for type 'byte'.
+150:23 cvc-type.3.1.3: The value '128' of element 'p:byte' is not valid.
+151:24 cvc-minInclusive-valid: Value '-129' is not facet-valid with respect to minInclusive '-128' for type 'byte'.
+151:24 cvc-type.3.1.3: The value '-129' of element 'p:byte' is not valid.
+152:25 cvc-maxInclusive-valid: Value '32768' is not facet-valid with respect to maxInclusive '127' for type 'byte'.
+152:25 cvc-type.3.1.3: The value '32768' of element 'p:byte' is not valid.
+153:25 cvc-maxInclusive-valid: Value '65536' is not facet-valid with respect to maxInclusive '127' for type 'byte'.
+153:25 cvc-type.3.1.3: The value '65536' of element 'p:byte' is not valid.
+154:31 cvc-minInclusive-valid: Value '-2147483649' is not facet-valid with respect to minInclusive '-128' for type 'byte'.
+154:31 cvc-type.3.1.3: The value '-2147483649' of element 'p:byte' is not valid.
+155:36 cvc-datatype-valid.1.2.1: '' is not a valid value for 'integer'.
+155:36 cvc-type.3.1.3: The value '' of element 'p:unsignedLong' is not valid.
+156:37 cvc-datatype-valid.1.2.1: '' is not a valid value for 'integer'.
+156:37 cvc-type.3.1.3: The value ' ' of element 'p:unsignedLong' is not valid.
+157:39 cvc-datatype-valid.1.2.1: 'abc' is not a valid value for 'integer'.
+157:39 cvc-type.3.1.3: The value 'abc' of element 'p:unsignedLong' is not valid.
+162:40 cvc-minInclusive-valid: Value '-129' is not facet-valid with respect to minInclusive '0' for type 'unsignedLong'.
+162:40 cvc-type.3.1.3: The value '-129' of element 'p:unsignedLong' is not valid.
+163:47 cvc-minInclusive-valid: Value '-2147483649' is not facet-valid with respect to minInclusive '0' for type 'unsignedLong'.
+163:47 cvc-type.3.1.3: The value '-2147483649' of element 'p:unsignedLong' is not valid.
+164:56 cvc-maxInclusive-valid: Value '18446744073709551616' is not facet-valid with respect to maxInclusive '18446744073709551615' for type 'unsignedLong'.
+164:56 cvc-type.3.1.3: The value '18446744073709551616' of element 'p:unsignedLong' is not valid.
+165:34 cvc-datatype-valid.1.2.1: '' is not a valid value for 'integer'.
+165:34 cvc-type.3.1.3: The value '' of element 'p:unsignedInt' is not valid.
+166:35 cvc-datatype-valid.1.2.1: '' is not a valid value for 'integer'.
+166:35 cvc-type.3.1.3: The value ' ' of element 'p:unsignedInt' is not valid.
+167:37 cvc-datatype-valid.1.2.1: 'abc' is not a valid value for 'integer'.
+167:37 cvc-type.3.1.3: The value 'abc' of element 'p:unsignedInt' is not valid.
+172:38 cvc-minInclusive-valid: Value '-129' is not facet-valid with respect to minInclusive '0' for type 'unsignedInt'.
+172:38 cvc-type.3.1.3: The value '-129' of element 'p:unsignedInt' is not valid.
+173:45 cvc-minInclusive-valid: Value '-2147483649' is not facet-valid with respect to minInclusive '0' for type 'unsignedInt'.
+173:45 cvc-type.3.1.3: The value '-2147483649' of element 'p:unsignedInt' is not valid.
+174:44 cvc-maxInclusive-valid: Value '4294967296' is not facet-valid with respect to maxInclusive '4294967295' for type 'unsignedInt'.
+174:44 cvc-type.3.1.3: The value '4294967296' of element 'p:unsignedInt' is not valid.
+175:53 cvc-maxInclusive-valid: Value '9223372036854775808' is not facet-valid with respect to maxInclusive '4294967295' for type 'unsignedInt'.
+175:53 cvc-type.3.1.3: The value '9223372036854775808' of element 'p:unsignedInt' is not valid.
+176:54 cvc-maxInclusive-valid: Value '18446744073709551616' is not facet-valid with respect to maxInclusive '4294967295' for type 'unsignedInt'.
+176:54 cvc-type.3.1.3: The value '18446744073709551616' of element 'p:unsignedInt' is not valid.
+177:38 cvc-datatype-valid.1.2.1: '' is not a valid value for 'integer'.
+177:38 cvc-type.3.1.3: The value '' of element 'p:unsignedShort' is not valid.
+178:39 cvc-datatype-valid.1.2.1: '' is not a valid value for 'integer'.
+178:39 cvc-type.3.1.3: The value ' ' of element 'p:unsignedShort' is not valid.
+179:41 cvc-datatype-valid.1.2.1: 'abc' is not a valid value for 'integer'.
+179:41 cvc-type.3.1.3: The value 'abc' of element 'p:unsignedShort' is not valid.
+184:42 cvc-minInclusive-valid: Value '-129' is not facet-valid with respect to minInclusive '0' for type 'unsignedShort'.
+184:42 cvc-type.3.1.3: The value '-129' of element 'p:unsignedShort' is not valid.
+185:43 cvc-maxInclusive-valid: Value '65536' is not facet-valid with respect to maxInclusive '65535' for type 'unsignedShort'.
+185:43 cvc-type.3.1.3: The value '65536' of element 'p:unsignedShort' is not valid.
+186:48 cvc-maxInclusive-valid: Value '2147483648' is not facet-valid with respect to maxInclusive '65535' for type 'unsignedShort'.
+186:48 cvc-type.3.1.3: The value '2147483648' of element 'p:unsignedShort' is not valid.
+187:49 cvc-minInclusive-valid: Value '-2147483649' is not facet-valid with respect to minInclusive '0' for type 'unsignedShort'.
+187:49 cvc-type.3.1.3: The value '-2147483649' of element 'p:unsignedShort' is not valid.
+188:48 cvc-maxInclusive-valid: Value '4294967296' is not facet-valid with respect to maxInclusive '65535' for type 'unsignedShort'.
+188:48 cvc-type.3.1.3: The value '4294967296' of element 'p:unsignedShort' is not valid.
+189:36 cvc-datatype-valid.1.2.1: '' is not a valid value for 'integer'.
+189:36 cvc-type.3.1.3: The value '' of element 'p:unsignedByte' is not valid.
+190:37 cvc-datatype-valid.1.2.1: '' is not a valid value for 'integer'.
+190:37 cvc-type.3.1.3: The value ' ' of element 'p:unsignedByte' is not valid.
+191:39 cvc-datatype-valid.1.2.1: 'abc' is not a valid value for 'integer'.
+191:39 cvc-type.3.1.3: The value 'abc' of element 'p:unsignedByte' is not valid.
+196:40 cvc-minInclusive-valid: Value '-129' is not facet-valid with respect to minInclusive '0' for type 'unsignedByte'.
+196:40 cvc-type.3.1.3: The value '-129' of element 'p:unsignedByte' is not valid.
+197:41 cvc-maxInclusive-valid: Value '32768' is not facet-valid with respect to maxInclusive '255' for type 'unsignedByte'.
+197:41 cvc-type.3.1.3: The value '32768' of element 'p:unsignedByte' is not valid.
+198:41 cvc-maxInclusive-valid: Value '65536' is not facet-valid with respect to maxInclusive '255' for type 'unsignedByte'.
+198:41 cvc-type.3.1.3: The value '65536' of element 'p:unsignedByte' is not valid.
+199:46 cvc-maxInclusive-valid: Value '2147483648' is not facet-valid with respect to maxInclusive '255' for type 'unsignedByte'.
+199:46 cvc-type.3.1.3: The value '2147483648' of element 'p:unsignedByte' is not valid.
+200:47 cvc-minInclusive-valid: Value '-2147483649' is not facet-valid with respect to minInclusive '0' for type 'unsignedByte'.
+200:47 cvc-type.3.1.3: The value '-2147483649' of element 'p:unsignedByte' is not valid.
+201:20 cvc-datatype-valid.1.2.1: '' is not a valid value for 'date'.
+201:20 cvc-type.3.1.3: The value '' of element 'p:date' is not valid.
+202:21 cvc-datatype-valid.1.2.1: '' is not a valid value for 'date'.
+202:21 cvc-type.3.1.3: The value ' ' of element 'p:date' is not valid.
+203:23 cvc-datatype-valid.1.2.1: 'abc' is not a valid value for 'date'.
+203:23 cvc-type.3.1.3: The value 'abc' of element 'p:date' is not valid.
+208:28 cvc-datatype-valid.1.2.1: '' is not a valid value for 'dateTime'.
+208:28 cvc-type.3.1.3: The value '' of element 'p:dateTime' is not valid.
+209:29 cvc-datatype-valid.1.2.1: '' is not a valid value for 'dateTime'.
+209:29 cvc-type.3.1.3: The value ' ' of element 'p:dateTime' is not valid.
+210:31 cvc-datatype-valid.1.2.1: 'abc' is not a valid value for 'dateTime'.
+210:31 cvc-type.3.1.3: The value 'abc' of element 'p:dateTime' is not valid.
+213:20 cvc-datatype-valid.1.2.1: '' is not a valid value for 'time'.
+213:20 cvc-type.3.1.3: The value '' of element 'p:time' is not valid.
+214:21 cvc-datatype-valid.1.2.1: '' is not a valid value for 'time'.
+214:21 cvc-type.3.1.3: The value ' ' of element 'p:time' is not valid.
+215:23 cvc-datatype-valid.1.2.1: 'abc' is not a valid value for 'time'.
+215:23 cvc-type.3.1.3: The value 'abc' of element 'p:time' is not valid.
+221:39 cvc-datatype-valid.1.2.1: 'abc' is not a valid value for 'base64Binary'.
+221:39 cvc-type.3.1.3: The value 'abc' of element 'p:base64Binary' is not valid.
+222:42 cvc-datatype-valid.1.2.1: ' a  b ' is not a valid value for 'base64Binary'.
+222:42 cvc-type.3.1.3: The value ' a  b ' of element 'p:base64Binary' is not valid.
+223:39 cvc-datatype-valid.1.2.1: 'a\tb' is not a valid value for 'base64Binary'.
+223:39 cvc-type.3.1.3: The value 'a\tb' of element 'p:base64Binary' is not valid.
+226:26 cvc-enumeration-valid: Value '' is not facet-valid with respect to enumeration '[EUR, US D, CHF]'. It must be a value from the enumeration.
+226:26 cvc-type.3.1.3: The value '' of element 'p:auswahl' is not valid.
+227:27 cvc-enumeration-valid: Value '' is not facet-valid with respect to enumeration '[EUR, US D, CHF]'. It must be a value from the enumeration.
+227:27 cvc-type.3.1.3: The value ' ' of element 'p:auswahl' is not valid.
+228:29 cvc-enumeration-valid: Value 'abc' is not facet-valid with respect to enumeration '[EUR, US D, CHF]'. It must be a value from the enumeration.
+228:29 cvc-type.3.1.3: The value 'abc' of element 'p:auswahl' is not valid.
+231:24 cvc-pattern-valid: Value '' is not facet-valid with respect to pattern '[A-Z]{2}\\d+|x$' for type '#AnonType_muster'.
+231:24 cvc-type.3.1.3: The value '' of element 'p:muster' is not valid.
+232:25 cvc-pattern-valid: Value ' ' is not facet-valid with respect to pattern '[A-Z]{2}\\d+|x$' for type '#AnonType_muster'.
+232:25 cvc-type.3.1.3: The value ' ' of element 'p:muster' is not valid.
+233:27 cvc-pattern-valid: Value 'abc' is not facet-valid with respect to pattern '[A-Z]{2}\\d+|x$' for type '#AnonType_muster'.
+233:27 cvc-type.3.1.3: The value 'abc' of element 'p:muster' is not valid.
+236:36 cvc-pattern-valid: Value '' is not facet-valid with respect to pattern 'A.*' for type '#AnonType_doppelmuster'.
+236:36 cvc-type.3.1.3: The value '' of element 'p:doppelmuster' is not valid.
+237:37 cvc-pattern-valid: Value ' ' is not facet-valid with respect to pattern 'A.*' for type '#AnonType_doppelmuster'.
+237:37 cvc-type.3.1.3: The value ' ' of element 'p:doppelmuster' is not valid.
+238:39 cvc-pattern-valid: Value 'abc' is not facet-valid with respect to pattern '[A-Z0-9]*' for type '#AnonType_doppelmuster'.
+238:39 cvc-type.3.1.3: The value 'abc' of element 'p:doppelmuster' is not valid.
+240:39 cvc-maxLength-valid: Value 'ABC' with length = '3' is not facet-valid with respect to maxLength '2' for type '#AnonType_doppelmuster'.
+240:39 cvc-type.3.1.3: The value 'ABC' of element 'p:doppelmuster' is not valid.
+241:24 cvc-minLength-valid: Value '' with length = '0' is not facet-valid with respect to minLength '2' for type '#AnonType_laenge'.
+241:24 cvc-type.3.1.3: The value '' of element 'p:laenge' is not valid.
+242:25 cvc-minLength-valid: Value ' ' with length = '1' is not facet-valid with respect to minLength '2' for type '#AnonType_laenge'.
+242:25 cvc-type.3.1.3: The value ' ' of element 'p:laenge' is not valid.
+244:30 cvc-maxLength-valid: Value ' a  b ' with length = '6' is not facet-valid with respect to maxLength '4' for type '#AnonType_laenge'.
+244:30 cvc-type.3.1.3: The value ' a  b ' of element 'p:laenge' is not valid.
+248:25 cvc-minLength-valid: Value '0' with length = '1' is not facet-valid with respect to minLength '2' for type '#AnonType_laenge'.
+248:25 cvc-type.3.1.3: The value '0' of element 'p:laenge' is not valid.
+250:29 cvc-maxLength-valid: Value '32768' with length = '5' is not facet-valid with respect to maxLength '4' for type '#AnonType_laenge'.
+250:29 cvc-type.3.1.3: The value '32768' of element 'p:laenge' is not valid.
+251:29 cvc-maxLength-valid: Value '65536' with length = '5' is not facet-valid with respect to maxLength '4' for type '#AnonType_laenge'.
+251:29 cvc-type.3.1.3: The value '65536' of element 'p:laenge' is not valid.
+252:22 cvc-length-valid: Value '' with length = '0' is not facet-valid with respect to length '3' for type '#AnonType_genau'.
+252:22 cvc-type.3.1.3: The value '' of element 'p:genau' is not valid.
+253:23 cvc-length-valid: Value ' ' with length = '1' is not facet-valid with respect to length '3' for type '#AnonType_genau'.
+253:23 cvc-type.3.1.3: The value ' ' of element 'p:genau' is not valid.
+255:28 cvc-length-valid: Value ' a  b ' with length = '6' is not facet-valid with respect to length '3' for type '#AnonType_genau'.
+255:28 cvc-type.3.1.3: The value ' a  b ' of element 'p:genau' is not valid.
+260:34 cvc-minLength-valid: Value '' with length = '0' is not facet-valid with respect to minLength '2' for type '#AnonType_dateilaenge'.
+260:34 cvc-type.3.1.3: The value '' of element 'p:dateilaenge' is not valid.
+261:35 cvc-minLength-valid: Value ' ' with length = '0' is not facet-valid with respect to minLength '2' for type '#AnonType_dateilaenge'.
+261:35 cvc-type.3.1.3: The value ' ' of element 'p:dateilaenge' is not valid.
+262:37 cvc-datatype-valid.1.2.1: 'abc' is not a valid value for 'base64Binary'.
+262:37 cvc-type.3.1.3: The value 'abc' of element 'p:dateilaenge' is not valid.
+263:40 cvc-datatype-valid.1.2.1: ' a  b ' is not a valid value for 'base64Binary'.
+263:40 cvc-type.3.1.3: The value ' a  b ' of element 'p:dateilaenge' is not valid.
+264:37 cvc-datatype-valid.1.2.1: 'a\tb' is not a valid value for 'base64Binary'.
+264:37 cvc-type.3.1.3: The value 'a\tb' of element 'p:dateilaenge' is not valid.
+265:54 cvc-maxLength-valid: Value '18446744073709551616' with length = '15' is not facet-valid with respect to maxLength '4' for type '#AnonType_dateilaenge'.
+265:54 cvc-type.3.1.3: The value '18446744073709551616' of element 'p:dateilaenge' is not valid.
+270:42 cvc-maxLength-valid: Value 'QUJDREU=' with length = '5' is not facet-valid with respect to maxLength '4' for type '#AnonType_dateilaenge'.
+270:42 cvc-type.3.1.3: The value 'QUJDREU=' of element 'p:dateilaenge' is not valid.
+275:38 cvc-maxLength-valid: Value '2147483648' with length = '10' is not facet-valid with respect to maxLength '5' for type '#AnonType_gekuerzt'.
+275:38 cvc-type.3.1.3: The value '2147483648' of element 'p:gekuerzt' is not valid.
+276:39 cvc-maxLength-valid: Value '-2147483649' with length = '11' is not facet-valid with respect to maxLength '5' for type '#AnonType_gekuerzt'.
+276:39 cvc-type.3.1.3: The value '-2147483649' of element 'p:gekuerzt' is not valid.
+277:38 cvc-maxLength-valid: Value '4294967296' with length = '10' is not facet-valid with respect to maxLength '5' for type '#AnonType_gekuerzt'.
+277:38 cvc-type.3.1.3: The value '4294967296' of element 'p:gekuerzt' is not valid.
+278:26 cvc-datatype-valid.1.2.1: '' is not a valid value for 'decimal'.
+278:26 cvc-type.3.1.3: The value '' of element 'p:prozent' is not valid.
+279:27 cvc-datatype-valid.1.2.1: '' is not a valid value for 'decimal'.
+279:27 cvc-type.3.1.3: The value ' ' of element 'p:prozent' is not valid.
+280:29 cvc-datatype-valid.1.2.1: 'abc' is not a valid value for 'decimal'.
+280:29 cvc-type.3.1.3: The value 'abc' of element 'p:prozent' is not valid.
+285:29 cvc-maxInclusive-valid: Value '127' is not facet-valid with respect to maxInclusive '100.0' for type 'Prozent'.
+285:29 cvc-type.3.1.3: The value '127' of element 'p:prozent' is not valid.
+286:29 cvc-maxInclusive-valid: Value '128' is not facet-valid with respect to maxInclusive '100.0' for type 'Prozent'.
+286:29 cvc-type.3.1.3: The value '128' of element 'p:prozent' is not valid.
+287:30 cvc-minInclusive-valid: Value '-129' is not facet-valid with respect to minInclusive '0.0' for type 'Prozent'.
+287:30 cvc-type.3.1.3: The value '-129' of element 'p:prozent' is not valid.
+288:31 cvc-totalDigits-valid: Value '32768' has 5 total digits, but the number of total digits has been limited to 4.
+288:31 cvc-type.3.1.3: The value '32768' of element 'p:prozent' is not valid.
+289:31 cvc-totalDigits-valid: Value '65536' has 5 total digits, but the number of total digits has been limited to 4.
+289:31 cvc-type.3.1.3: The value '65536' of element 'p:prozent' is not valid.
+290:36 cvc-totalDigits-valid: Value '2147483648' has 10 total digits, but the number of total digits has been limited to 4.
+290:36 cvc-type.3.1.3: The value '2147483648' of element 'p:prozent' is not valid.
+291:32 cvc-fractionDigits-valid: Value '12.345' has 3 fraction digits, but the number of fraction digits has been limited to 2.
+291:32 cvc-type.3.1.3: The value '12.345' of element 'p:prozent' is not valid.
+292:22 cvc-datatype-valid.1.2.1: '' is not a valid value for 'decimal'.
+292:22 cvc-type.3.1.3: The value '' of element 'p:unter' is not valid.
+293:23 cvc-datatype-valid.1.2.1: '' is not a valid value for 'decimal'.
+293:23 cvc-type.3.1.3: The value ' ' of element 'p:unter' is not valid.
+294:25 cvc-datatype-valid.1.2.1: 'abc' is not a valid value for 'decimal'.
+294:25 cvc-type.3.1.3: The value 'abc' of element 'p:unter' is not valid.
+295:23 cvc-minExclusive-valid: Value '0' is not facet-valid with respect to minExclusive '1.0' for type '#AnonType_unter'.
+295:23 cvc-type.3.1.3: The value '0' of element 'p:unter' is not valid.
+296:24 cvc-minExclusive-valid: Value '-0' is not facet-valid with respect to minExclusive '1.0' for type '#AnonType_unter'.
+296:24 cvc-type.3.1.3: The value '-0' of element 'p:unter' is not valid.
+297:24 cvc-minExclusive-valid: Value '+1' is not facet-valid with respect to minExclusive '1.0' for type '#AnonType_unter'.
+297:24 cvc-type.3.1.3: The value '+1' of element 'p:unter' is not valid.
+301:25 cvc-maxExclusive-valid: Value '127' is not facet-valid with respect to maxExclusive '50.5' for type '#AnonType_unter'.
+301:25 cvc-type.3.1.3: The value '127' of element 'p:unter' is not valid.
+302:25 cvc-maxExclusive-valid: Value '128' is not facet-valid with respect to maxExclusive '50.5' for type '#AnonType_unter'.
+302:25 cvc-type.3.1.3: The value '128' of element 'p:unter' is not valid.
+303:27 cvc-totalDigits-valid: Value '32768' has 5 total digits, but the number of total digits has been limited to 4.
+303:27 cvc-type.3.1.3: The value '32768' of element 'p:unter' is not valid.
+304:27 cvc-totalDigits-valid: Value '65536' has 5 total digits, but the number of total digits has been limited to 4.
+304:27 cvc-type.3.1.3: The value '65536' of element 'p:unter' is not valid.
+305:32 cvc-totalDigits-valid: Value '2147483648' has 10 total digits, but the number of total digits has been limited to 4.
+305:32 cvc-type.3.1.3: The value '2147483648' of element 'p:unter' is not valid.
+306:25 cvc-maxExclusive-valid: Value '100' is not facet-valid with respect to maxExclusive '50.5' for type '#AnonType_unter'.
+306:25 cvc-type.3.1.3: The value '100' of element 'p:unter' is not valid.
+308:28 cvc-fractionDigits-valid: Value '12.345' has 3 fraction digits, but the number of fraction digits has been limited to 2.
+308:28 cvc-type.3.1.3: The value '12.345' of element 'p:unter' is not valid.
+309:22 cvc-datatype-valid.1.2.1: '' is not a valid value for 'integer'.
+309:22 cvc-type.3.1.3: The value '' of element 'p:stufe' is not valid.
+310:23 cvc-datatype-valid.1.2.1: '' is not a valid value for 'integer'.
+310:23 cvc-type.3.1.3: The value ' ' of element 'p:stufe' is not valid.
+311:25 cvc-datatype-valid.1.2.1: 'abc' is not a valid value for 'integer'.
+311:25 cvc-type.3.1.3: The value 'abc' of element 'p:stufe' is not valid.
+312:23 cvc-minInclusive-valid: Value '0' is not facet-valid with respect to minInclusive '1' for type '#AnonType_stufe'.
+312:23 cvc-type.3.1.3: The value '0' of element 'p:stufe' is not valid.
+313:24 cvc-minInclusive-valid: Value '-0' is not facet-valid with respect to minInclusive '1' for type '#AnonType_stufe'.
+313:24 cvc-type.3.1.3: The value '-0' of element 'p:stufe' is not valid.
+318:25 cvc-maxExclusive-valid: Value '127' is not facet-valid with respect to maxExclusive '10' for type '#AnonType_stufe'.
+318:25 cvc-type.3.1.3: The value '127' of element 'p:stufe' is not valid.
+319:25 cvc-maxExclusive-valid: Value '128' is not facet-valid with respect to maxExclusive '10' for type '#AnonType_stufe'.
+319:25 cvc-type.3.1.3: The value '128' of element 'p:stufe' is not valid.
+320:26 cvc-minInclusive-valid: Value '-129' is not facet-valid with respect to minInclusive '1' for type '#AnonType_stufe'.
+320:26 cvc-type.3.1.3: The value '-129' of element 'p:stufe' is not valid.
+321:27 cvc-maxExclusive-valid: Value '32768' is not facet-valid with respect to maxExclusive '10' for type '#AnonType_stufe'.
+321:27 cvc-type.3.1.3: The value '32768' of element 'p:stufe' is not valid.
+322:26 cvc-enumeration-valid: Value '' is not facet-valid with respect to enumeration '[urn:a]'. It must be a value from the enumeration.
+322:26 cvc-type.3.1.3: The value '' of element 'p:adresse' is not valid.
+323:27 cvc-enumeration-valid: Value '' is not facet-valid with respect to enumeration '[urn:a]'. It must be a value from the enumeration.
+323:27 cvc-type.3.1.3: The value ' ' of element 'p:adresse' is not valid.
+324:29 cvc-enumeration-valid: Value 'abc' is not facet-valid with respect to enumeration '[urn:a]'. It must be a value from the enumeration.
+324:29 cvc-type.3.1.3: The value 'abc' of element 'p:adresse' is not valid.
+325:36 cvc-maxLength-valid: Value '2147483648' with length = '10' is not facet-valid with respect to maxLength '6' for type '#AnonType_adresse'.
+325:36 cvc-type.3.1.3: The value '2147483648' of element 'p:adresse' is not valid.
+326:37 cvc-maxLength-valid: Value '-2147483649' with length = '11' is not facet-valid with respect to maxLength '6' for type '#AnonType_adresse'.
+326:37 cvc-type.3.1.3: The value '-2147483649' of element 'p:adresse' is not valid.
+327:36 cvc-maxLength-valid: Value '4294967296' with length = '10' is not facet-valid with respect to maxLength '6' for type '#AnonType_adresse'.
+327:36 cvc-type.3.1.3: The value '4294967296' of element 'p:adresse' is not valid.
+328:42 cvc-datatype-valid.1.2.1: '2026-11-02+14:00' is not a valid value for 'anyURI'.
+328:42 cvc-type.3.1.3: The value '2026-11-02+14:00' of element 'p:adresse' is not valid.
+329:42 cvc-datatype-valid.1.2.1: '2026-11-02+14:01' is not a valid value for 'anyURI'.
+329:42 cvc-type.3.1.3: The value '2026-11-02+14:01' of element 'p:adresse' is not valid.
+330:45 cvc-datatype-valid.1.2.1: '2026-11-02T10:00:00' is not a valid value for 'anyURI'.
+330:45 cvc-type.3.1.3: The value '2026-11-02T10:00:00' of element 'p:adresse' is not valid.
+334:27 cvc-datatype-valid.1.2.1: 'abc' is not a valid value for 'integer'.
+334:27 cvc-type.3.1.3: The value 'abc' of element 'p:zahlen' is not valid.
+335:30 cvc-datatype-valid.1.2.1: 'a' is not a valid value for 'integer'.
+335:30 cvc-type.3.1.3: The value ' a  b ' of element 'p:zahlen' is not valid.
+336:27 cvc-datatype-valid.1.2.1: 'a' is not a valid value for 'integer'.
+336:27 cvc-type.3.1.3: The value 'a\tb' of element 'p:zahlen' is not valid.
+339:36 cvc-minLength-valid: Value '' with length = '0' is not facet-valid with respect to minLength '1' for type '#AnonType_wenigeZahlen'.
+339:36 cvc-type.3.1.3: The value '' of element 'p:wenigeZahlen' is not valid.
+340:37 cvc-minLength-valid: Value '' with length = '0' is not facet-valid with respect to minLength '1' for type '#AnonType_wenigeZahlen'.
+340:37 cvc-type.3.1.3: The value ' ' of element 'p:wenigeZahlen' is not valid.
+341:39 cvc-datatype-valid.1.2.1: 'abc' is not a valid value for 'integer'.
+341:39 cvc-type.3.1.3: The value 'abc' of element 'p:wenigeZahlen' is not valid.
+342:42 cvc-datatype-valid.1.2.1: 'a' is not a valid value for 'integer'.
+342:42 cvc-type.3.1.3: The value ' a  b ' of element 'p:wenigeZahlen' is not valid.
+343:39 cvc-datatype-valid.1.2.1: 'a' is not a valid value for 'integer'.
+343:39 cvc-type.3.1.3: The value 'a\tb' of element 'p:wenigeZahlen' is not valid.
+352:36 cvc-maxLength-valid: Value '-129' with length = '4' is not facet-valid with respect to maxLength '3' for type '#AnonType_waehrungen'.
+352:36 cvc-type.3.1.3: The value '-129' of element 'p:waehrungen' is not valid.
+353:37 cvc-maxLength-valid: Value '32768' with length = '5' is not facet-valid with respect to maxLength '3' for type '#AnonType_waehrungen'.
+353:37 cvc-type.3.1.3: The value '32768' of element 'p:waehrungen' is not valid.
+354:37 cvc-maxLength-valid: Value '65536' with length = '5' is not facet-valid with respect to maxLength '3' for type '#AnonType_waehrungen'.
+354:37 cvc-type.3.1.3: The value '65536' of element 'p:waehrungen' is not valid.
+355:30 cvc-datatype-valid.1.2.3: '' is not a valid value of union type '#AnonType_zeitpunkt'.
+355:30 cvc-type.3.1.3: The value '' of element 'p:zeitpunkt' is not valid.
+356:31 cvc-datatype-valid.1.2.3: ' ' is not a valid value of union type '#AnonType_zeitpunkt'.
+356:31 cvc-type.3.1.3: The value ' ' of element 'p:zeitpunkt' is not valid.
+357:33 cvc-datatype-valid.1.2.3: 'abc' is not a valid value of union type '#AnonType_zeitpunkt'.
+357:33 cvc-type.3.1.3: The value 'abc' of element 'p:zeitpunkt' is not valid.
+362:40 cvc-datatype-valid.1.2.3: '' is not a valid value of union type '#AnonType_gemischteWerte'.
+362:40 cvc-type.3.1.3: The value '' of element 'p:gemischteWerte' is not valid.
+364:43 cvc-datatype-valid.1.2.3: 'abc' is not a valid value of union type '#AnonType_gemischteWerte'.
+364:43 cvc-type.3.1.3: The value 'abc' of element 'p:gemischteWerte' is not valid.
+365:46 cvc-datatype-valid.1.2.3: ' a  b ' is not a valid value of union type '#AnonType_gemischteWerte'.
+365:46 cvc-type.3.1.3: The value ' a  b ' of element 'p:gemischteWerte' is not valid.
+370:30 cvc-datatype-valid.1.2.1: 'x' is not a valid value for 'integer'.
+370:30 cvc-type.3.1.3: The value 'x' of element 'p:int' is not valid.
+370:42 cvc-type.3.1.2: Element 'p:string' is a simple type, so it must have no element information item [children].
+371:35 cvc-elt.3.1: Attribute 'http://www.w3.org/2001/XMLSchema-instance,nil' must not appear on element 'p:decimal', because the {nillable} property of 'p:decimal' is false.
+371:35 cvc-type.3.1.1: Element 'p:decimal' is a simple type, so it cannot have attributes, excepting those whose namespace name is identical to 'http://www.w3.org/2001/XMLSchema-instance' and whose [local name] is one of 'type', 'nil', 'schemaLocation' or 'noNamespaceSchemaLocation'. However, the attribute, 'n' was found.
+372:52 cvc-type.3.1.2: Element 'p:decimal' is a simple type, so it must have no element information item [children].
+372:52 cvc-datatype-valid.1.2.1: 'zwei' is not a valid value for 'decimal'.
+372:52 cvc-type.3.1.3: The value 'zwei' of element 'p:decimal' is not valid.
+373:49 cvc-type.3.1.2: Element 'p:decimal' is a simple type, so it must have no element information item [children].
+374:70 cvc-type.3.1.2: Element 'p:decimal' is a simple type, so it must have no element information item [children].
+374:83 cvc-type.3.1.2: Element 'p:decimal' is a simple type, so it must have no element information item [children].
+375:51 cvc-type.3.1.2: Element 'p:decimal' is a simple type, so it must have no element information item [children].
+375:51 cvc-datatype-valid.1.2.1: '' is not a valid value for 'decimal'.
+375:51 cvc-type.3.1.3: The value '' of element 'p:decimal' is not valid.
+376:47 cvc-id.2: There are multiple occurrences of ID value 'a'.
+376:47 cvc-type.3.1.3: The value ' a ' of element 'p:ID' is not valid.
+376:61 cvc-datatype-valid.1.2.1: '1' is not a valid value for 'NCName'.
+376:61 cvc-type.3.1.3: The value '1' of element 'p:ID' is not valid.
+376:93 cvc-id.2: There are multiple occurrences of ID value 'c'.
+376:93 cvc-type.3.1.3: The value 'c d c' of element 'p:kennungen' is not valid.
+376:123 cvc-id.2: There are multiple occurrences of ID value 'b'.
+376:123 cvc-type.3.1.3: The value 'e b' of element 'p:kennungen' is not valid.
+377:14 cvc-complex-type.4: Attribute 'waehrung' must appear on element 'p:betrag'.
+377:14 cvc-datatype-valid.1.2.1: '' is not a valid value for 'decimal'.
+377:14 cvc-complex-type.2.2: Element 'p:betrag' must have no element [children], and the value must be valid.
+379:66 cvc-complex-type.3.1: Value 'brutto' of attribute 'art' of element 'p:betrag' is not valid with respect to the corresponding attribute use. Attribute 'art' has a fixed value of 'netto'.
+379:66 cvc-datatype-valid.1.2.1: 'heute' is not a valid value for 'date'.
+379:66 cvc-attribute.3: The value 'heute' of attribute 'stand' on element 'p:betrag' is not valid with respect to its type, 'date'.
+379:66 cvc-complex-type.3.2.2: Attribute 'neu' is not allowed to appear in element 'p:betrag'.
+379:80 cvc-datatype-valid.1.2.1: '1,5' is not a valid value for 'decimal'.
+379:80 cvc-complex-type.2.2: Element 'p:betrag' must have no element [children], and the value must be valid.
+380:42 cvc-enumeration-valid: Value 'usd' is not facet-valid with respect to enumeration '[EUR, US D, CHF]'. It must be a value from the enumeration.
+380:42 cvc-attribute.3: The value 'usd' of attribute 'waehrung' on element 'p:betrag' is not valid with respect to its type, 'Waehrung'.
+380:54 cvc-datatype-valid.1.2.1: 'x' is not a valid value for 'decimal'.
+380:54 cvc-complex-type.2.2: Element 'p:betrag' must have no element [children], and the value must be valid.
+381:25 cvc-complex-type.4: Attribute 'waehrung' must appear on element 'p:betrag'.
+381:53 cvc-complex-type.2.2: Element 'p:betrag' must have no element [children], and the value must be valid.
+383:52 cvc-complex-type.3.2.2: Attribute 'stand' is not allowed to appear in element 'p:kleinbetrag'.
+383:52 cvc-complex-type.4: Attribute 'art' must appear on element 'p:kleinbetrag'.
+383:74 cvc-maxInclusive-valid: Value '250.01' is not facet-valid with respect to maxInclusive '250.0' for type '#AnonType_Kleinbetrag'.
+383:74 cvc-complex-type.2.2: Element 'p:kleinbetrag' must have no element [children], and the value must be valid.
+384:17 cvc-complex-type.4: Attribute 'sprache' belonging to namespace 'urn:zweites', must appear on element 'p:mehrbetrag'.
+384:17 cvc-complex-type.4: Attribute 'qualifiziert' belonging to namespace 'urn:probe', must appear on element 'p:mehrbetrag'.
+384:17 cvc-complex-type.4: Attribute 'art' must appear on element 'p:mehrbetrag'.
+384:17 cvc-complex-type.4: Attribute 'waehrung' must appear on element 'p:mehrbetrag'.
+385:105 cvc-maxInclusive-valid: Value '300' is not facet-valid with respect to maxInclusive '250.0' for type '#AnonType_Kleinbetrag'.
+385:105 cvc-complex-type.2.2: Element 'p:mehrbetrag' must have no element [children], and the value must be valid.
+386:104 cvc-id.2: There are multiple occurrences of ID value 'm1'.
+386:104 cvc-attribute.3: The value 'm1' of attribute 'Id' on element 'p:mehrbetrag' is not valid with respect to its type, 'ID'.
+386:104 cvc-pattern-valid: Value 'de_DE' is not facet-valid with respect to pattern '([a-zA-Z]{1,8})(-[a-zA-Z0-9]{1,8})*' for type 'language'.
+386:104 cvc-attribute.3: The value 'de_DE' of attribute 'z:sprache' on element 'p:mehrbetrag' is not valid with respect to its type, 'language'.
+386:104 cvc-maxLength-valid: Value 'abc' with length = '3' is not facet-valid with respect to maxLength '2' for type '#AnonType_qualifiziertmehrbetrag'.
+386:104 cvc-attribute.3: The value 'abc' of attribute 'p:qualifiziert' on element 'p:mehrbetrag' is not valid with respect to its type, '#AnonType_qualifiziertmehrbetrag'.
+386:104 cvc-complex-type.3.2.2: Attribute 'sprache' is not allowed to appear in element 'p:mehrbetrag'.
+388:18 cvc-datatype-valid.1.2.1: 'x' is not a valid value for 'integer'.
+388:18 cvc-attribute.3: The value 'x' of attribute 'n' on element 'p:folge' is not valid with respect to its type, 'int'.
+388:66 cvc-datatype-valid.1.2.1: 'x' is not a valid value for 'integer'.
+388:66 cvc-type.3.1.3: The value 'x' of element 'p:c' is not valid.
+389:13 cvc-complex-type.2.4.b: The content of element 'p:folge' is not complete. One of '{"urn:probe":a, "urn:probe":b}' is expected.
+390:23 cvc-complex-type.2.4.b: The content of element 'p:folge' is not complete. One of '{"urn:probe":a, "urn:probe":b}' is expected.
+391:26 cvc-complex-type.2.3: Element 'p:folge' cannot have character [children], because the type's content type is element-only.
+391:26 cvc-complex-type.2.4.b: The content of element 'p:folge' is not complete. One of '{"urn:probe":a, "urn:probe":b}' is expected.
+392:42 cvc-complex-type.2.3: Element 'p:folge' cannot have character [children], because the type's content type is element-only.
+393:34 cvc-complex-type.2.4.b: The content of element 'p:folge' is not complete. One of '{"urn:probe":b}' is expected.
+394:17 cvc-complex-type.2.4.a: Invalid content was found starting with element '{"urn:probe":c}'. One of '{"urn:probe":a, "urn:probe":b}' is expected.
+394:36 cvc-datatype-valid.1.2.1: 'x' is not a valid value for 'integer'.
+394:36 cvc-type.3.1.3: The value 'x' of element 'p:b' is not valid.
+394:48 cvc-datatype-valid.1.2.1: 'y' is not a valid value for 'integer'.
+394:48 cvc-type.3.1.3: The value 'y' of element 'p:a' is not valid.
+395:29 cvc-complex-type.2.4.a: Invalid content was found starting with element '{"urn:probe":a}'. One of '{"urn:probe":c}' is expected.
+396:15 cvc-complex-type.2.4.a: Invalid content was found starting with element 'b'. One of '{"urn:probe":a, "urn:probe":b}' is expected.
+397:20 cvc-complex-type.2.4.a: Invalid content was found starting with element '{"urn:zweites":wert}'. One of '{"urn:probe":a, "urn:probe":b}' is expected.
+397:30 cvc-datatype-valid.1.2.1: 'x' is not a valid value for 'integer'.
+397:30 cvc-type.3.1.3: The value 'x' of element 'z:wert' is not valid.
+398:41 cvc-complex-type.2.4.a: Invalid content was found starting with element '{"urn:probe":b}'. One of '{"urn:probe":c}' is expected.
+399:38 cvc-complex-type.2.4.i: The content of element 'p:zaehler' is not complete. '"urn:probe":a' is expected to occur a minimum of '2' times. One more instance is required to satisfy this constraint.
+400:15 cvc-complex-type.2.4.b: The content of element 'p:zaehler' is not complete. One of '{"urn:probe":a}' is expected.
+401:31 cvc-complex-type.2.4.g: Invalid content was found starting with element 'p:b'. '"urn:probe":a' is expected to occur a minimum of '2' times in the current sequence. One more instance is required to satisfy this constraint.
+402:50 cvc-complex-type.2.4.b: The content of element 'p:zaehler' is not complete. One of '{"urn:probe":a, "urn:probe":b, "urn:probe":c}' is expected.
+403:55 cvc-complex-type.2.4.e: 'p:a' can occur a maximum of '3' times in the current sequence. This limit was exceeded. At this point one of '{"urn:probe":b, "urn:probe":c}' is expected.
+403:62 cvc-datatype-valid.1.2.1: 'x' is not a valid value for 'integer'.
+403:62 cvc-type.3.1.3: The value 'x' of element 'p:a' is not valid.
+404:62 cvc-complex-type.2.4.j: The content of element 'p:zaehler' is not complete. '"urn:probe":c' is expected to occur a minimum of '3' times. '2' more instances are required to satisfy this constraint.
+405:74 cvc-complex-type.2.4.i: The content of element 'p:zaehler' is not complete. '"urn:probe":c' is expected to occur a minimum of '3' times. One more instance is required to satisfy this constraint.
+406:55 cvc-complex-type.2.4.h: Invalid content was found starting with element 'p:b'. '"urn:probe":c' is expected to occur a minimum of '3' times in the current sequence. '2' more instances are required to satisfy this constraint.
+407:67 cvc-complex-type.2.4.g: Invalid content was found starting with element 'p:b'. '"urn:probe":c' is expected to occur a minimum of '3' times in the current sequence. One more instance is required to satisfy this constraint.
+408:79 cvc-complex-type.2.4.a: Invalid content was found starting with element '{"urn:probe":b}'. One of '{"urn:probe":c}' is expected.
+409:67 cvc-complex-type.2.4.e: 'p:b' can occur a maximum of '2' times in the current sequence. This limit was exceeded. At this point one of '{"urn:probe":c}' is expected.
+413:46 cvc-complex-type.2.4.f: '"urn:probe":a' can occur a maximum of '2' times in the current sequence. This limit was exceeded. No child element is expected at this point.
+413:65 cvc-datatype-valid.1.2.1: 'x' is not a valid value for 'integer'.
+413:65 cvc-type.3.1.3: The value 'x' of element 'p:a' is not valid.
+414:34 cvc-complex-type.2.4.a: Invalid content was found starting with element '{"urn:probe":b}'. One of '{"urn:probe":a}' is expected.
+415:42 cvc-complex-type.2.4.i: The content of element 'p:genauZwei' is not complete. '"urn:probe":a' is expected to occur a minimum of '2' times. One more instance is required to satisfy this constraint.
+417:45 cvc-complex-type.2.4.f: '"urn:probe":a' can occur a maximum of '2' times in the current sequence. This limit was exceeded. No child element is expected at this point.
+418:33 cvc-complex-type.2.4.g: Invalid content was found starting with element 'p:b'. '"urn:probe":a' is expected to occur a minimum of '2' times in the current sequence. One more instance is required to satisfy this constraint.
+420:34 cvc-complex-type.2.4.a: Invalid content was found starting with element '{"urn:probe":a}'. One of '{"urn:probe":b}' is expected.
+421:44 cvc-complex-type.2.4.b: The content of element 'p:wiederholt' is not complete. One of '{"urn:probe":b}' is expected.
+424:70 cvc-complex-type.2.4.d: Invalid content was found starting with element 'p:c'. No child element is expected at this point.
+425:25 cvc-complex-type.2.4.c: The matching wildcard is strict, but no declaration can be found for element 'z:neu'.
+426:22 cvc-complex-type.2.4.a: Invalid content was found starting with element '{"urn:probe":c}'. One of '{"urn:probe":a, "urn:probe":b, WC["urn:zweites"]}' is expected.
+427:36 cvc-complex-type.2.4.b: The content of element 'p:gruppe' is not complete. One of '{"urn:probe":c, "urn:probe":d}' is expected.
+430:42 cvc-complex-type.2.4.a: Invalid content was found starting with element '{"urn:probe":a}'. One of '{"urn:probe":b, "urn:probe":c}' is expected.
+431:42 cvc-complex-type.2.4.a: Invalid content was found starting with element '{"urn:probe":b}'. One of '{"urn:probe":a, "urn:probe":c}' is expected.
+432:14 cvc-complex-type.2.4.b: The content of element 'p:gruppe' is not complete. One of '{"urn:probe":a, "urn:probe":c}' is expected.
+433:16 cvc-complex-type.2.4.b: The content of element 'p:entweder' is not complete. One of '{"urn:probe":a, "urn:probe":b, "urn:probe":c}' is expected.
+434:40 cvc-complex-type.2.4.b: The content of element 'p:entweder' is not complete. One of '{"urn:probe":b, "urn:probe":c}' is expected.
+435:32 cvc-complex-type.2.4.d: Invalid content was found starting with element 'p:c'. No child element is expected at this point.
+436:56 cvc-complex-type.2.4.f: '"urn:probe":c' can occur a maximum of '2' times in the current sequence. This limit was exceeded. No child element is expected at this point.
+437:22 cvc-complex-type.2.4.a: Invalid content was found starting with element '{"urn:probe":nie}'. One of '{"urn:probe":a, "urn:probe":b, "urn:probe":c}' is expected.
+438:13 cvc-complex-type.2.4.b: The content of element 'p:fremd' is not complete. One of '{WC[##other:"urn:probe"], WC["urn:probe",""]}' is expected.
+440:30 cvc-datatype-valid.1.2.1: 'x' is not a valid value for 'integer'.
+440:30 cvc-type.3.1.3: The value 'x' of element 'z:wert' is not valid.
+440:53 cvc-datatype-valid.1.2.1: 'x' is not a valid value for 'integer'.
+440:53 cvc-type.3.1.3: The value 'x' of element 'p:int' is not valid.
+441:36 cvc-complex-type.2.4.e: 'z:neu' can occur a maximum of '2' times in the current sequence. This limit was exceeded. At this point one of '{WC["urn:probe",""]}' is expected.
+442:35 cvc-complex-type.2.4.d: Invalid content was found starting with element 'p:int'. No child element is expected at this point.
+443:74 cvc-complex-type.3.2.2: Attribute 'n' is not allowed to appear in element 'p:fremd'.
+443:74 cvc-complex-type.3.2.2: Attribute 'p:n' is not allowed to appear in element 'p:fremd'.
+443:74 cvc-complex-type.3.2.2: Attribute 'z:n' is not allowed to appear in element 'p:fremd'.
+443:74 cvc-attribute.4: The value 'x' of attribute 'z:fest' on element 'p:fremd' is not valid with respect to its fixed {value constraint}. The attribute must have a value of 'immer gleich'.
+443:74 cvc-complex-type.3.2.2: Attribute 'xml:lang' is not allowed to appear in element 'p:fremd'.
+444:13 cvc-complex-type.2.4.b: The content of element 'p:lokal' is not complete. One of '{WC[""]}' is expected.
+445:40 cvc-maxInclusive-valid: Value '6' is not facet-valid with respect to maxInclusive '5' for type 'Ohne'.
+445:40 cvc-type.3.1.3: The value '6' of element 'ohne' is not valid.
+445:54 cvc-datatype-valid.1.2.1: 'x' is not a valid value for 'integer'.
+445:54 cvc-type.3.1.3: The value 'x' of element 'ohne' is not valid.
+445:62 cvc-complex-type.2.4.c: The matching wildcard is strict, but no declaration can be found for element 'fehlt'.
+445:69 cvc-complex-type.2.4.a: Invalid content was found starting with element '{"urn:probe":int}'. One of '{WC[""]}' is expected.
+446:70 cvc-complex-type.3.2.2: Attribute 'p:n' is not allowed to appear in element 'p:lokal'.
+446:70 cvc-pattern-valid: Value '?' is not facet-valid with respect to pattern '([a-zA-Z]{1,8})(-[a-zA-Z0-9]{1,8})*' for type 'language'.
+446:70 cvc-attribute.3: The value '?' of attribute 'z:sprache' on element 'p:lokal' is not valid with respect to its type, 'language'.
+448:45 cvc-elt.4.3: Type 'p:Erweitert' is not validly derived from the type definition, '#AnonType_beliebig', of element 'p:beliebig'.
+448:45 cvc-complex-type.4: Attribute 'o' must appear on element 'p:beliebig'.
+448:45 cvc-complex-type.2.4.b: The content of element 'p:beliebig' is not complete. One of '{"urn:probe":a}' is expected.
+449:45 cvc-datatype-valid.1.2.1: 'x' is not a valid value for 'integer'.
+449:45 cvc-type.3.1.3: The value 'x' of element 'nix' is not valid.
+450:44 cvc-type.3.1.1: Element 'nix' is a simple type, so it cannot have attributes, excepting those whose namespace name is identical to 'http://www.w3.org/2001/XMLSchema-instance' and whose [local name] is one of 'type', 'nil', 'schemaLocation' or 'noNamespaceSchemaLocation'. However, the attribute, 'n' was found.
+451:39 cvc-elt.4.2: Cannot resolve 'p:Fehlt' to a type definition for element 'nix'.
+452:40 cvc-complex-type.4: Attribute 'waehrung' must appear on element 'nix'.
+452:47 cvc-datatype-valid.1.2.1: 'x' is not a valid value for 'decimal'.
+452:47 cvc-complex-type.2.2: Element 'nix' must have no element [children], and the value must be valid.
+453:66 cvc-complex-type.2.4.a: Invalid content was found starting with element 'wert'. One of '{"urn:zweites":wert}' is expected.
+454:34 cvc-complex-type.2.4.a: Invalid content was found starting with element '{"urn:zweites":inhalt}'. One of '{inhalt}' is expected.
+456:17 cvc-datatype-valid.1.2.1: 'x' is not a valid value for 'integer'.
+456:17 cvc-attribute.3: The value 'x' of attribute 'n' on element 'p:leer' is not valid with respect to its type, 'int'.
+456:27 cvc-complex-type.2.1: Element 'p:leer' must have no character or element information item [children], because the type's content type is empty.
+457:27 cvc-datatype-valid.1.2.1: 'x' is not a valid value for 'integer'.
+457:27 cvc-type.3.1.3: The value 'x' of element 'p:int' is not valid.
+457:48 cvc-complex-type.2.1: Element 'p:leer' must have no character or element information item [children], because the type's content type is empty.
+462:25 cvc-complex-type.2.3: Element 'p:nichts' cannot have character [children], because the type's content type is element-only.
+463:19 cvc-complex-type.2.4.d: Invalid content was found starting with element 'p:a'. No child element is expected at this point.
+465:32 cvc-complex-type.2.4.d: Invalid content was found starting with element 'p:a'. No child element is expected at this point.
+465:39 cvc-datatype-valid.1.2.1: 'x' is not a valid value for 'integer'.
+465:39 cvc-type.3.1.3: The value 'x' of element 'p:a' is not valid.
+467:21 cvc-complex-type.2.4.d: Invalid content was found starting with element 'p:int'. No child element is expected at this point.
+467:30 cvc-datatype-valid.1.2.1: 'x' is not a valid value for 'integer'.
+467:30 cvc-type.3.1.3: The value 'x' of element 'p:int' is not valid.
+468:18 cvc-type.2: The type definition cannot be abstract for element p:basis.
+469:12 cvc-type.2: The type definition cannot be abstract for element p:basis.
+469:12 cvc-complex-type.4: Attribute 'm' must appear on element 'p:basis'.
+469:18 cvc-complex-type.2.4.a: Invalid content was found starting with element '{"urn:probe":b}'. One of '{"urn:probe":a}' is expected.
+470:41 cvc-complex-type.4: Attribute 'o' must appear on element 'p:basis'.
+470:91 cvc-complex-type.2.4.a: Invalid content was found starting with element '{"urn:probe":zweig}'. One of '{"urn:probe":ast}' is expected.
+471:62 cvc-complex-type.3.2.2: Attribute 'n' is not allowed to appear in element 'p:basis'.
+471:62 cvc-maxInclusive-valid: Value '99999' is not facet-valid with respect to maxInclusive '32767' for type 'short'.
+471:62 cvc-attribute.3: The value '99999' of attribute 'm' on element 'p:basis' is not valid with respect to its type, 'short'.
+471:80 cvc-complex-type.2.4.d: Invalid content was found starting with element 'p:b'. No child element is expected at this point.
+472:47 cvc-elt.4.3: Type 'p:Betrag' is not validly derived from the type definition, 'Basis', of element 'p:basis'.
+473:34 cvc-elt.4.3: Type 'xs:anyType' is not validly derived from the type definition, 'Basis', of element 'p:basis'.
+473:50 cvc-datatype-valid.1.2.1: 'x' is not a valid value for 'integer'.
+473:50 cvc-type.3.1.3: The value 'x' of element 'p:int' is not valid.
+475:36 cvc-elt.4.3: Type 'p:Basis' is not validly derived from the type definition, 'Erweitert', of element 'p:erweitert'.
+475:36 cvc-type.2: The type definition cannot be abstract for element p:erweitert.
+475:36 cvc-complex-type.4: Attribute 'm' must appear on element 'p:erweitert'.
+475:36 cvc-complex-type.2.4.b: The content of element 'p:erweitert' is not complete. One of '{"urn:probe":a}' is expected.
+478:60 cvc-complex-type.3.2.2: Attribute 'z:n' is not allowed to appear in element 'p:nurAttribute'.
+478:60 cvc-complex-type.3.2.2: Attribute 'n' is not allowed to appear in element 'p:nurAttribute'.
+479:15 cvc-elt.2: The value of {abstract} in the element declaration for 'p:abstrakt' must be false.
+479:29 cvc-datatype-valid.1.2.1: 'x' is not a valid value for 'integer'.
+479:29 cvc-type.3.1.3: The value 'x' of element 'p:abstrakt' is not valid.
+480:40 cvc-maxInclusive-valid: Value '300' is not facet-valid with respect to maxInclusive '127' for type 'byte'.
+480:40 cvc-type.3.1.3: The value '300' of element 'p:int' is not valid.
+481:29 cvc-elt.4.3: Type 'xs:long' is not validly derived from the type definition, 'int', of element 'p:int'.
+482:30 cvc-elt.4.3: Type 'p:Betrag' is not validly derived from the type definition, 'int', of element 'p:int'.
+482:30 cvc-complex-type.4: Attribute 'waehrung' must appear on element 'p:int'.
+483:29 UndeclaredPrefix: Cannot resolve 'fehlt:x' as a QName: the prefix 'fehlt' is not declared.
+483:29 cvc-elt.4.1: The value 'fehlt:x' of attribute 'http://www.w3.org/2001/XMLSchema-instance,type' of element 'p:int' is not a valid QName.
+483:29 UndeclaredPrefix: Cannot resolve 'fehlt:x' as a QName: the prefix 'fehlt' is not declared.
+483:29 cvc-attribute.3: The value 'fehlt:x' of attribute 'xsi:type' on element 'p:int' is not valid with respect to its type, 'QName'.
+484:27 cvc-datatype-valid.1.2.1: 'a:b:c' is not a valid value for 'QName'.
+484:27 cvc-elt.4.1: The value 'a:b:c' of attribute 'http://www.w3.org/2001/XMLSchema-instance,type' of element 'p:int' is not a valid QName.
+484:27 cvc-datatype-valid.1.2.1: 'a:b:c' is not a valid value for 'QName'.
+484:27 cvc-attribute.3: The value 'a:b:c' of attribute 'xsi:type' on element 'p:int' is not valid with respect to its type, 'QName'.
+485:24 cvc-datatype-valid.1.2.1: 'p:' is not a valid value for 'QName'.
+485:24 cvc-elt.4.1: The value 'p:' of attribute 'http://www.w3.org/2001/XMLSchema-instance,type' of element 'p:int' is not a valid QName.
+485:24 cvc-datatype-valid.1.2.1: 'p:' is not a valid value for 'QName'.
+485:24 cvc-attribute.3: The value 'p:' of attribute 'xsi:type' on element 'p:int' is not valid with respect to its type, 'QName'.
+486:26 cvc-datatype-valid.1.2.1: ':int' is not a valid value for 'QName'.
+486:26 cvc-elt.4.1: The value ':int' of attribute 'http://www.w3.org/2001/XMLSchema-instance,type' of element 'p:int' is not a valid QName.
+486:26 cvc-datatype-valid.1.2.1: ':int' is not a valid value for 'QName'.
+486:26 cvc-attribute.3: The value ':int' of attribute 'xsi:type' on element 'p:int' is not valid with respect to its type, 'QName'.
+487:25 cvc-elt.4.2: Cannot resolve 'int' to a type definition for element 'p:int'.
+488:84 cvc-elt.3.1: Attribute 'http://www.w3.org/2001/XMLSchema-instance,nil' must not appear on element 'p:int', because the {nillable} property of 'p:int' is false.
+488:84 cvc-datatype-valid.1.2.1: 'ja' is not a valid value for 'boolean'.
+488:84 cvc-attribute.3: The value 'ja' of attribute 'xsi:nil' on element 'p:int' is not valid with respect to its type, 'boolean'.
+488:84 cvc-datatype-valid.1.2.1: '%' is not a valid value for 'anyURI'.
+488:84 cvc-attribute.3: The value 'a % b' of attribute 'xsi:schemaLocation' on element 'p:int' is not valid with respect to its type, '#AnonType_schemaLocation'.
+488:84 cvc-datatype-valid.1.2.1: '%' is not a valid value for 'anyURI'.
+488:84 cvc-attribute.3: The value '%' of attribute 'xsi:noNamespaceSchemaLocation' on element 'p:int' is not valid with respect to its type, 'anyURI'.
+489:62 cvc-complex-type.3.1: Value 'brutto' of attribute 'art' of element 'p:decimal' is not valid with respect to the corresponding attribute use. Attribute 'art' has a fixed value of 'netto'.
+490:50 cvc-maxInclusive-valid: Value '101' is not facet-valid with respect to maxInclusive '100.0' for type 'Prozent'.
+490:50 cvc-type.3.1.3: The value '101' of element 'p:decimal' is not valid.
+493:61 cvc-datatype-valid.1.2.1: 'x' is not a valid value for 'integer'.
+493:61 cvc-type.3.1.3: The value '1 x' of element 'p:anySimpleType' is not valid.
+494:36 cvc-datatype-valid.1.2.1: 'x' is not a valid value for 'integer'.
+494:36 cvc-type.3.1.3: The value 'x' of element 'p:int' is not valid.
+494:54 cvc-type.3.1.2: Element 'p:anySimpleType' is a simple type, so it must have no element information item [children].
+495:36 cvc-datatype-valid.1.2.1: 'x' is not a valid value for 'integer'.
+495:36 cvc-type.3.1.3: The value 'x' of element 'p:int' is not valid.
+496:34 cvc-complex-type.4: Attribute 'waehrung' must appear on element 'p:anyType'.
+496:47 cvc-datatype-valid.1.2.1: 'x' is not a valid value for 'decimal'.
+496:47 cvc-complex-type.2.2: Element 'p:anyType' must have no element [children], and the value must be valid.
+497:24 cvc-datatype-valid.1.2.1: 'x' is not a valid value for 'integer'.
+497:24 cvc-attribute.3: The value 'x' of attribute 'n' on element 'p:offen' is not valid with respect to its type, 'int'.
+497:44 cvc-datatype-valid.1.2.1: 'x' is not a valid value for 'integer'.
+497:44 cvc-type.3.1.3: The value 'x' of element 'p:int' is not valid.
+497:65 cvc-datatype-valid.1.2.1: 'y' is not a valid value for 'integer'.
+497:65 cvc-type.3.1.3: The value 'y' of element 'p:int' is not valid.
+499:43 cvc-attribute.4: The value 'anders' of attribute 'z:fest' on element 'p:fest' is not valid with respect to its fixed {value constraint}. The attribute must have a value of 'immer gleich'.
+499:43 cvc-complex-type.3.1: Value 'en' of attribute 'z:sprache' of element 'p:fest' is not valid with respect to the corresponding attribute use. Attribute 'z:sprache' has a fixed value of 'de'.
+501:23 cvc-complex-type.3.2.2: Attribute 'q' is not allowed to appear in element 'p:teil'.
+501:23 cvc-datatype-valid.1.2.1: 'x' is not a valid value for 'integer'.
+501:23 cvc-attribute.3: The value 'x' of attribute 'u' on element 'p:teil' is not valid with respect to its type, 'int'.
+501:23 cvc-complex-type.4: Attribute 'q' belonging to namespace 'urn:probe', must appear on element 'p:teil'.
+501:32 cvc-complex-type.2.4.a: Invalid content was found starting with element '{"urn:probe":innen}'. One of '{innen}' is expected.
+501:61 cvc-maxInclusive-valid: Value '101' is not facet-valid with respect to maxInclusive '100.0' for type 'Prozent'.
+501:61 cvc-type.3.1.3: The value '101' of element 'innen' is not valid.
+502:19 cvc-datatype-valid.1.2.1: 'x' is not a valid value for 'integer'.
+502:19 cvc-attribute.3: The value 'x' of attribute 'p:q' on element 'p:teil' is not valid with respect to its type, 'int'.
+502:58 cvc-complex-type.2.4.e: 'innen' can occur a maximum of '2' times in the current sequence. This limit was exceeded. At this point one of '{"urn:probe":aussen, "urn:zweites":wert}' is expected.
+502:107 cvc-datatype-valid.1.2.1: 'x' is not a valid value for 'integer'.
+502:107 cvc-type.3.1.3: The value 'x' of element 'z:wert' is not valid.
+503:43 cvc-complex-type.2.4.a: Invalid content was found starting with element 'aussen'. One of '{innen, "urn:probe":aussen, "urn:zweites":wert}' is expected.
+504:16 cvc-complex-type.2.4.c: The matching wildcard is strict, but no declaration can be found for element 'p:unbekannt'.
+504:32 cvc-datatype-valid.1.2.1: 'x' is not a valid value for 'integer'.
+504:32 cvc-type.3.1.3: The value 'x' of element 'p:int' is not valid.
+505:13 cvc-complex-type.2.4.b: The content of element 'p:liste' is not complete. One of '{WC["urn:probe"]}' is expected.
+506:11 cvc-complex-type.2.4.a: Invalid content was found starting with element '{"urn:zweites":wert}'. One of '{WC["urn:probe"]}' is expected.
+507:19 cvc-datatype-valid.1.2.1: 'x' is not a valid value for 'integer'.
+507:19 cvc-type.3.1.3: The value 'x' of element 'p:int' is not valid.

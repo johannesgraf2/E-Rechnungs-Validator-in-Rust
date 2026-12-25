@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Beispiel für die Tests, keine echte Rechnung -->
+<r:rechnung xmlns:r="urn:beispiel:rechnung" xmlns:k="urn:beispiel:kern" version="1">
+  <k:nummer>R 1</k:nummer>
+  <k:land>DE</k:land>
+  <k:land>XX</k:land>
+  <r:zeile nr="1"><k:menge einheit="C62">2</k:menge><k:preis>10.50</k:preis><k:betrag>21.00</k:betrag></r:zeile>
+  <r:zeile nr="2"><k:menge einheit="ZZZ">3</k:menge><k:preis>1.11</k:preis><k:betrag>3.35</k:betrag></r:zeile>
+  <r:zeile nr="3" art="frei"><k:menge einheit="C62">1</k:menge><k:preis>5</k:preis><k:betrag>5</k:betrag></r:zeile>
+  <r:summe>29.34</r:summe>
+  <ohne><innen/><innen/></ohne>
+</r:rechnung>

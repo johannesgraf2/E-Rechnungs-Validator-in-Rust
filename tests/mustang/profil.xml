@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Unbekanntes Profil: Mustang prüft gegen keine Regeldatei -->
+<CrossIndustryInvoice xmlns="urn:beispiel:rechnung">
+  <ExchangedDocumentContext>
+    <GuidelineSpecifiedDocumentContextParameter><ID>urn:beispiel:profil</ID></GuidelineSpecifiedDocumentContextParameter>
+  </ExchangedDocumentContext>
+  <ExchangedDocument>
+    <ID>R-5</ID>
+    <TypeCode>380</TypeCode>
+    <IssueDateTime><DateTimeString format="102">20261224</DateTimeString></IssueDateTime>
+  </ExchangedDocument>
+</CrossIndustryInvoice>

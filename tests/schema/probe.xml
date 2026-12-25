@@ -1,0 +1,508 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<p:liste xmlns:p="urn:probe" xmlns:z="urn:zweites"
+         xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <p:anySimpleType></p:anySimpleType>
+  <p:anySimpleType> </p:anySimpleType>
+  <p:anySimpleType>abc</p:anySimpleType>
+  <p:anySimpleType> a  b </p:anySimpleType>
+  <p:string></p:string>
+  <p:string> </p:string>
+  <p:string>abc</p:string>
+  <p:string> a  b </p:string>
+  <p:normalizedString></p:normalizedString>
+  <p:normalizedString> </p:normalizedString>
+  <p:normalizedString>abc</p:normalizedString>
+  <p:normalizedString> a  b </p:normalizedString>
+  <p:token></p:token>
+  <p:token> </p:token>
+  <p:token>abc</p:token>
+  <p:token> a  b </p:token>
+  <p:language></p:language>
+  <p:language> </p:language>
+  <p:language>abc</p:language>
+  <p:language> a  b </p:language>
+  <p:language>INF</p:language>
+  <p:language>true</p:language>
+  <p:language>TRUE</p:language>
+  <p:NMTOKEN></p:NMTOKEN>
+  <p:NMTOKEN> </p:NMTOKEN>
+  <p:NMTOKEN>abc</p:NMTOKEN>
+  <p:NMTOKEN> a  b </p:NMTOKEN>
+  <p:NMTOKEN>0</p:NMTOKEN>
+  <p:NMTOKEN>-0</p:NMTOKEN>
+  <p:NMTOKEN>1</p:NMTOKEN>
+  <p:Name></p:Name>
+  <p:Name> </p:Name>
+  <p:Name>abc</p:Name>
+  <p:Name> a  b </p:Name>
+  <p:Name>INF</p:Name>
+  <p:Name>true</p:Name>
+  <p:Name>TRUE</p:Name>
+  <p:NCName></p:NCName>
+  <p:NCName> </p:NCName>
+  <p:NCName>abc</p:NCName>
+  <p:NCName> a  b </p:NCName>
+  <p:NCName>INF</p:NCName>
+  <p:NCName>true</p:NCName>
+  <p:NCName>TRUE</p:NCName>
+  <p:anyURI></p:anyURI>
+  <p:anyURI> </p:anyURI>
+  <p:anyURI>abc</p:anyURI>
+  <p:anyURI> a  b </p:anyURI>
+  <p:anyURI>2026-11-02+14:00</p:anyURI>
+  <p:anyURI>2026-11-02+14:01</p:anyURI>
+  <p:anyURI>2026-11-02T10:00:00</p:anyURI>
+  <p:boolean></p:boolean>
+  <p:boolean> </p:boolean>
+  <p:boolean>abc</p:boolean>
+  <p:boolean>0</p:boolean>
+  <p:boolean>1</p:boolean>
+  <p:boolean>true</p:boolean>
+  <p:decimal></p:decimal>
+  <p:decimal> </p:decimal>
+  <p:decimal>abc</p:decimal>
+  <p:decimal>0</p:decimal>
+  <p:decimal>-0</p:decimal>
+  <p:decimal>+1</p:decimal>
+  <p:decimal>1</p:decimal>
+  <p:integer></p:integer>
+  <p:integer> </p:integer>
+  <p:integer>abc</p:integer>
+  <p:integer>0</p:integer>
+  <p:integer>-0</p:integer>
+  <p:integer>+1</p:integer>
+  <p:integer>1</p:integer>
+  <p:nonPositiveInteger></p:nonPositiveInteger>
+  <p:nonPositiveInteger> </p:nonPositiveInteger>
+  <p:nonPositiveInteger>abc</p:nonPositiveInteger>
+  <p:nonPositiveInteger>0</p:nonPositiveInteger>
+  <p:nonPositiveInteger>-0</p:nonPositiveInteger>
+  <p:nonPositiveInteger>+1</p:nonPositiveInteger>
+  <p:nonPositiveInteger>1</p:nonPositiveInteger>
+  <p:nonPositiveInteger> 7 </p:nonPositiveInteger>
+  <p:nonPositiveInteger>-129</p:nonPositiveInteger>
+  <p:nonPositiveInteger>-2147483649</p:nonPositiveInteger>
+  <p:negativeInteger></p:negativeInteger>
+  <p:negativeInteger> </p:negativeInteger>
+  <p:negativeInteger>abc</p:negativeInteger>
+  <p:negativeInteger>0</p:negativeInteger>
+  <p:negativeInteger>-0</p:negativeInteger>
+  <p:negativeInteger>+1</p:negativeInteger>
+  <p:negativeInteger>-129</p:negativeInteger>
+  <p:negativeInteger>-2147483649</p:negativeInteger>
+  <p:nonNegativeInteger></p:nonNegativeInteger>
+  <p:nonNegativeInteger> </p:nonNegativeInteger>
+  <p:nonNegativeInteger>abc</p:nonNegativeInteger>
+  <p:nonNegativeInteger>0</p:nonNegativeInteger>
+  <p:nonNegativeInteger>-0</p:nonNegativeInteger>
+  <p:nonNegativeInteger>+1</p:nonNegativeInteger>
+  <p:nonNegativeInteger>1</p:nonNegativeInteger>
+  <p:nonNegativeInteger>-129</p:nonNegativeInteger>
+  <p:nonNegativeInteger>-2147483649</p:nonNegativeInteger>
+  <p:positiveInteger></p:positiveInteger>
+  <p:positiveInteger> </p:positiveInteger>
+  <p:positiveInteger>abc</p:positiveInteger>
+  <p:positiveInteger>0</p:positiveInteger>
+  <p:positiveInteger>-0</p:positiveInteger>
+  <p:positiveInteger>+1</p:positiveInteger>
+  <p:positiveInteger>1</p:positiveInteger>
+  <p:positiveInteger> 7 </p:positiveInteger>
+  <p:positiveInteger>007</p:positiveInteger>
+  <p:positiveInteger>-129</p:positiveInteger>
+  <p:long></p:long>
+  <p:long> </p:long>
+  <p:long>abc</p:long>
+  <p:long>0</p:long>
+  <p:long>-0</p:long>
+  <p:long>+1</p:long>
+  <p:long>1</p:long>
+  <p:long>9223372036854775808</p:long>
+  <p:long>18446744073709551616</p:long>
+  <p:int></p:int>
+  <p:int> </p:int>
+  <p:int>abc</p:int>
+  <p:int>0</p:int>
+  <p:int>-0</p:int>
+  <p:int>+1</p:int>
+  <p:int>1</p:int>
+  <p:int>2147483648</p:int>
+  <p:int>-2147483649</p:int>
+  <p:int>4294967296</p:int>
+  <p:int>9223372036854775808</p:int>
+  <p:short></p:short>
+  <p:short> </p:short>
+  <p:short>abc</p:short>
+  <p:short>0</p:short>
+  <p:short>-0</p:short>
+  <p:short>+1</p:short>
+  <p:short>1</p:short>
+  <p:short>32768</p:short>
+  <p:short>65536</p:short>
+  <p:short>2147483648</p:short>
+  <p:short>-2147483649</p:short>
+  <p:byte></p:byte>
+  <p:byte> </p:byte>
+  <p:byte>abc</p:byte>
+  <p:byte>0</p:byte>
+  <p:byte>-0</p:byte>
+  <p:byte>+1</p:byte>
+  <p:byte>1</p:byte>
+  <p:byte>128</p:byte>
+  <p:byte>-129</p:byte>
+  <p:byte>32768</p:byte>
+  <p:byte>65536</p:byte>
+  <p:byte>-2147483649</p:byte>
+  <p:unsignedLong></p:unsignedLong>
+  <p:unsignedLong> </p:unsignedLong>
+  <p:unsignedLong>abc</p:unsignedLong>
+  <p:unsignedLong>0</p:unsignedLong>
+  <p:unsignedLong>-0</p:unsignedLong>
+  <p:unsignedLong>+1</p:unsignedLong>
+  <p:unsignedLong>1</p:unsignedLong>
+  <p:unsignedLong>-129</p:unsignedLong>
+  <p:unsignedLong>-2147483649</p:unsignedLong>
+  <p:unsignedLong>18446744073709551616</p:unsignedLong>
+  <p:unsignedInt></p:unsignedInt>
+  <p:unsignedInt> </p:unsignedInt>
+  <p:unsignedInt>abc</p:unsignedInt>
+  <p:unsignedInt>0</p:unsignedInt>
+  <p:unsignedInt>-0</p:unsignedInt>
+  <p:unsignedInt>+1</p:unsignedInt>
+  <p:unsignedInt>1</p:unsignedInt>
+  <p:unsignedInt>-129</p:unsignedInt>
+  <p:unsignedInt>-2147483649</p:unsignedInt>
+  <p:unsignedInt>4294967296</p:unsignedInt>
+  <p:unsignedInt>9223372036854775808</p:unsignedInt>
+  <p:unsignedInt>18446744073709551616</p:unsignedInt>
+  <p:unsignedShort></p:unsignedShort>
+  <p:unsignedShort> </p:unsignedShort>
+  <p:unsignedShort>abc</p:unsignedShort>
+  <p:unsignedShort>0</p:unsignedShort>
+  <p:unsignedShort>-0</p:unsignedShort>
+  <p:unsignedShort>+1</p:unsignedShort>
+  <p:unsignedShort>1</p:unsignedShort>
+  <p:unsignedShort>-129</p:unsignedShort>
+  <p:unsignedShort>65536</p:unsignedShort>
+  <p:unsignedShort>2147483648</p:unsignedShort>
+  <p:unsignedShort>-2147483649</p:unsignedShort>
+  <p:unsignedShort>4294967296</p:unsignedShort>
+  <p:unsignedByte></p:unsignedByte>
+  <p:unsignedByte> </p:unsignedByte>
+  <p:unsignedByte>abc</p:unsignedByte>
+  <p:unsignedByte>0</p:unsignedByte>
+  <p:unsignedByte>-0</p:unsignedByte>
+  <p:unsignedByte>+1</p:unsignedByte>
+  <p:unsignedByte>1</p:unsignedByte>
+  <p:unsignedByte>-129</p:unsignedByte>
+  <p:unsignedByte>32768</p:unsignedByte>
+  <p:unsignedByte>65536</p:unsignedByte>
+  <p:unsignedByte>2147483648</p:unsignedByte>
+  <p:unsignedByte>-2147483649</p:unsignedByte>
+  <p:date></p:date>
+  <p:date> </p:date>
+  <p:date>abc</p:date>
+  <p:date>2026-11-02</p:date>
+  <p:date>2026-11-02Z</p:date>
+  <p:date>2026-11-02+14:00</p:date>
+  <p:date>2024-02-29</p:date>
+  <p:dateTime></p:dateTime>
+  <p:dateTime> </p:dateTime>
+  <p:dateTime>abc</p:dateTime>
+  <p:dateTime>2026-11-02T10:00:00</p:dateTime>
+  <p:dateTime>2026-11-02T24:00:00Z</p:dateTime>
+  <p:time></p:time>
+  <p:time> </p:time>
+  <p:time>abc</p:time>
+  <p:time>10:00:00</p:time>
+  <p:time>10:00:00.5-05:00</p:time>
+  <p:time>24:00:00</p:time>
+  <p:base64Binary></p:base64Binary>
+  <p:base64Binary> </p:base64Binary>
+  <p:base64Binary>abc</p:base64Binary>
+  <p:base64Binary> a  b </p:base64Binary>
+  <p:base64Binary>a	b</p:base64Binary>
+  <p:base64Binary>18446744073709551616</p:base64Binary>
+  <p:base64Binary>true</p:base64Binary>
+  <p:auswahl></p:auswahl>
+  <p:auswahl> </p:auswahl>
+  <p:auswahl>abc</p:auswahl>
+  <p:auswahl>EUR</p:auswahl>
+  <p:auswahl>US D</p:auswahl>
+  <p:muster></p:muster>
+  <p:muster> </p:muster>
+  <p:muster>abc</p:muster>
+  <p:muster>DE12</p:muster>
+  <p:muster>x$</p:muster>
+  <p:doppelmuster></p:doppelmuster>
+  <p:doppelmuster> </p:doppelmuster>
+  <p:doppelmuster>abc</p:doppelmuster>
+  <p:doppelmuster>AB</p:doppelmuster>
+  <p:doppelmuster>ABC</p:doppelmuster>
+  <p:laenge></p:laenge>
+  <p:laenge> </p:laenge>
+  <p:laenge>abc</p:laenge>
+  <p:laenge> a  b </p:laenge>
+  <p:laenge>a	b</p:laenge>
+  <p:laenge>a
+b</p:laenge>
+  <p:laenge>0</p:laenge>
+  <p:laenge>-0</p:laenge>
+  <p:laenge>32768</p:laenge>
+  <p:laenge>65536</p:laenge>
+  <p:genau></p:genau>
+  <p:genau> </p:genau>
+  <p:genau>abc</p:genau>
+  <p:genau> a  b </p:genau>
+  <p:genau>a	b</p:genau>
+  <p:genau>a
+b</p:genau>
+  <p:genau>1.5</p:genau>
+  <p:dateilaenge></p:dateilaenge>
+  <p:dateilaenge> </p:dateilaenge>
+  <p:dateilaenge>abc</p:dateilaenge>
+  <p:dateilaenge> a  b </p:dateilaenge>
+  <p:dateilaenge>a	b</p:dateilaenge>
+  <p:dateilaenge>18446744073709551616</p:dateilaenge>
+  <p:dateilaenge>true</p:dateilaenge>
+  <p:dateilaenge>TRUE</p:dateilaenge>
+  <p:dateilaenge>DE12</p:dateilaenge>
+  <p:dateilaenge>ABCD</p:dateilaenge>
+  <p:dateilaenge>QUJDREU=</p:dateilaenge>
+  <p:gekuerzt></p:gekuerzt>
+  <p:gekuerzt> </p:gekuerzt>
+  <p:gekuerzt>abc</p:gekuerzt>
+  <p:gekuerzt> a  b </p:gekuerzt>
+  <p:gekuerzt>2147483648</p:gekuerzt>
+  <p:gekuerzt>-2147483649</p:gekuerzt>
+  <p:gekuerzt>4294967296</p:gekuerzt>
+  <p:prozent></p:prozent>
+  <p:prozent> </p:prozent>
+  <p:prozent>abc</p:prozent>
+  <p:prozent>0</p:prozent>
+  <p:prozent>-0</p:prozent>
+  <p:prozent>+1</p:prozent>
+  <p:prozent>1</p:prozent>
+  <p:prozent>127</p:prozent>
+  <p:prozent>128</p:prozent>
+  <p:prozent>-129</p:prozent>
+  <p:prozent>32768</p:prozent>
+  <p:prozent>65536</p:prozent>
+  <p:prozent>2147483648</p:prozent>
+  <p:prozent>12.345</p:prozent>
+  <p:unter></p:unter>
+  <p:unter> </p:unter>
+  <p:unter>abc</p:unter>
+  <p:unter>0</p:unter>
+  <p:unter>-0</p:unter>
+  <p:unter>+1</p:unter>
+  <p:unter>1.5</p:unter>
+  <p:unter> 7 </p:unter>
+  <p:unter>007</p:unter>
+  <p:unter>127</p:unter>
+  <p:unter>128</p:unter>
+  <p:unter>32768</p:unter>
+  <p:unter>65536</p:unter>
+  <p:unter>2147483648</p:unter>
+  <p:unter>100</p:unter>
+  <p:unter>50.49</p:unter>
+  <p:unter>12.345</p:unter>
+  <p:stufe></p:stufe>
+  <p:stufe> </p:stufe>
+  <p:stufe>abc</p:stufe>
+  <p:stufe>0</p:stufe>
+  <p:stufe>-0</p:stufe>
+  <p:stufe>+1</p:stufe>
+  <p:stufe>1</p:stufe>
+  <p:stufe> 7 </p:stufe>
+  <p:stufe>007</p:stufe>
+  <p:stufe>127</p:stufe>
+  <p:stufe>128</p:stufe>
+  <p:stufe>-129</p:stufe>
+  <p:stufe>32768</p:stufe>
+  <p:adresse></p:adresse>
+  <p:adresse> </p:adresse>
+  <p:adresse>abc</p:adresse>
+  <p:adresse>2147483648</p:adresse>
+  <p:adresse>-2147483649</p:adresse>
+  <p:adresse>4294967296</p:adresse>
+  <p:adresse>2026-11-02+14:00</p:adresse>
+  <p:adresse>2026-11-02+14:01</p:adresse>
+  <p:adresse>2026-11-02T10:00:00</p:adresse>
+  <p:adresse>urn:a</p:adresse>
+  <p:zahlen></p:zahlen>
+  <p:zahlen> </p:zahlen>
+  <p:zahlen>abc</p:zahlen>
+  <p:zahlen> a  b </p:zahlen>
+  <p:zahlen>a	b</p:zahlen>
+  <p:zahlen>0</p:zahlen>
+  <p:zahlen>-0</p:zahlen>
+  <p:wenigeZahlen></p:wenigeZahlen>
+  <p:wenigeZahlen> </p:wenigeZahlen>
+  <p:wenigeZahlen>abc</p:wenigeZahlen>
+  <p:wenigeZahlen> a  b </p:wenigeZahlen>
+  <p:wenigeZahlen>a	b</p:wenigeZahlen>
+  <p:wenigeZahlen>0</p:wenigeZahlen>
+  <p:wenigeZahlen>-0</p:wenigeZahlen>
+  <p:wenigeZahlen>+1</p:wenigeZahlen>
+  <p:wenigeZahlen>1</p:wenigeZahlen>
+  <p:waehrungen></p:waehrungen>
+  <p:waehrungen> </p:waehrungen>
+  <p:waehrungen>abc</p:waehrungen>
+  <p:waehrungen> a  b </p:waehrungen>
+  <p:waehrungen>-129</p:waehrungen>
+  <p:waehrungen>32768</p:waehrungen>
+  <p:waehrungen>65536</p:waehrungen>
+  <p:zeitpunkt></p:zeitpunkt>
+  <p:zeitpunkt> </p:zeitpunkt>
+  <p:zeitpunkt>abc</p:zeitpunkt>
+  <p:zeitpunkt>2026-11-02</p:zeitpunkt>
+  <p:zeitpunkt>2026-11-02Z</p:zeitpunkt>
+  <p:zeitpunkt>2026-11-02+14:00</p:zeitpunkt>
+  <p:zeitpunkt>2024-02-29</p:zeitpunkt>
+  <p:gemischteWerte></p:gemischteWerte>
+  <p:gemischteWerte> </p:gemischteWerte>
+  <p:gemischteWerte>abc</p:gemischteWerte>
+  <p:gemischteWerte> a  b </p:gemischteWerte>
+  <p:gemischteWerte>0</p:gemischteWerte>
+  <p:gemischteWerte>-0</p:gemischteWerte>
+  <p:gemischteWerte>+1</p:gemischteWerte>
+  <p:string><!-- k -->a<?pi x?>b<![CDATA[ <c> ]]>d</p:string>
+  <p:string>a<p:int>x</p:int>b</p:string>
+  <p:decimal n="1" xsi:nil="true">1</p:decimal>
+  <p:decimal>1<p:string>zwei</p:string></p:decimal>
+  <p:decimal><p:string>5</p:string> </p:decimal>
+  <p:decimal>1<p:decimal>2<p:folge><p:b>3</p:b></p:folge></p:decimal>4</p:decimal>
+  <p:decimal>1<unbekannt>2</unbekannt></p:decimal>
+  <p:ID>a</p:ID><p:ID>b</p:ID><p:ID> a </p:ID><p:ID>1</p:ID><p:kennungen>c d c</p:kennungen><p:kennungen>e b</p:kennungen>
+  <p:betrag/>
+  <p:betrag waehrung="EUR">1.5</p:betrag>
+  <p:betrag waehrung=" US D " art="brutto" stand="heute" neu="x">1,5</p:betrag>
+  <p:betrag waehrung="usd" art=" netto ">x</p:betrag>
+  <p:betrag art="netto">1<p:int>9</p:int></p:betrag>
+  <p:kleinbetrag waehrung="EUR" art="netto">250.00</p:kleinbetrag>
+  <p:kleinbetrag waehrung="EUR" stand="2026-01-01">250.01</p:kleinbetrag>
+  <p:mehrbetrag>1</p:mehrbetrag>
+  <p:mehrbetrag waehrung="EUR" art="netto" Id="m1" z:sprache="de" p:qualifiziert="ab">300</p:mehrbetrag>
+  <p:mehrbetrag waehrung="EUR" art="netto" Id="m1" z:sprache="de_DE" p:qualifiziert="abc" sprache="de">1</p:mehrbetrag>
+  <p:folge><p:b>1</p:b></p:folge>
+  <p:folge n="x"><p:a>1</p:a><p:b>1</p:b><p:c>1</p:c><p:c>x</p:c></p:folge>
+  <p:folge/>
+  <p:folge> </p:folge>
+  <p:folge>Text</p:folge>
+  <p:folge>Text<p:b>1</p:b>Text</p:folge>
+  <p:folge><p:a>1</p:a></p:folge>
+  <p:folge><p:c>1</p:c><p:b>x</p:b><p:a>y</p:a><p:d>z</p:d></p:folge>
+  <p:folge><p:b>1</p:b><p:a>1</p:a></p:folge>
+  <p:folge><b>1</b></p:folge>
+  <p:folge><z:wert>x</z:wert><p:b>1</p:b></p:folge>
+  <p:folge><p:b>1</p:b><p:c>1</p:c><p:b>1</p:b><p:c>1</p:c></p:folge>
+  <p:zaehler><p:a>1</p:a></p:zaehler>
+  <p:zaehler/>
+  <p:zaehler><p:a>1</p:a><p:b>1</p:b></p:zaehler>
+  <p:zaehler><p:a>1</p:a><p:a>1</p:a></p:zaehler>
+  <p:zaehler><p:a>1</p:a><p:a>1</p:a><p:a>1</p:a><p:a>x</p:a></p:zaehler>
+  <p:zaehler><p:a>1</p:a><p:a>1</p:a><p:c>1</p:c></p:zaehler>
+  <p:zaehler><p:a>1</p:a><p:a>1</p:a><p:c>1</p:c><p:c>1</p:c></p:zaehler>
+  <p:zaehler><p:a>1</p:a><p:a>1</p:a><p:c>1</p:c><p:b>1</p:b></p:zaehler>
+  <p:zaehler><p:a>1</p:a><p:a>1</p:a><p:c>1</p:c><p:c>1</p:c><p:b>1</p:b></p:zaehler>
+  <p:zaehler><p:a>1</p:a><p:a>1</p:a><p:c>1</p:c><p:c>1</p:c><p:c>1</p:c><p:b>1</p:b></p:zaehler>
+  <p:zaehler><p:a>1</p:a><p:a>1</p:a><p:b>1</p:b><p:b>1</p:b><p:b>1</p:b></p:zaehler>
+  <p:zaehler><p:a>1</p:a><p:a>1</p:a><p:b>1</p:b><p:b>1</p:b><p:c>1</p:c><p:c>1</p:c><p:c>1</p:c><p:c>1</p:c></p:zaehler>
+  <p:hoechstens/>
+  <p:hoechstens><p:a>1</p:a><p:a>1</p:a></p:hoechstens>
+  <p:hoechstens><p:a>1</p:a><p:a>1</p:a><p:a>1</p:a><p:a>x</p:a></p:hoechstens>
+  <p:hoechstens><p:a>1</p:a><p:b>1</p:b></p:hoechstens>
+  <p:genauZwei><p:a>1</p:a></p:genauZwei>
+  <p:genauZwei><p:a>1</p:a><p:a>1</p:a></p:genauZwei>
+  <p:genauZwei><p:a>1</p:a><p:a>1</p:a><p:a>1</p:a></p:genauZwei>
+  <p:genauZwei><p:a>1</p:a><p:b>1</p:b></p:genauZwei>
+  <p:wiederholt><p:a>1</p:a><p:b>1</p:b><p:b>1</p:b><p:a>1</p:a><p:c>1</p:c></p:wiederholt>
+  <p:wiederholt><p:b>1</p:b><p:a>1</p:a></p:wiederholt>
+  <p:wiederholt><p:b>1</p:b></p:wiederholt>
+  <p:wiederholt><z:wert>1</z:wert><z:wert>1</z:wert><z:wert>1</z:wert><z:wert>1</z:wert></p:wiederholt>
+  <p:wiederholt><z:wert>1</z:wert><p:a>1</p:a></p:wiederholt>
+  <p:wiederholt><z:wert>1</z:wert><z:wert>1</z:wert><p:c>1</p:c><p:c>1</p:c><p:c>1</p:c></p:wiederholt>
+  <p:wiederholt><z:neu/></p:wiederholt>
+  <p:wiederholt><p:c>1</p:c></p:wiederholt>
+  <p:gruppe><p:c>1</p:c></p:gruppe>
+  <p:gruppe><p:c>1</p:c><p:c>1</p:c></p:gruppe>
+  <p:gruppe><p:a>1</p:a><p:b>1</p:b><p:a>1</p:a><p:c>1</p:c><p:d>1</p:d><p:c>1</p:c><p:c>1</p:c></p:gruppe>
+  <p:gruppe><p:a>1</p:a><p:a>1</p:a><p:a>1</p:a></p:gruppe>
+  <p:gruppe><p:a>1</p:a><p:b>1</p:b><p:b>1</p:b></p:gruppe>
+  <p:gruppe/>
+  <p:entweder/>
+  <p:entweder><p:a>1</p:a></p:entweder>
+  <p:entweder><p:b>1</p:b><p:c>1</p:c></p:entweder>
+  <p:entweder><p:a>1</p:a><p:c>1</p:c><p:c>1</p:c><p:c>1</p:c></p:entweder>
+  <p:entweder><p:nie>1</p:nie></p:entweder>
+  <p:fremd/>
+  <p:fremd><irgendwas n="1"><p:int>x</p:int></irgendwas></p:fremd>
+  <p:fremd><z:wert>x</z:wert><z:neu><p:int>x</p:int></z:neu><p:int>x</p:int></p:fremd>
+  <p:fremd><z:neu/><z:neu/><z:neu/></p:fremd>
+  <p:fremd><p:int>x</p:int><p:int>x</p:int></p:fremd>
+  <p:fremd n="1" p:n="1" z:n="1" z:sprache="de" z:fest="x" xml:lang="de"><p:int>x</p:int></p:fremd>
+  <p:lokal/>
+  <p:lokal><ohne>5</ohne><ohne>6</ohne><ohne>x</ohne><fehlt/><p:int>1</p:int></p:lokal>
+  <p:lokal n="1" p:n="1" z:n="1" z:sprache="?" z:fest="immer gleich"><ohne>5</ohne></p:lokal>
+  <p:beliebig n="1" z:fest="x" xsi:anders="1"/>
+  <p:beliebig xsi:type="p:Erweitert" m="1"/>
+  <p:beliebig><nix xsi:type="xs:int">x</nix></p:beliebig>
+  <p:beliebig><nix xsi:type="xs:int" n="1">5</nix></p:beliebig>
+  <p:beliebig><nix xsi:type="p:Fehlt">x</nix></p:beliebig>
+  <p:beliebig><nix xsi:type="p:Betrag">x</nix></p:beliebig>
+  <p:beliebig><z:paket><inhalt>x</inhalt><z:wert>1</z:wert><wert>2</wert></z:paket></p:beliebig>
+  <p:beliebig><z:paket><z:inhalt>x</z:inhalt></z:paket></p:beliebig>
+  <p:leer/>
+  <p:leer n="x"> </p:leer>
+  <p:leer><p:int>x</p:int><unbekannt/></p:leer>
+  <p:leer><!-- nur ein Kommentar --></p:leer>
+  <p:leer><![CDATA[]]></p:leer>
+  <p:nichts/>
+  <p:nichts> </p:nichts>
+  <p:nichts>x</p:nichts>
+  <p:nichts><p:a/></p:nichts>
+  <p:gemischt>Text <p:a>1</p:a> Text</p:gemischt>
+  <p:gemischt><p:a>1</p:a><p:a>x</p:a></p:gemischt>
+  <p:nurText>Text</p:nurText>
+  <p:nurText><p:int>x</p:int></p:nurText>
+  <p:basis m="1"><p:a>1</p:a></p:basis>
+  <p:basis><p:b/></p:basis>
+  <p:basis xsi:type="p:Erweitert" m="1"><p:a>1</p:a><p:b><p:ast/><p:ast><p:ast/><p:zweig/></p:ast></p:b></p:basis>
+  <p:basis xsi:type="p:Eingeschraenkt" n="1" m="99999" o="1"><p:a>1</p:a><p:b/></p:basis>
+  <p:basis xsi:type="p:Betrag" waehrung="EUR">1</p:basis>
+  <p:basis xsi:type="xs:anyType"><p:int>x</p:int></p:basis>
+  <p:basis xsi:type=" p:Erweitert " m="1" o="1"><p:a>1</p:a></p:basis>
+  <p:erweitert xsi:type="p:Basis"/>
+  <p:erweitert m="1" o="2"><p:a>1</p:a></p:erweitert>
+  <p:eingeschraenkt m="1" o="2"><p:a>1</p:a></p:eingeschraenkt>
+  <p:nurAttribute m="1" o="2" z:sprache="de" z:n="1" n="1"><p:a>1</p:a></p:nurAttribute>
+  <p:abstrakt>x</p:abstrakt>
+  <p:int xsi:type="xs:byte">300</p:int>
+  <p:int xsi:type="xs:long">1</p:int>
+  <p:int xsi:type="p:Betrag">1</p:int>
+  <p:int xsi:type="fehlt:x">1</p:int>
+  <p:int xsi:type="a:b:c">1</p:int>
+  <p:int xsi:type="p:">1</p:int>
+  <p:int xsi:type=":int">1</p:int>
+  <p:int xsi:type="int">1</p:int>
+  <p:int xsi:nil="ja" xsi:schemaLocation="a % b" xsi:noNamespaceSchemaLocation="%">1</p:int>
+  <p:decimal xsi:type="p:Betrag" waehrung="EUR" art="brutto">1</p:decimal>
+  <p:decimal xsi:type="p:Prozent">101</p:decimal>
+  <p:zeitpunkt xsi:type="xs:date">2026-01-01</p:zeitpunkt>
+  <p:gemischteWerte xsi:type="p:Waehrung">EUR</p:gemischteWerte>
+  <p:anySimpleType xsi:type="p:Zahlen">1 x</p:anySimpleType>
+  <p:anySimpleType><p:int>x</p:int></p:anySimpleType>
+  <p:anyType n="1"><p:int>x</p:int>Text<nix/></p:anyType>
+  <p:anyType xsi:type="p:Betrag">x</p:anyType>
+  <p:offen n="x" m="1">Text<p:int>x</p:int><nix><p:int>y</p:int></nix></p:offen>
+  <p:fest z:fest="immer gleich" z:sprache="de"/>
+  <p:fest z:fest="anders" z:sprache="en"/>
+  <p:teil p:q="1"><innen>1</innen></p:teil>
+  <p:teil q="1" u="x"><p:innen>1</p:innen><innen>101</innen></p:teil>
+  <p:teil p:q="x"><innen>1</innen><innen>1</innen><innen>1</innen><p:aussen>1</p:aussen><z:wert>x</z:wert></p:teil>
+  <p:teil p:q="1"><innen>1</innen><aussen>1</aussen></p:teil>
+  <p:unbekannt><p:int>x</p:int></p:unbekannt>
+  <p:liste/>
+  <z:wert>1</z:wert>
+  <p:int>x</p:int>
+</p:liste>

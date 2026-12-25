@@ -1,0 +1,207 @@
+<r>abc	1:7 XML document structures must start and end within the same entity.
+<r>	1:4 XML document structures must start and end within the same entity.
+<r>\n	2:1 XML document structures must start and end within the same entity.
+<r><s>abc\n	2:1 XML document structures must start and end within the same entity.
+<r><s>abc</s>	1:14 XML document structures must start and end within the same entity.
+<r><s>abc</s>xyz	1:17 XML document structures must start and end within the same entity.
+<r><s>abc</s	1:13 XML document structures must start and end within the same entity.
+<r><s>abc</	1:12 The element type "s" must be terminated by the matching end-tag "</s>".
+<r><s>abc<	1:11 XML document structures must start and end within the same entity.
+<r><s>abc</s>\n  <	2:4 XML document structures must start and end within the same entity.
+<r a	1:5 XML document structures must start and end within the same entity.
+<r a=	1:6 XML document structures must start and end within the same entity.
+<r a="	1:7 XML document structures must start and end within the same entity.
+<r a="x"	1:9 XML document structures must start and end within the same entity.
+<r a="x" 	1:10 XML document structures must start and end within the same entity.
+<r	1:3 XML document structures must start and end within the same entity.
+<	1:2 XML document structures must start and end within the same entity.
+<r/	1:4 XML document structures must start and end within the same entity.
+<r /x>	1:5 Element type "r" must be followed by either attribute specifications, ">" or "/>".
+<r>&	1:5 XML document structures must start and end within the same entity.
+<r>&amp	1:8 XML document structures must start and end within the same entity.
+<r>&amp <	1:8 The reference to entity "amp" must end with the ';' delimiter.
+<r>&#	1:6 XML document structures must start and end within the same entity.
+<r>&#x;</r>	1:7 A hexadecimal representation must immediately follow the "&#x" in a character reference.
+<r>&#;</r>	1:6 A decimal representation must immediately follow the "&#" in a character reference.
+<r>&#12</r>	1:8 The character reference must end with the ';' delimiter.
+<r>&#x110000;</r>	1:14 Character reference "&#x110000" is an invalid XML character.
+<r>&;</r>	1:5 The entity name must immediately follow the '&' in the entity reference.
+<r>&a b;</r>	1:6 The reference to entity "a" must end with the ';' delimiter.
+<r>&#a;</r>	1:6 A decimal representation must immediately follow the "&#" in a character reference.
+<r x="&b"/>	1:9 The reference to entity "b" must end with the ';' delimiter.
+<r x="&#0;"/>	1:11 Character reference "&#0" is an invalid XML character.
+<r x="&b;"/>	1:10 The entity "b" was referenced, but not declared.
+<r><!-	1:7 XML document structures must start and end within the same entity.
+<r><!--	1:8 XML document structures must start and end within the same entity.
+<r><!-- a -	1:12 XML document structures must start and end within the same entity.
+<r><!-- a --->	1:13 The string "--" is not permitted within comments.
+<r><![CDATA	1:6 The content of elements must consist of well-formed character data or markup.
+<r><![CDATA[ab	1:15 XML document structures must start and end within the same entity.
+<r><?	1:6 XML document structures must start and end within the same entity.
+<r><?a	1:7 XML document structures must start and end within the same entity.
+<r><?a?	1:7 White space is required between the processing instruction target and data.
+<r><!x></r>	1:6 The content of elements must consist of well-formed character data or markup.
+<r><?a:b ?></r>	gültig
+<r><?xml version="1.0"?></r>	1:9 The processing instruction target matching "[xX][mM][lL]" is not allowed.
+<r/><s/>	1:6 The markup in the document following the root element must be well-formed.
+<r/><	1:6 XML document structures must start and end within the same entity.
+<r/>&amp;	1:5 Content is not allowed in trailing section.
+<r/></r>	1:7 The markup in the document following the root element must be well-formed.
+<r/><![CDATA[a]]>	1:7 Comment must start with "<!--".
+&amp;<r/>	1:2 Reference is not allowed in prolog.
+<![CDATA[a]]><r/>	1:3 The markup in the document preceding the root element must be well-formed.
+</r>	1:2 The markup in the document preceding the root element must be well-formed.
+<?xml version="1.0"?><?xml version="1.0"?><r/>	1:27 The processing instruction target matching "[xX][mM][lL]" is not allowed.
+<!-- a --><?xml version="1.0"?><r/>	1:16 The processing instruction target matching "[xX][mM][lL]" is not allowed.
+<?xml version="1.1"?><r/>	gültig
+<?xml version="1.0" encoding="UTF-8" standalone="vielleicht"?><r/>	1:61 The standalone document declaration value must be "yes" or "no", not "vielleicht".
+<?xml version="1.0" standalone="yes" encoding="UTF-8"?><r/>	1:54 No more pseudo attributes are allowed.
+<?xml version='1.0' encoding=UTF-8?><r/>	1:30 The value following "encoding" in the XML declaration must be a quoted string.
+<?xml?><r/>	1:11 The processing instruction target matching "[xX][mM][lL]" is not allowed.
+<?xml version="1.0"encoding="UTF-8"?><r/>	1:36 White space is required before the encoding pseudo attribute in the XML declaration.
+<?xml version="1.0" foo="bar"?><r/>	1:21 A pseudo attribute name is expected.
+<?xml version="1.0" encoding="UTF 8"?><r/>	1:39 Invalid encoding name "UTF 8".
+<?XML version="1.0"?><r/>	1:6 The processing instruction target matching "[xX][mM][lL]" is not allowed.
+<r xmlns:xml="urn:x"/>	1:21 The prefix "xml" cannot be bound to any namespace other than its usual namespace; neither can the namespace for "xml" be bound to any prefix other than "xml".
+<r xmlns:xmlns="urn:x"/>	1:23 The prefix "xmlns" cannot be bound to any namespace explicitly; neither can the namespace for "xmlns" be bound to any prefix explicitly.
+<r xmlns="http://www.w3.org/2000/xmlns/"/>	1:41 The prefix "xmlns" cannot be bound to any namespace explicitly; neither can the namespace for "xmlns" be bound to any prefix explicitly.
+<r xmlns:a="http://www.w3.org/XML/1998/namespace"/>	1:50 The prefix "xml" cannot be bound to any namespace other than its usual namespace; neither can the namespace for "xml" be bound to any prefix other than "xml".
+<r xmlns:a="urn:a" xmlns:b="urn:a" a:x="1" b:x="2"/>	1:53 Attribute "x" bound to namespace "urn:a" was already specified for element "r".
+<r xmlns:a="u" xmlns:a="u"/>	1:27 Attribute "xmlns:a" was already specified for element "r".
+<a: xmlns:a="u"/>	1:4 Element or attribute "a:" do not match QName production: QName::=(NCName:)?NCName.
+<:a/>	gültig
+<r a:="1"/>	1:6 Element or attribute "a:" do not match QName production: QName::=(NCName:)?NCName.
+<r><x:s y:a="1"/></r>	1:18 The prefix "x" for element "x:s" is not bound.
+<?xml version="1.0" version="1.0"?><r/>	1:34 The encoding declaration is required in the text declaration.
+<?xml version="1.0" encoding="UTF-8" encoding="UTF-8"?><r/>	1:54 The standalone name in XML declaration may be misspelled.
+<?xml version="1.0" standalone="yes" standalone="yes"?><r/>	1:54 No more pseudo attributes are allowed.
+<?xml version="1.0" encoding="UTF-8"standalone="yes"?><r/>	1:53 White space is required before the encoding pseudo attribute in the XML declaration.
+<?xml version "1.0"?><r/>	1:15 The ' = ' character must follow "version" in the XML declaration.
+<?xml version= 1.0?><r/>	1:15 The value following "version" in the XML declaration must be a quoted string.
+<?xml version="1.0?><r/>	1:25 XML document structures must start and end within the same entity.
+<?xml version="1.0" ?x><r/>	1:22 The XML declaration must end with "?>".
+<?xml version="1.0" ?	1:22 XML document structures must start and end within the same entity.
+<?xml 	-1:-1 Premature end of file.
+<?xml version="1.0" encoding="UTF-8" version="1.0"?><r/>	1:51 The standalone name in XML declaration may be misspelled.
+<?xml version="1.0" encoding="UTF-8" standalone="ja"?><r/>	1:53 The standalone document declaration value must be "yes" or "no", not "ja".
+<?xml version="1.0" encoding="UTF-8" standalone="yes" foo="x"?><r/>	1:55 A pseudo attribute name is expected.
+<?xml version="1.0"  encoding = "UTF-8"\n standalone = 'no' ?><r/>	gültig
+<?xml ?><r/>	1:7 The version is required in the XML declaration.
+<?xml version=""?><r/>	1:17 XML version "" is not supported, only XML 1.0 is supported.
+<?xml version="1.0"?	1:21 XML document structures must start and end within the same entity.
+<?xml version="1.0" standalone="ja"?><r/>	1:36 The standalone document declaration value must be "yes" or "no", not "ja".
+<?xml version="1.0"standalone="yes"?><r/>	1:36 White space is required before the encoding pseudo attribute in the XML declaration.
+<?xml\nversion="1.0"?><r/>	gültig
+<?xml version="1.0">\n<r/>	1:20 A pseudo attribute name is expected.
+<r><![CDATA[a\u0001b]]></r>	1:14 An invalid XML character (Unicode: 0x1) was found in the CDATA section.
+<r><?a b\u0001?></r>	1:9 An invalid XML character (Unicode: 0x1) was found in the processing instruction.
+\u0001<r/>	1:1 Content is not allowed in prolog.
+<r/>\u0001	1:5 Content is not allowed in trailing section.
+<r \u0001/>	1:4 Element type "r" must be followed by either attribute specifications, ">" or "/>".
+<r>&foo;\u0001</r>	1:9 The entity "foo" was referenced, but not declared.
+<r>\u0001&foo;</r>	1:4 An invalid XML character (Unicode: 0x1) was found in the element content of the document.
+<r>&foo; ]]></r>	1:9 The entity "foo" was referenced, but not declared.
+<r>]]> &foo;</r>	1:7 The character sequence "]]>" must not appear in content unless used to mark the end of a CDATA section.
+<r a="&foo;<"/>	1:12 The entity "foo" was referenced, but not declared.
+<r a="<&foo;"/>	1:7 The value of attribute "a" associated with an element type "r" must not contain the '<' character.
+<r a="&lt;<"/>	1:11 The value of attribute "a" associated with an element type "r" must not contain the '<' character.
+<r a="\u0001&foo;"/>	1:7 An invalid XML character (Unicode: 0x1) was found in the value of attribute "a" and element is "r".
+<r a="&foo;\u0001"/>	1:12 The entity "foo" was referenced, but not declared.
+<r a\u0001="1"/>	1:5 Attribute name "a" associated with an element type "r" must be followed by the ' = ' character.
+<r\u0001/>	1:3 Element type "r" must be followed by either attribute specifications, ">" or "/>".
+<r>a\uffffb</r>	1:5 An invalid XML character (Unicode: 0xffff) was found in the element content of the document.
+<r><!-- \u0001 --></r>	1:9 An invalid XML character (Unicode: 0x1) was found in the comment.
+<!-- \u0001 --><r/>	1:6 An invalid XML character (Unicode: 0x1) was found in the comment.
+<r/><!-- \u0001 -->	1:10 An invalid XML character (Unicode: 0x1) was found in the comment.
+<r>&am\u0001p;</r>	1:7 The reference to entity "am" must end with the ';' delimiter.
+<r></r\u0001>	1:7 The end-tag for element type "r" must end with a '>' delimiter.
+<\u0001/>	1:2 The markup in the document preceding the root element must be well-formed.
+<r><\u0001/></r>	1:5 The content of elements must consist of well-formed character data or markup.
+<?a\u0001?><r/>	1:4 White space is required between the processing instruction target and data.
+<r a="1\u0001	1:8 An invalid XML character (Unicode: 0x1) was found in the value of attribute "a" and element is "r".
+<r>&amp]]></r>	1:8 The reference to entity "amp" must end with the ';' delimiter.
+<r>&#12]]></r>	1:8 The character reference must end with the ';' delimiter.
+<r>&#x1F600;&#xD83D;</r>	1:21 Character reference "&#xD83D" is an invalid XML character.
+<r>&#+65;</r>	1:6 A decimal representation must immediately follow the "&#" in a character reference.
+<r>&#x+41;</r>	1:7 A hexadecimal representation must immediately follow the "&#x" in a character reference.
+<r>&# 65;</r>	1:6 A decimal representation must immediately follow the "&#" in a character reference.
+<r>&#99999999999;</r>	1:18 Character reference "&#99999999999" is an invalid XML character.
+<r>&#xFFFFFFFFFF41;</r>	1:20 Character reference "&#xFFFFFFFFFF41" is an invalid XML character.
+<r>&a:b;</r>	1:9 The entity "a:b" was referenced, but not declared.
+<r>&1;</r>	1:5 The entity name must immediately follow the '&' in the entity reference.
+<r>&-;</r>	1:5 The entity name must immediately follow the '&' in the entity reference.
+<r>&#X41;</r>	1:6 A decimal representation must immediately follow the "&#" in a character reference.
+<r a="&#	1:9 XML document structures must start and end within the same entity.
+<r a="&	1:8 XML document structures must start and end within the same entity.
+<r a="&x	1:9 XML document structures must start and end within the same entity.
+<r a="&#60;&#38;"/>	gültig
+<!-x--><r/>	1:4 Comment must start with "<!--".
+<r/><!-x-->	1:7 Comment must start with "<!--".
+<r><!-x--></r>	1:7 Comment must start with "<!--".
+<r><!--a--b--></r>	1:11 The string "--" is not permitted within comments.
+<r><!---></r>	1:14 XML document structures must start and end within the same entity.
+<r><!----></r>	gültig
+<r><!--->--></r>	gültig
+<!	1:3 XML document structures must start and end within the same entity.
+<!-	1:4 XML document structures must start and end within the same entity.
+<!--	1:5 XML document structures must start and end within the same entity.
+<?	1:3 XML document structures must start and end within the same entity.
+<?a	1:4 XML document structures must start and end within the same entity.
+<r/><!	1:7 Comment must start with "<!--".
+<r/><!-	1:7 Comment must start with "<!--".
+<r/><!--	1:9 XML document structures must start and end within the same entity.
+<r/><?	1:7 XML document structures must start and end within the same entity.
+<r/></	1:7 The markup in the document following the root element must be well-formed.
+<!DOCTYP r><r/>	1:3 The markup in the document preceding the root element must be well-formed.
+<!ELEMENT r><r/>	1:3 The markup in the document preceding the root element must be well-formed.
+<r/><!DOCTYPE r>	1:7 Comment must start with "<!--".
+<r a="1" a="2" x:b="3"/>	1:25 The prefix "x" for attribute "x:b" associated with an element type "r" is not bound.
+<r xmlns:p="u" p:a="1" p:a="2"/>	1:33 Attribute "a" bound to namespace "u" was already specified for element "r".
+<x:r a="1" a="2"/>	1:19 The prefix "x" for element "x:r" is not bound.
+<r a="1"b="2"/>	1:9 Element type "r" must be followed by either attribute specifications, ">" or "/>".
+<r a="1" 1b="2"/>	1:10 Element type "r" must be followed by either attribute specifications, ">" or "/>".
+<a:1b xmlns:a="u"/>	1:6 Element or attribute "a:1b" do not match QName production: QName::=(NCName:)?NCName.
+<r a:1b="2" xmlns:a="u"/>	1:8 Element or attribute "a:1b" do not match QName production: QName::=(NCName:)?NCName.
+<r xmlns="a" xmlns="b"/>	1:23 Attribute "xmlns" was already specified for element "r".
+<r a:b:c="1" xmlns:a="u"/>	1:7 Attribute name "a:b" associated with an element type "r" must be followed by the ' = ' character.
+<xmlns:a/>	1:11 Element "xmlns:a" cannot have "xmlns" as its prefix.
+<r xmlns:="u"/>	1:10 Element or attribute "xmlns:" do not match QName production: QName::=(NCName:)?NCName.
+<r xml:lang="de" xml:lang="en"/>	1:33 Attribute "lang" bound to namespace "http://www.w3.org/XML/1998/namespace" was already specified for element "r".
+<r xmlns:xml="http://www.w3.org/XML/1998/namespace" xml:lang="de"/>	gültig
+<r a = "1" b\n=\n"2"  />	gültig
+<xml:r/>	gültig
+<r xmlns:a="u"><a:b xmlns:a=""/></r>	1:31 The value of the attribute "prefix="xmlns",localpart="a",rawname="xmlns:a"" is invalid. Prefixed namespace bindings may not be empty.
+<r xmlns="u"><b xmlns=""/></r>	gültig
+<r></r >	gültig
+<r></ r>	1:6 The element type "r" must be terminated by the matching end-tag "</r>".
+<r></r/>	1:7 The end-tag for element type "r" must end with a '>' delimiter.
+<r></r\n	2:1 XML document structures must start and end within the same entity.
+<r></>	1:6 The element type "r" must be terminated by the matching end-tag "</r>".
+<r><a></r></a>	1:9 The element type "a" must be terminated by the matching end-tag "</a>".
+<r><ab></a></r>	1:10 The element type "ab" must be terminated by the matching end-tag "</ab>".
+<r><a></ab></r>	1:10 The end-tag for element type "a" must end with a '>' delimiter.
+<r><a:b xmlns:a="u"></a></r>	1:23 The element type "a:b" must be terminated by the matching end-tag "</a:b>".
+<r>a</r>b	1:9 Content is not allowed in trailing section.
+<r/> \n x	2:2 Content is not allowed in trailing section.
+ <?xml version="1.0"?><r/>	1:7 The processing instruction target matching "[xX][mM][lL]" is not allowed.
+\n<r/>	gültig
+<r><s></r>	1:9 The element type "s" must be terminated by the matching end-tag "</s>".
+<r>\r\n<s>\r</r>	3:2 The element type "s" must be terminated by the matching end-tag "</s>".
+<r>\u2028\u0085<x</r>	1:8 Element type "x" must be followed by either attribute specifications, ">" or "/>".
+<r>😀</s>	1:8 The element type "r" must be terminated by the matching end-tag "</r>".
+<r><!	1:6 XML document structures must start and end within the same entity.
+<r><![	1:6 The content of elements must consist of well-formed character data or markup.
+<r><![CDATA[	1:13 XML document structures must start and end within the same entity.
+<r><!D	1:6 The content of elements must consist of well-formed character data or markup.
+<r a="&amp	1:11 XML document structures must start and end within the same entity.
+<r a="1" /	1:11 XML document structures must start and end within the same entity.
+<a:	1:4 Element or attribute "a:" do not match QName production: QName::=(NCName:)?NCName.
+<r a:	1:6 Element or attribute "a:" do not match QName production: QName::=(NCName:)?NCName.
+<a:b	1:5 XML document structures must start and end within the same entity.
+<r x	1:5 XML document structures must start and end within the same entity.
+<r x 	1:6 XML document structures must start and end within the same entity.
+<r x = 	1:8 XML document structures must start and end within the same entity.
+<r><s	1:6 XML document structures must start and end within the same entity.
+<r></r	1:7 XML document structures must start and end within the same entity.
+<r></r 	1:8 XML document structures must start and end within the same entity.
+<r><?a b?	1:10 XML document structures must start and end within the same entity.

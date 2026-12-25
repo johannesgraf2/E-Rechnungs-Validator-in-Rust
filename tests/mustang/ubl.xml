@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- XRechnung in UBL; Mustang prüft mit zwei Regeldateien und rechnet einen anderen Zahlbetrag aus -->
+<Invoice xmlns="urn:beispiel:rechnung">
+  <CustomizationID>urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0</CustomizationID>
+  <ID>R-3</ID>
+  <IssueDate>2026-12-24</IssueDate>
+  <InvoiceTypeCode>380</InvoiceTypeCode>
+  <DocumentCurrencyCode>EUR</DocumentCurrencyCode>
+  <AccountingSupplierParty><Party><PartyLegalEntity><RegistrationName>Holz AG</RegistrationName></PartyLegalEntity></Party></AccountingSupplierParty>
+  <AccountingCustomerParty><Party><PartyName><Name>Leim und Lack GmbH</Name></PartyName></Party></AccountingCustomerParty>
+  <AllowanceCharge>
+    <ChargeIndicator>true</ChargeIndicator><Amount currencyID="EUR">4.99</Amount>
+    <TaxCategory><ID>S</ID><Percent>7</Percent><TaxScheme><ID>VAT</ID></TaxScheme></TaxCategory>
+  </AllowanceCharge>
+  <LegalMonetaryTotal>
+    <LineExtensionAmount currencyID="EUR">66.66</LineExtensionAmount>
+    <TaxExclusiveAmount currencyID="EUR">71.65</TaxExclusiveAmount>
+    <TaxInclusiveAmount currencyID="EUR">84.66</TaxInclusiveAmount>
+    <PrepaidAmount currencyID="EUR">10.00</PrepaidAmount>
+    <PayableRoundingAmount currencyID="EUR">0.34</PayableRoundingAmount>
+    <PayableAmount currencyID="EUR">75.01</PayableAmount>
+  </LegalMonetaryTotal>
+  <InvoiceLine>
+    <ID>1</ID>
+    <InvoicedQuantity unitCode="KGM">2</InvoicedQuantity>
+    <LineExtensionAmount currencyID="EUR">66.67</LineExtensionAmount>
+    <Item><Name>Leim</Name><ClassifiedTaxCategory><ID>S</ID><Percent>19</Percent><TaxScheme><ID>VAT</ID></TaxScheme></ClassifiedTaxCategory></Item>
+    <Price><PriceAmount currencyID="EUR">100</PriceAmount><BaseQuantity unitCode="KGM">3</BaseQuantity></Price>
+  </InvoiceLine>
+  <InvoiceLine>
+    <ID>2</ID>
+    <InvoicedQuantity unitCode="H87">-1</InvoicedQuantity>
+    <LineExtensionAmount currencyID="EUR">-0.01</LineExtensionAmount>
+    <AllowanceCharge><ChargeIndicator>false</ChargeIndicator><Amount currencyID="EUR">0.002</Amount></AllowanceCharge>
+    <Item><Name>Pinsel</Name><ClassifiedTaxCategory><ID>S</ID><Percent>19</Percent><TaxScheme><ID>VAT</ID></TaxScheme></ClassifiedTaxCategory></Item>
+    <Price><PriceAmount currencyID="EUR">0.005</PriceAmount></Price>
+  </InvoiceLine>
+</Invoice>

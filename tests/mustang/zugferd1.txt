@@ -1,0 +1,12 @@
+validation
+xml
+info
+version 1
+profile urn:ferd:CrossIndustryDocument:invoice:1p0:comfort
+rules
+failed 0
+messages
+error type=26 No rules matched, XML too minimal?
+summary status=invalid
+messages
+summary status=invalid

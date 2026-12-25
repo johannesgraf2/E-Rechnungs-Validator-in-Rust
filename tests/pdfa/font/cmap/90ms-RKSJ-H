@@ -1,0 +1,14 @@
+/CMapName /90ms-RKSJ-H def
+3 begincodespacerange
+<00> <80>
+<8140> <9FFC>
+<A0> <DF>
+endcodespacerange
+1 beginnotdefrange
+<00> <1f> 231
+endnotdefrange
+3 begincidrange
+<20> <7d> 231
+<889f> <88fc> 1125
+<a0> <df> 326
+endcidrange

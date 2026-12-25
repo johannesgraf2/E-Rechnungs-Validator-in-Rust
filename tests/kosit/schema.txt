@@ -1,0 +1,45 @@
+report valid=false varlVersion=1.0.0
+documentIdentification
+documentHash
+hashAlgorithm SHA-256
+hashValue 7Wb1xoYj8Y7MYZVrQMKksP8ZUKb6Z3HMjjoMCnwzhDE=
+scenarioMatched
+scenario
+name Strenge Prüfung
+description
+p Alle Regeln zählen, wie die Regeldatei es vorgibt.
+ul
+li Schema
+li zwei Regeldateien
+namespace prefix=r urn:beispiel:rechnung
+namespace prefix=rep http://www.xoev.de/de/validator/varl/1
+match exists(/r:rechnung[@version = ('1', '3')])
+validateWithXmlSchema
+resource
+name Schema der Beispielrechnung
+location rechnung.xsd
+validateWithSchematron
+resource
+name Regeln (SchXslt)
+location schxslt.xsl
+validateWithSchematron
+resource
+name Regeln (Skeleton)
+location ./skeleton.xsl
+createReport
+resource
+name Bericht
+location default-report.xsl
+acceptMatch /rep:report/rep:assessment[1]/rep:accept[1]
+validationStepResult id=val-xsd valid=false
+resource
+name Schema der Beispielrechnung
+location rechnung.xsd
+message code=cvc-length-valid columnNumber=23 id=val-xsd.1 level=error lineNumber=4 Value 'DEU' with length = '3' is not facet-valid with respect to length '2' for type '#AnonType_land'.
+message code=cvc-type.3.1.3 columnNumber=23 id=val-xsd.2 level=error lineNumber=4 The value 'DEU' of element 'k:land' is not valid.
+message code=cvc-datatype-valid.1.2.1 columnNumber=56 id=val-xsd.3 level=error lineNumber=5 'zehn' is not a valid value for 'decimal'.
+message code=cvc-complex-type.2.2 columnNumber=56 id=val-xsd.4 level=error lineNumber=5 Element 'k:menge' must have no element [children], and the value must be valid.
+message code=cvc-complex-type.2.4.d columnNumber=14 id=val-xsd.5 level=error lineNumber=7 Invalid content was found starting with element 'r:zuviel'. No child element is expected at this point.
+validationStepResult id=val-xml valid=true
+assessment
+reject

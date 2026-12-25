@@ -1,0 +1,9 @@
+report valid=false varlVersion=1.0.0
+documentIdentification
+documentHash
+hashAlgorithm SHA-256
+hashValue OVnNkBYtT/GmnVKxAlq4y3OHmFVi0E5nmXuW2TaKj4E=
+noScenarioMatched
+validationStepResult id=val-xml valid=true
+assessment
+reject

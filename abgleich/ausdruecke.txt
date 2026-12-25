@@ -1,0 +1,586 @@
+# Ausdrücke für den Abgleich mit Saxon. Je Zeile ein Ausdruck, ausgewertet auf ausdruecke.xml.
+# Nach Änderungen ausdruecke.tsv neu erzeugen (siehe README.md in diesem Ordner).
+
+# --- Rechnen ---
+1 + 1
+1 + 1.0
+1 + 1.0e0
+0.1 + 0.2
+0.1e0 + 0.2e0
+0.1 + 0.2e0
+1 - 3
+1.10 * 2
+1.5 * 1.5
+1 div 3
+2 div 3
+1 div 3 * 3
+10 div 4
+10 div 5
+1 div 7.00
+100.00 div 3
+0.5 div 0.25
+19.99 div 1.19
+99999999999999999999 + 1
+99999999999999999999 * 99999999999999999999
+123456789012345678901234567890.12 + 0.01
+99999999999999999999.99 div 7
+1.23 div 7
+1.234 div 0.07
+0.0001 div 0.03
+10 div 0.003
+19.00 div 100
+99999999999999999999.99 div 7.77
+0.0000000000000000000000012345 div 3.5
+xs:decimal(1.1e0) div xs:decimal(1.2e0)
+(1.50 * 1.50) div 7
+100.5 div 700
+100.5 div 700.0
+1.5 div (7 * 100)
+1.5 div (7.0 * 100)
+1.5 div (1401 div 2)
+(1400 div 2) instance of xs:integer
+7 idiv 2
+-7 idiv 2
+7.9 idiv 2
+7e0 idiv 2
+7 mod 3
+-7 mod 3
+7 mod -3
+7.5 mod 2
+7.5e0 mod 2
+1 idiv 0
+1 mod 0
+1 div 0
+1.0 div 0
+1e0 div 0
+-1e0 div 0
+0e0 div 0
+1e0 idiv 0
+-1.5
+- 5
++ 5
+--5
+-(1.5e0)
+() + 1
+1 to 4
+3 to 1
+2 to 2
+(1 to 3)[. > 1]
+
+# --- Runden ---
+round(2.5)
+round(-2.5)
+round(2.4999)
+round(3)
+round(0.5e0)
+round(2.5e0)
+round(-2.5e0)
+round(-0.4e0)
+round(1234.565 * 100) div 100
+round(1234.565e0 * 100) div 100
+round(0.285e0 * 100) div 100
+round(xs:decimal('0.285') * 100) div 100
+round(1.005e0 * 100) div 100
+round(xs:decimal(1.005e0) * 100) div 100
+round(10.55 * 3.3 * 100) div 100
+floor(1.5)
+floor(-1.5)
+floor(-1.5e0)
+ceiling(1.2)
+ceiling(-1.2)
+ceiling(-0.2e0)
+abs(-1.5)
+abs(-3)
+abs(-2.5e0)
+abs(1.0 - 1.02) <= 0.02
+round(())
+
+# --- Umwandeln ---
+xs:decimal('1.50')
+xs:decimal(' 1.50 ')
+xs:decimal('+1.5')
+xs:decimal('-.5')
+xs:decimal('5.')
+xs:decimal('1e2')
+xs:decimal('')
+xs:decimal('abc')
+xs:decimal('1,5')
+xs:decimal('.')
+xs:decimal(1.1e0)
+xs:decimal(100.1e0)
+xs:decimal(0.1e0)
+xs:decimal(1e20)
+xs:decimal(1.5e-7)
+xs:decimal(xs:double('NaN'))
+xs:decimal(xs:double('INF'))
+xs:decimal(true())
+xs:decimal(())
+xs:integer('12')
+xs:integer(' 12 ')
+xs:integer('12.0')
+xs:integer(12.9)
+xs:integer(-12.9)
+xs:integer(12.9e0)
+xs:integer('')
+xs:integer('99999999999999999999999')
+xs:double('1e2')
+xs:double('INF')
+xs:double('-INF')
+xs:double('NaN')
+xs:double('abc')
+xs:double(' 5 ')
+xs:double('')
+xs:string(1.50)
+xs:string(true())
+xs:boolean('true')
+xs:boolean('1')
+xs:boolean('0')
+xs:boolean('ja')
+xs:boolean(0)
+xs:boolean(2.5)
+xs:date('2026-01-31')
+xs:date('2026-02-29')
+xs:date('2024-02-29')
+xs:date('2026-1-31')
+xs:date('20260131')
+xs:date('2026-01-31Z')
+xs:date('2026-01-31+01:00')
+xs:date('2026-13-01')
+xs:date('')
+'12' cast as xs:integer
+'x' castable as xs:integer
+'12' castable as xs:integer
+'' castable as xs:decimal
+'2026-02-30' castable as xs:date
+() castable as xs:date
+() castable as xs:date?
+() cast as xs:date?
+() cast as xs:date
+(1, 2) castable as xs:integer
+//p:preis[1] castable as xs:decimal
+number('abc')
+number('')
+number(' 12 ')
+number('1e3')
+number('+5')
+number(())
+number(true())
+number(//q:datum)
+number(//p:zeile[3]/p:preis)
+
+# --- Zahlen als Text ---
+string(1e0)
+string(1.5e0)
+string(100e0)
+string(123456.789e0)
+string(999999e0)
+string(1000000e0)
+string(12345678.5e0)
+string(0.1e0)
+string(0.001e0)
+string(0.000001e0)
+string(0.0000001e0)
+string(1e21)
+string(1.7976931348623157e308)
+string(-0e0)
+string(1 div 3e0)
+string(xs:double('INF'))
+string(1.0)
+string(1.50)
+string(0.10)
+string(100)
+string(-0.5)
+string(10 div 4)
+concat(1.10, '/', 2e0, '/', true())
+string(3.5e0 * 100)
+string(7.0 * 100)
+
+# --- Vergleichen ---
+1 = 1.0
+1 = 1.0e0
+1.1 = 1.1e0
+xs:decimal(1.1e0) = 1.1
+xs:decimal(1.1e0) = 1.1e0
+0.1 + 0.2 = 0.3
+0.1e0 + 0.2e0 = 0.3e0
+0.1e0 + 0.2e0 = 0.3
+'a' = 'a'
+'1' = 1
+'b' > 'a'
+'Z' < 'a'
+'ä' > 'z'
+'10' < '9'
+true() = true()
+true() > false()
+true() = 'true'
+xs:double('NaN') = xs:double('NaN')
+xs:double('NaN') != xs:double('NaN')
+() = 1
+() != 1
+(1, 2, 3) = 2
+(1, 2) != (1, 2)
+(1, 1) != (1, 1)
+(1, 'a') = 'a'
+//p:menge = 2
+//p:menge = 2.0
+//p:menge = '2'
+//p:menge = '2.0'
+//p:menge > 3
+//p:menge != //p:menge
+//p:nummer = 1
+//p:nummer != 1
+//p:rabatt = 0
+//p:rabatt = ''
+//q:datum > '2026-01-30'
+//q:datum > xs:date('2026-01-30')
+//q:text = true()
+1 eq 1.0
+1 eq 2
+'a' eq 'a'
+'a' eq 1
+() eq 1
+//p:nummer eq 'R-1'
+//p:menge[1] eq 2
+//p:menge eq '2'
+//p:zeile[1]/p:menge eq 2
+//p:zeile[1]/p:menge eq '2'
+//p:zeile[1]/p:menge lt '3'
+xs:date('2026-01-31') = xs:date('2026-01-31Z')
+xs:date('2026-01-31') < xs:date('2026-02-01')
+xs:date('2026-01-31+14:00') < xs:date('2026-01-31')
+xs:date('0000-12-31') < xs:date('0001-01-01')
+xs:date('-0001-12-31') < xs:date('0000-01-01')
+string(xs:date('-0004-02-29'))
+xs:date('-0001-02-29')
+xs:untypedAtomic('1') = 1
+xs:untypedAtomic('1') eq '1'
+
+# --- Wahrheitswerte ---
+true() and false()
+true() or false()
+false() and (1 idiv 0 = 1)
+true() or (1 idiv 0 = 1)
+xs:date(//p:nummer) = xs:date('2026-01-31') and //p:nummer = 'x'
+xs:date(//p:nummer) = xs:date('2026-01-31') and //p:nummer = 'R-1'
+xs:date(//p:nummer) = xs:date('2026-01-31') or //p:nummer = 'x'
+xs:date(//p:nummer) = xs:date('2026-01-31') or //p:nummer = 'R-1'
+xs:date(//p:nummer) = xs:date('2026-01-31') and xs:string(//p:menge) = 'x'
+xs:date(//p:nummer) = xs:date('2026-01-31') and //p:nummer = 'R-1' and //p:nummer = 'x'
+//p:nummer = 'R-1' and xs:date(//p:nummer) = xs:date('2026-01-31') and //p:nummer = 'x'
+//p:nummer = 'x' or xs:date(//p:nummer) = xs:date('2026-01-31') or //p:nummer = 'R-1'
+not(normalize-space(//p:menge) = '2' and //p:nummer = 'x')
+//p:zeile/*/xs:decimal(.) = 10.5
+//p:zeile/*/xs:decimal(.) = 99
+//p:zeile/*/xs:decimal(.) != 2
+//p:zeile/p:rabatt/string(@x) = ''
+//p:zeile/p:rabatt/@x/string(.) = ''
+exists(//p:zeile[p:menge/xs:decimal(.) = 2])
+count(//p:zeile[(p:menge/@einheit cast as xs:string) = 'HUR' and p:steuer = 'E'])
+count(//p:zeile[(p:menge/@einheit cast as xs:string) = 'HUR' and p:steuer = 'S'])
+not(())
+not('')
+not('0')
+not(0)
+not(0.0)
+not(xs:double('NaN'))
+boolean('false')
+boolean(//p:zeile)
+boolean(//p:fehlt)
+boolean((1, 2))
+boolean((//p:zeile, 1))
+boolean(xs:date('2026-01-31'))
+exists(())
+exists(//p:rabatt)
+empty(//p:rabatt/node())
+if (//p:rabatt) then 'da' else 'fehlt'
+if (()) then 1 else 2
+some $x in (1, 2, 3) satisfies $x > 2
+some $x in () satisfies true()
+every $x in (1, 2, 3) satisfies $x > 0
+every $x in () satisfies false()
+every $z in //p:zeile satisfies $z/p:menge
+some $z in //p:zeile, $m in $z/p:menge satisfies $m = 3.5
+every $m in //p:menge satisfies $m/@einheit
+for $x in (1, 2, 3) return $x * 2
+for $z in //p:zeile return $z/p:menge * $z/p:preis
+for $a in (1, 2), $b in ('x', 'y') return concat($a, $b)
+for $a in 1 to 2 return for $a in $a to 3 return $a
+
+# --- Zusammenfassen ---
+count(//p:zeile)
+count(())
+count((1, 2, 'a'))
+sum(//p:menge)
+sum(())
+sum((), 0.0)
+sum((1, 2, 3))
+sum((1.10, 2.20))
+sum((0.1e0, 0.2e0, 0.3e0))
+sum((1, 2.5, 3e0))
+sum(//p:zeile/(xs:decimal(p:menge) * xs:decimal(p:preis)))
+sum(for $z in //p:zeile return $z/p:menge * $z/p:preis)
+sum(//p:zeile/xs:decimal(p:menge))
+sum(('a', 'b'))
+sum(//p:nummer)
+max((1, 3, 2))
+max((1, 2.5))
+max((1, 2.5, 2e0))
+max(('a', 'c', 'b'))
+max(//p:menge)
+max(())
+min((3, 1.5))
+min(//p:menge)
+min((1, xs:double('NaN')))
+max((1, 'a'))
+distinct-values((1, 1.0, 1e0, 2))
+distinct-values(//p:steuer)
+distinct-values(('a', 'b', 'a'))
+distinct-values((xs:double('NaN'), xs:double('NaN')))
+count(distinct-values(//p:zeile/p:steuer))
+index-of((1, 2, 1), 1)
+index-of(('a', 'b'), 'c')
+reverse((1, 2, 3))
+(1, (2, 3), ())
+
+# --- Text ---
+concat('a', 'b', 'c')
+concat('a', (), 'c')
+concat('a', (1, 2))
+string-join(('a', 'b'), ', ')
+string-join((), ', ')
+string-join(//p:steuer, '')
+string(//p:nummer)
+string(())
+string((1, 2))
+string(//p:menge)
+string(/)
+string-length('ä€😀')
+string-length(//*:ohne)
+string-length('')
+string-length(())
+normalize-space('  a   b ')
+normalize-space(//q:text)
+normalize-space(())
+normalize-space(' ')
+normalize-space('a b')
+normalize-space(//p:menge)
+upper-case('straße')
+upper-case(//p:nummer)
+lower-case('ÄÖ')
+contains('abc', 'b')
+contains('abc', '')
+contains((), 'a')
+contains('abc', ())
+contains(//p:nummer, '-')
+contains(//p:menge, '2')
+starts-with('abc', 'ab')
+starts-with((), '')
+ends-with('abc', 'bc')
+ends-with('abc', 'abcd')
+substring('12345', 2, 3)
+substring('12345', 2)
+substring('12345', 0)
+substring('12345', 0, 3)
+substring('12345', 1.5, 2.6)
+substring('12345', -42)
+substring('12345', xs:double('NaN'))
+substring('12345', 6)
+substring('ä€😀x', 3, 1)
+substring((), 1)
+substring(//p:nummer, 3)
+substring-before('a-b-c', '-')
+substring-before('abc', 'x')
+substring-before('abc', '')
+substring-after('a-b-c', '-')
+substring-after('abc', 'x')
+substring-after('abc', '')
+translate('abcabc', 'ab', 'x')
+translate('2026-01-31', '-', '')
+translate('abc', 'aa', 'xy')
+string-to-codepoints('aä')
+string-to-codepoints('')
+codepoints-to-string((72, 105))
+codepoints-to-string(())
+
+# --- Muster ---
+matches('abc', 'b')
+matches('abc', '^b')
+matches('2026-01-31', '^\d{4}-\d{2}-\d{2}$')
+matches('DE123', '^[A-Z]{2}\d+$')
+matches('de123', '^[A-Z]{2}\d+$', 'i')
+matches('a b', '^\S+$')
+matches('ä', '^\w$')
+matches('_', '^\w$')
+matches('-', '^\w$')
+matches('a.b', 'a\.b')
+matches(concat('a', codepoints-to-string(10), 'b'), 'a.b')
+matches(concat('a', codepoints-to-string(10), 'b'), 'a.b', 's')
+matches(concat('a', codepoints-to-string(13), 'b'), 'a.b')
+matches(concat('a', codepoints-to-string(10), 'b'), '^b$', 'm')
+matches(concat('a', codepoints-to-string(10)), '^a$')
+matches('a b', 'a\sb')
+matches('ab', 'a b', 'x')
+matches('x', '[a-z-[aeiou]]')
+matches('e', '[a-z-[aeiou]]')
+matches('٣', '\d')
+matches('a', '(')
+matches('a', 'a', 'z')
+matches((), '^$')
+matches(' EUR ', '^\s*(EUR|USD)\s*$')
+matches(//p:nummer, '^R-')
+matches(//p:menge, '2')
+matches('#SKONTO#TAGE=14#', '^#(SKONTO)#TAGE=([0-9]+)#$')
+matches('ß', '\p{L}')
+matches('€', '\p{Sc}')
+matches('A', '\p{Lu}')
+matches('a', '\P{Lu}')
+matches('a', '\i\c*')
+replace('abc', 'b', 'x')
+replace('a1b22', '[0-9]+', '#')
+replace('abc', '(b)(c)', '$2$1')
+replace('abc', 'b', '\$')
+replace('abc', 'b', '$')
+replace('abc', '', 'x')
+replace('abc', 'x*', 'y')
+replace('ABC', 'b', 'x', 'i')
+replace(' a b ', '\s', '')
+tokenize('a,b,,c', ',')
+tokenize('a b  c', '\s+')
+tokenize('', ',')
+tokenize('abc', '')
+tokenize((), ',')
+tokenize(',a,', ',')
+
+# --- Knoten ---
+/
+/*
+/p:rechnung/p:nummer
+/p:rechnung/nummer
+//p:zeile/@nr
+//@einheit
+//@*
+//p:zeile[1]
+//p:zeile[2]/p:menge
+//p:zeile[last()]/@nr
+//p:zeile[position() > 1]/@nr
+//p:zeile[position() = last()]/@nr
+//p:zeile[@nr = '2']/p:preis
+//p:zeile[p:rabatt]/@nr
+//p:zeile[not(p:rabatt)]/@nr
+//p:zeile[p:menge > 1][2]/@nr
+//p:menge[@einheit][1]
+(//p:menge)[1]
+(//p:menge[@einheit])[last()]
+//p:menge[1]/../@nr
+//p:rabatt/..
+//p:rabatt/parent::p:zeile/@nr
+//p:rabatt/ancestor::*/name()
+//p:rabatt/ancestor::*[1]/@nr
+//p:rabatt/ancestor-or-self::*[1]
+//p:zeile[2]/preceding-sibling::p:zeile/@nr
+//p:zeile[3]/preceding-sibling::p:zeile[1]/@nr
+//p:zeile[3]/preceding-sibling::*[last()]
+//p:zeile[1]/following-sibling::p:zeile/@nr
+//p:zeile[1]/following-sibling::*[1]/@nr
+//p:rabatt/preceding::p:menge
+//p:rabatt/preceding::p:menge[1]
+//p:nummer/following::p:menge[1]
+//p:nummer/following::*[1]/@nr
+/p:rechnung/child::*[3]/@nr
+/p:rechnung/descendant::p:menge[2]
+/descendant::p:menge[2]
+//p:menge/self::p:menge
+//p:menge/self::p:preis
+//p:menge/.
+//comment()
+//processing-instruction()
+//processing-instruction('ziel')
+//processing-instruction('anders')
+//p:zeile[1]/text()
+//p:nummer/text()
+//p:nummer/node()
+//*:summe/@waehrung
+//q:*[1]
+/*/q:*/local-name()
+/*/*[last()]
+//ohne
+//ohne/@q:art
+//@q:*
+//@*:art
+//p:zeile/(p:menge | p:preis)
+//p:preis | //p:menge
+(//p:zeile, //p:nummer)/name()
+//p:zeile union //p:nummer
+count(//* intersect //p:*)
+(//* except //p:*)/name()
+//p:zeile[1] is //p:zeile[1]
+//p:zeile[1] is //p:zeile[2]
+//p:zeile[1] << //p:zeile[2]
+//p:zeile[1] >> //p:zeile[2]
+//p:zeile is //p:zeile
+//p:zeile/p:menge/number()
+//p:zeile/string(@nr)
+//p:zeile/concat(@nr, ':', p:steuer)
+//p:zeile/count(p:rabatt)
+//p:zeile/position()
+//p:zeile/p:menge/normalize-space(.)
+//p:zeile/normalize-space()
+//p:zeile/string-length()
+name(/*)
+name(//p:menge)
+name(())
+local-name(//ohne)
+local-name(//@q:art)
+name(//@q:art)
+namespace-uri(/*)
+namespace-uri(//ohne)
+name(//comment())
+name(//processing-instruction())
+root(//p:rabatt)/*/name()
+//p:menge/root()/*/@art
+//p:zeile[1]/p:menge * //p:zeile[1]/p:preis
+//p:menge * 2
+//p:nummer * 2
+//p:rabatt * 2
+//p:fehlt * 2
+-//p:zeile[1]/p:menge
+//p:zeile[p:menge = 3.5]/@nr
+//p:zeile[p:preis = 7]/@nr
+//p:zeile[xs:decimal(p:preis) = 7]/@nr
+//p:zeile[p:steuer = ('E', 'K')]/@nr
+//p:zeile[p:steuer = //p:zeile[3]/p:steuer]/@nr
+//p:zeile[@nr]/p:steuer[. = 'S']/../@nr
+1/2
+//p:zeile/1/2
+//p:zeile/(p:menge, 1)
+/p:rechnung[@art = 380]/p:nummer
+/p:rechnung[@art = '380.0']/p:nummer
+//p:zeile[0]
+//p:zeile[1.5]
+//p:zeile[1.0]/@nr
+//p:zeile['']/@nr
+//p:zeile['x']/@nr
+//p:zeile[count(p:*) - 1]/@nr
+//p:zeile[(1, 2)]
+('a', 'b', 'c')[2]
+('a', 'b', 'c')[. = 'c']
+('a', 'b', 'c')[position() != 2]
+
+# --- Typen ---
+1 instance of xs:integer
+1 instance of xs:decimal
+1.0 instance of xs:integer
+1e0 instance of xs:decimal
+'a' instance of xs:string
+(1, 2) instance of xs:integer
+(1, 2) instance of xs:integer+
+() instance of xs:integer?
+() instance of empty-sequence()
+//p:zeile instance of element()*
+//p:zeile[1] instance of element()
+//@nr instance of attribute()+
+//p:zeile[1] instance of item()
+/ instance of document-node()
+//p:nummer/text() instance of text()
+1 treat as xs:integer
+'a' treat as xs:integer

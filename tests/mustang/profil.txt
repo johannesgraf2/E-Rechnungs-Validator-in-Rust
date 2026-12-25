@@ -1,0 +1,12 @@
+validation
+xml
+info
+version 2
+profile urn:beispiel:profil
+rules
+failed 0
+messages
+error type=25 Unsupported profile type urn:beispiel:profil
+summary status=invalid
+messages
+summary status=invalid

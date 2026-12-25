@@ -1,0 +1,8 @@
+/CMapName /Adobe-GB1-UCS2 def
+2 beginbfchar
+<03ac> <554a>
+<1e24> <2002>
+endbfchar
+1 beginbfrange
+<0060> <0062> <3000>
+endbfrange

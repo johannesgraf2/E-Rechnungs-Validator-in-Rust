@@ -1,0 +1,369 @@
+root CosDocument nrIndirects=33 headerOffset=0 header="%PDF-1.4 " headerByte1=110 headerByte2=117 headerByte3=114 headerByte4=32 lastID="\u{1}#ab" postEOFDataSize=10 -NeedsRendering
+ xref[0] CosXRef -xrefEOLMarkersComplyPDFA
+ trailer[0] CosTrailer -isEncrypted
+  keys[0] CosName internalRepresentation="Size"
+  keys[1] CosName internalRepresentation="Root"
+  keys[2] CosName internalRepresentation="ID"
+  values[0] CosInteger intValue=34
+  values[2]
+   elements[0] CosString value="\u{1}#" +isHex +containsOnlyHex hexCount=4
+   elements[1] CosString value="ab" -isHex +containsOnlyHex hexCount=0
+ indirectObjects[0](1 0) CosIndirect +spacingCompliesPDFA
+  directObject[0]
+   keys[0] CosName internalRepresentation="Type"
+   keys[1] CosName internalRepresentation="Pages"
+   keys[2] CosName internalRepresentation="Sonstiges"
+   values[0] CosName internalRepresentation="Catalog"
+ indirectObjects[1](2 0) CosIndirect +spacingCompliesPDFA
+  directObject[0]
+   keys[0] CosName internalRepresentation="Type"
+   keys[1] CosName internalRepresentation="Count"
+   keys[2] CosName internalRepresentation="Kids"
+   values[0] CosName internalRepresentation="Pages"
+   values[1] CosInteger intValue=1
+ indirectObjects[2](3 0) CosIndirect +spacingCompliesPDFA
+  directObject[0]
+   keys[0] CosName internalRepresentation="Type"
+   keys[1] CosName internalRepresentation="Parent"
+   keys[2] CosName internalRepresentation="MediaBox"
+   keys[3] CosName internalRepresentation="Contents"
+   keys[4] CosName internalRepresentation="Resources"
+   values[0] CosName internalRepresentation="Page"
+   values[2]
+    elements[0] CosInteger intValue=0
+    elements[1] CosInteger intValue=0
+    elements[2] CosReal realValue=200.5
+    elements[3] CosInteger intValue=200
+   values[4]
+    keys[0] CosName internalRepresentation="Font"
+    values[0]
+     keys[0] CosName internalRepresentation="F "
+     keys[1] CosName internalRepresentation="ä"
+     values[0] CosInteger intValue=1
+     values[1] CosInteger intValue=2
+ indirectObjects[3](4 0) CosIndirect +spacingCompliesPDFA
+ indirectObjects[4](5 0) CosIndirect +spacingCompliesPDFA
+  directObject[0]
+   elements[0] CosInteger intValue=0
+   elements[1] CosInteger intValue=-1
+   elements[2] CosInteger intValue=7
+   elements[3] CosInteger intValue=7
+   elements[4] CosInteger intValue=2147483647
+   elements[5] CosInteger intValue=2147483648
+   elements[6] CosInteger intValue=-2147483648
+   elements[7] CosInteger intValue=-2147483649
+   elements[8] CosInteger intValue=9223372036854776000
+   elements[9] CosReal realValue=0
+   elements[10] CosReal realValue=1.5
+   elements[11] CosReal realValue=-0.5
+   elements[12] CosReal realValue=0.25
+   elements[13] CosReal realValue=4
+   elements[14] CosReal realValue=0.1
+   elements[15] CosReal realValue=32767.5
+   elements[16] CosReal realValue=-32768.5
+   elements[17] CosReal realValue=0.0000001
+   elements[18] CosReal realValue=-400000000000000000000000000000000000000
+   elements[19] CosInteger intValue=1
+   elements[20] CosInteger intValue=-2
+   elements[21] CosReal realValue=179769313486231570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+   elements[22] CosReal realValue=179769313486231570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+   elements[23] CosInteger intValue=-9223372036854776000
+   elements[24] CosInteger intValue=3
+ indirectObjects[5](6 0) CosIndirect +spacingCompliesPDFA
+  directObject[0]
+   elements[0] CosString value="" -isHex +containsOnlyHex hexCount=0
+   elements[1] CosString value="Text" -isHex +containsOnlyHex hexCount=0
+   elements[2] CosString value="a(b)A\nweiter" -isHex +containsOnlyHex hexCount=0
+   elements[3] CosString value="auf (zu)" -isHex +containsOnlyHex hexCount=0
+   elements[4] CosString value="" +isHex +containsOnlyHex hexCount=0
+   elements[5] CosString value="Hello" +isHex +containsOnlyHex hexCount=10
+   elements[6] CosString value="Hellop" +isHex +containsOnlyHex hexCount=11
+   elements[7] CosString value="Hel" +isHex +containsOnlyHex hexCount=6
+   elements[8] CosString value="F" +isHex -containsOnlyHex hexCount=4
+   elements[9] CosString value="þÿ\0ä" +isHex +containsOnlyHex hexCount=8
+   elements[10] CosString value="þÿ\0ä" -isHex +containsOnlyHex hexCount=0
+   elements[11] CosString value="ï»¿Ã¤" -isHex +containsOnlyHex hexCount=0
+ indirectObjects[6](7 0) CosIndirect +spacingCompliesPDFA
+  directObject[0]
+   keys[0] CosName internalRepresentation="A B"
+   keys[1] CosName internalRepresentation="ÿ"
+   keys[2] CosName internalRepresentation="C"
+   keys[3] CosName internalRepresentation="nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   keys[4] CosName internalRepresentation="Leer"
+   keys[5] CosName internalRepresentation="Raute#zz"
+   values[0] CosName internalRepresentation="ü"
+   values[1] CosName internalRepresentation="a\0b"
+   values[2] CosName internalRepresentation="D/E"
+   values[3] CosName internalRepresentation="mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm"
+   values[4] CosName internalRepresentation=""
+   values[5] CosName internalRepresentation="x#4"
+ indirectObjects[7](8 0) CosIndirect +spacingCompliesPDFA
+  directObject[0] CosStream Length=256 realLength=256 keysString="Length" +streamKeywordCRLFCompliant +endstreamKeywordEOLCompliant
+   keys[0] CosName internalRepresentation="Length"
+   values[0] CosInteger intValue=256
+ indirectObjects[8](9 0) CosIndirect +spacingCompliesPDFA
+  directObject[0] CosStream Length=25 realLength=25 keysString="Filter&DecodeParms&Length" +streamKeywordCRLFCompliant +endstreamKeywordEOLCompliant
+   filters[0] CosFilter decodeParms="Default" internalRepresentation="ASCIIHexDecode"
+   keys[0] CosName internalRepresentation="Filter"
+   keys[1] CosName internalRepresentation="DecodeParms"
+   keys[2] CosName internalRepresentation="Length"
+   values[0]
+    elements[0] CosName internalRepresentation="ASCIIHexDecode"
+    elements[1] CosName internalRepresentation="FlateDecode"
+   values[1]
+    elements[1]
+     keys[0] CosName internalRepresentation="Predictor"
+     values[0] CosInteger intValue=1
+   values[2] CosInteger intValue=25
+ indirectObjects[9](10 0) CosIndirect +spacingCompliesPDFA
+  directObject[0] CosStream Length=0 realLength=0 F="vorhanden" FFilter="vorhanden" FDecodeParms="vorhanden" keysString="F&FFilter&FDecodeParms&Length" +streamKeywordCRLFCompliant +endstreamKeywordEOLCompliant
+   keys[0] CosName internalRepresentation="F"
+   keys[1] CosName internalRepresentation="FFilter"
+   keys[2] CosName internalRepresentation="FDecodeParms"
+   keys[3] CosName internalRepresentation="Length"
+   values[0] CosString value="extern.txt" -isHex +containsOnlyHex hexCount=0
+   values[1] CosName internalRepresentation="FlateDecode"
+   values[2]
+    keys[0] CosName internalRepresentation="Predictor"
+    values[0] CosInteger intValue=1
+   values[3] CosInteger intValue=0
+ indirectObjects[10](11 0) CosIndirect +spacingCompliesPDFA
+  directObject[0] CosStream Length=9 realLength=9 F="vorhanden" keysString="F&Filter&Length" +streamKeywordCRLFCompliant +endstreamKeywordEOLCompliant
+   filters[0] CosFilter decodeParms="Default" internalRepresentation="LZWDecode"
+   keys[0] CosName internalRepresentation="F"
+   keys[1] CosName internalRepresentation="Filter"
+   keys[2] CosName internalRepresentation="Length"
+   values[0]
+    keys[0] CosName internalRepresentation="F"
+    values[0] CosString value="extern.txt" -isHex +containsOnlyHex hexCount=0
+   values[1] CosName internalRepresentation="LZWDecode"
+   values[2] CosInteger intValue=9
+ indirectObjects[11](12 0) CosIndirect +spacingCompliesPDFA
+  directObject[0] CosStream Length=3 realLength=3 keysString="Filter&DecodeParms&Length" +streamKeywordCRLFCompliant +endstreamKeywordEOLCompliant
+   filters[0] CosFilter decodeParms="Identity" internalRepresentation="Crypt"
+   keys[0] CosName internalRepresentation="Filter"
+   keys[1] CosName internalRepresentation="DecodeParms"
+   keys[2] CosName internalRepresentation="Length"
+   values[0] CosName internalRepresentation="Crypt"
+   values[1]
+    keys[0] CosName internalRepresentation="Name"
+    values[0] CosName internalRepresentation="Identity"
+   values[2] CosInteger intValue=3
+ indirectObjects[12](13 0) CosIndirect +spacingCompliesPDFA
+  directObject[0] CosStream Length=3 realLength=3 keysString="Filter&DecodeParms&Length" +streamKeywordCRLFCompliant +endstreamKeywordEOLCompliant
+   filters[0] CosFilter decodeParms="StdCF" internalRepresentation="Crypt"
+   keys[0] CosName internalRepresentation="Filter"
+   keys[1] CosName internalRepresentation="DecodeParms"
+   keys[2] CosName internalRepresentation="Length"
+   values[0]
+    elements[0] CosName internalRepresentation="Crypt"
+   values[1]
+    elements[0]
+     keys[0] CosName internalRepresentation="Name"
+     values[0] CosName internalRepresentation="StdCF"
+   values[2] CosInteger intValue=3
+ indirectObjects[13](14 0) CosIndirect +spacingCompliesPDFA
+  directObject[0] CosStream Length=3 realLength=3 keysString="Filter&Length" +streamKeywordCRLFCompliant +endstreamKeywordEOLCompliant
+   filters[0] CosFilter decodeParms="Default" internalRepresentation="Unbekannt"
+   keys[0] CosName internalRepresentation="Filter"
+   keys[1] CosName internalRepresentation="Length"
+   values[0] CosName internalRepresentation="Unbekannt"
+   values[1] CosInteger intValue=3
+ indirectObjects[14](15 0) CosIndirect +spacingCompliesPDFA
+  directObject[0] CosStream Length=3 realLength=6 keysString="Zu&Length" +streamKeywordCRLFCompliant +endstreamKeywordEOLCompliant
+   keys[0] CosName internalRepresentation="Zu"
+   keys[1] CosName internalRepresentation="Length"
+   values[0] CosName internalRepresentation="kurz"
+   values[1] CosInteger intValue=3
+ indirectObjects[15](16 0) CosIndirect +spacingCompliesPDFA
+  directObject[0] CosStream Length=9 realLength=6 keysString="Zu&Length" +streamKeywordCRLFCompliant +endstreamKeywordEOLCompliant
+   keys[0] CosName internalRepresentation="Zu"
+   keys[1] CosName internalRepresentation="Length"
+   values[0] CosName internalRepresentation="lang"
+   values[1] CosInteger intValue=9
+ indirectObjects[16](17 0) CosIndirect +spacingCompliesPDFA
+  directObject[0] CosStream Length=3 realLength=3 keysString="Nur&Length" -streamKeywordCRLFCompliant +endstreamKeywordEOLCompliant
+   keys[0] CosName internalRepresentation="Nur"
+   keys[1] CosName internalRepresentation="Length"
+   values[0] CosName internalRepresentation="CR"
+   values[1] CosInteger intValue=3
+ indirectObjects[17](18 0) CosIndirect +spacingCompliesPDFA
+  directObject[0] CosStream Length=3 realLength=3 keysString="Ohne&Length" +streamKeywordCRLFCompliant -endstreamKeywordEOLCompliant
+   keys[0] CosName internalRepresentation="Ohne"
+   keys[1] CosName internalRepresentation="Length"
+   values[0] CosName internalRepresentation="Umbruch"
+   values[1] CosInteger intValue=3
+ indirectObjects[18](19 0) CosIndirect +spacingCompliesPDFA
+  directObject[0] CosStream Length=3 realLength=3 keysString="Mit&Length" +streamKeywordCRLFCompliant +endstreamKeywordEOLCompliant
+   keys[0] CosName internalRepresentation="Mit"
+   keys[1] CosName internalRepresentation="Length"
+   values[0] CosName internalRepresentation="CRLF"
+   values[1] CosInteger intValue=3
+ indirectObjects[19](20 0) CosIndirect -spacingCompliesPDFA
+  directObject[0] CosString value="zwei Leerzeichen" -isHex +containsOnlyHex hexCount=0
+ indirectObjects[20](21 0) CosIndirect -spacingCompliesPDFA
+  directObject[0] CosString value="ohne Umbruch dahinter" -isHex +containsOnlyHex hexCount=0
+ indirectObjects[21](22 0) CosIndirect -spacingCompliesPDFA
+  directObject[0] CosString value="ohne Umbruch davor" -isHex +containsOnlyHex hexCount=0
+ indirectObjects[22](23 0) CosIndirect -spacingCompliesPDFA
+  directObject[0] CosString value="alles in einer Zeile" -isHex +containsOnlyHex hexCount=0
+ indirectObjects[23](24 0) CosIndirect -spacingCompliesPDFA
+  directObject[0] CosString value="eingerückt" -isHex +containsOnlyHex hexCount=0
+ indirectObjects[24](25 0) CosIndirect -spacingCompliesPDFA
+  directObject[0] CosString value="kein Umbruch nach endobj" -isHex +containsOnlyHex hexCount=0
+ indirectObjects[25](26 0) CosIndirect -spacingCompliesPDFA
+  directObject[0]
+   keys[0] CosName internalRepresentation="a"
+   keys[1] CosName internalRepresentation="b"
+   values[0] CosInteger intValue=1
+ indirectObjects[26](27 3) CosIndirect +spacingCompliesPDFA
+  directObject[0] CosString value="Generation 3" -isHex +containsOnlyHex hexCount=0
+ indirectObjects[27](28 0) CosIndirect +spacingCompliesPDFA
+  directObject[0] CosStream Length=3 realLength=3 keysString="Filter&Length" +streamKeywordCRLFCompliant +endstreamKeywordEOLCompliant
+   filters[0] CosFilter decodeParms="Identity" internalRepresentation="Crypt"
+   keys[0] CosName internalRepresentation="Filter"
+   keys[1] CosName internalRepresentation="Length"
+   values[0] CosName internalRepresentation="Crypt"
+   values[1] CosInteger intValue=3
+ indirectObjects[28](29 0) CosIndirect +spacingCompliesPDFA
+  directObject[0] CosStream Length=3 realLength=3 keysString="Filter&DecodeParms&Length" +streamKeywordCRLFCompliant +endstreamKeywordEOLCompliant
+   filters[0] CosFilter internalRepresentation="Crypt"
+   keys[0] CosName internalRepresentation="Filter"
+   keys[1] CosName internalRepresentation="DecodeParms"
+   keys[2] CosName internalRepresentation="Length"
+   values[0] CosName internalRepresentation="Crypt"
+   values[2] CosInteger intValue=3
+ indirectObjects[29](30 0) CosIndirect +spacingCompliesPDFA
+  directObject[0] CosStream Length=3 realLength=3 keysString="Filter&Length" +streamKeywordCRLFCompliant +endstreamKeywordEOLCompliant
+   filters[0] CosFilter decodeParms="Identity" internalRepresentation="Crypt"
+   filters[1] CosFilter decodeParms="Identity" internalRepresentation="Crypt"
+   keys[0] CosName internalRepresentation="Filter"
+   keys[1] CosName internalRepresentation="Length"
+   values[0]
+    elements[0] CosName internalRepresentation="Crypt"
+    elements[1] CosName internalRepresentation="Crypt"
+   values[1] CosInteger intValue=3
+ indirectObjects[30](31 0) CosIndirect +spacingCompliesPDFA
+  directObject[0] CosStream Length=3 realLength=3 keysString="Filter&DecodeParms&Length" +streamKeywordCRLFCompliant +endstreamKeywordEOLCompliant
+   filters[0] CosFilter decodeParms="Identity" internalRepresentation="Crypt"
+   keys[0] CosName internalRepresentation="Filter"
+   keys[1] CosName internalRepresentation="DecodeParms"
+   keys[2] CosName internalRepresentation="Length"
+   values[0]
+    elements[0] CosName internalRepresentation="Crypt"
+    elements[1] CosName internalRepresentation="ASCIIHexDecode"
+   values[1]
+    elements[0]
+     keys[0] CosName internalRepresentation="Name"
+     values[0] CosName internalRepresentation="Identity"
+   values[2] CosInteger intValue=3
+ indirectObjects[31](32 0) CosIndirect +spacingCompliesPDFA
+  directObject[0] CosStream Length=3 realLength=3 keysString="Filter&DecodeParms&Length" +streamKeywordCRLFCompliant +endstreamKeywordEOLCompliant
+   keys[0] CosName internalRepresentation="Filter"
+   keys[1] CosName internalRepresentation="DecodeParms"
+   keys[2] CosName internalRepresentation="Length"
+   values[0]
+    elements[0] CosName internalRepresentation="ASCIIHexDecode"
+    elements[1] CosName internalRepresentation="Crypt"
+   values[1]
+    keys[0] CosName internalRepresentation="Name"
+    values[0] CosName internalRepresentation="Identity"
+   values[2] CosInteger intValue=3
+ indirectObjects[32](33 0) CosIndirect +spacingCompliesPDFA
+  directObject[0]
+   keys[0] CosName internalRepresentation="A"
+   keys[1] CosName internalRepresentation="B"
+   keys[2] CosName internalRepresentation="C"
+   keys[3] CosName internalRepresentation="D"
+   keys[4] CosName internalRepresentation="E"
+   values[0] CosString value="f" -isHex +containsOnlyHex hexCount=0
+   values[3]
+    elements[0] CosInteger intValue=1
+    elements[1] CosInteger intValue=2
+   values[4] CosString value="x" -isHex +containsOnlyHex hexCount=0
+ document[0] PDDocument -containsAA -containsMetadata -containsStructTreeRoot -containsAlternatePresentations
+  pages[0](3 0 obj PDPage) PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](8 0 obj PDContentStream)
+    operators[0]
+     matrix[0] CosInteger intValue=1
+     matrix[1] CosInteger intValue=0
+     matrix[2] CosInteger intValue=0
+     matrix[3] CosInteger intValue=1
+     matrix[4] CosInteger intValue=2147483648
+     matrix[5] CosReal realValue=0.5
+    operators[2] Op_Undefined name="pop"
+    operators[4]
+     inlineImageDictionary[0]
+      keys[0] CosName internalRepresentation="W"
+      keys[1] CosName internalRepresentation="H"
+      keys[2] CosName internalRepresentation="BPC"
+      keys[3] CosName internalRepresentation="CS"
+      keys[4] CosName internalRepresentation="F"
+      values[0] CosInteger intValue=1
+      values[1] CosInteger intValue=1
+      values[2] CosInteger intValue=8
+      values[3] CosName internalRepresentation="G"
+      values[4]
+       elements[0] CosName internalRepresentation="AHx"
+       elements[1] CosName internalRepresentation="Fl"
+       elements[2] CosName internalRepresentation="DCT"
+       elements[3] CosName internalRepresentation="LZW"
+       elements[4] CosName internalRepresentation="Crypt"
+    operators[5]
+     inlineImage[0] PDXImage -containsAlternates -containsOPI -Interpolate -isMask BitsPerComponent=8
+      F[0] CosIIFilter internalRepresentation="AHx"
+      F[1] CosIIFilter internalRepresentation="Fl"
+      F[2] CosIIFilter internalRepresentation="DCT"
+      F[3] CosIIFilter internalRepresentation="LZW"
+      F[4] CosIIFilter internalRepresentation="Crypt"
+      imageCS[0] PDDeviceGray
+    operators[6] Op_q_gsave nestingLevel=1
+    operators[7] Op_q_gsave nestingLevel=2
+    operators[10]
+     colorSpace[0] PDDeviceGray
+     colorValues[0] CosInteger intValue=0
+    operators[11]
+     colorSpace[0] PDDeviceRGB
+     colorValues[0] CosInteger intValue=1
+     colorValues[1] CosInteger intValue=0
+     colorValues[2] CosInteger intValue=0
+    operators[12]
+     rectBox[0] CosInteger intValue=0
+     rectBox[1] CosInteger intValue=0
+     rectBox[2] CosInteger intValue=1
+     rectBox[3] CosInteger intValue=1
+    operators[13]
+     fillCS[0] PDDeviceGray
+    operators[15]
+     inlineImageDictionary[0]
+      keys[0] CosName internalRepresentation="W"
+      keys[1] CosName internalRepresentation="H"
+      keys[2] CosName internalRepresentation="CS"
+      values[0] CosInteger intValue=1
+      values[1] CosInteger intValue=1
+      values[2] CosName internalRepresentation="G"
+    operators[16]
+     inlineImage[0] PDXImage -containsAlternates -containsOPI -Interpolate -isMask
+      imageCS[0] PDDeviceGray
+    operators[17]
+     lineWidth[0] CosInteger intValue=2
+    operators[18] Op_Undefined name="EI"
+    operators[19] Op_q_gsave nestingLevel=1
+    operators[20] Op_Undefined name="ID"
+    operators[21]
+     lineWidth[0] CosInteger intValue=3
+    operators[23]
+     inlineImageDictionary[0]
+      keys[0] CosName internalRepresentation="W"
+      values[0] CosInteger intValue=7
+    operators[24]
+     inlineImage[0] PDXImage -containsAlternates -containsOPI -Interpolate -isMask
+      imageCS[0] PDDeviceGray
+    operators[25]
+     lineWidth[0] CosInteger intValue=4
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200.5
+    elements[0] CosInteger intValue=0
+    elements[1] CosInteger intValue=0
+    elements[2] CosReal realValue=200.5
+    elements[3] CosInteger intValue=200
+   contentStream[0](8 0 obj PDContentStream) PDContentStream inheritedResourceNames=""

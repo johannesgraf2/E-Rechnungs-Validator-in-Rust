@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" xmlns:z="urn:zweites" targetNamespace="urn:zweites">
+  <attribute name="sprache" type="language"/>
+  <attribute name="fest" type="token" fixed=" immer  gleich "/>
+  <element name="wert" type="int"/>
+  <element name="paket" type="z:Paket"/>
+  <complexType name="Paket">
+    <sequence>
+      <element name="inhalt" type="string"/>
+      <element ref="z:wert" minOccurs="0" maxOccurs="unbounded"/>
+    </sequence>
+  </complexType>
+</schema>

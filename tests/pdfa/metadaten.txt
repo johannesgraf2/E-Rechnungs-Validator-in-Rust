@@ -1,0 +1,216 @@
+== leer
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification -isSerializationValid
+== kein XML
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification -isSerializationValid
+== nicht geschlossen
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification -isSerializationValid
+== kein RDF
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification +isSerializationValid
+== RDF in anderem Namensraum
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification +isSerializationValid
+== RDF ohne Inhalt
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification +isSerializationValid actualEncoding="UTF-8"
+== RDF tiefer im XML
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification +isSerializationValid actualEncoding="UTF-8"
+== nur der Inhalt von xmpmeta zählt
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification +isSerializationValid
+== alter Name xapmeta
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification +isSerializationValid actualEncoding="UTF-8"
+== UTF-8 mit Kennung
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification +isSerializationValid actualEncoding="UTF-8"
+ Properties[0](http://ns.adobe.com/xap/1.0/ - xmp:Label) XMPProperty +isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="text"
+== UTF-16BE
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification +isSerializationValid actualEncoding="UTF-16BE"
+ Properties[0](http://ns.adobe.com/xap/1.0/ - xmp:Label) XMPProperty +isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="text"
+== UTF-16BE mit Kennung
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification +isSerializationValid actualEncoding="UTF-16BE"
+ Properties[0](http://ns.adobe.com/xap/1.0/ - xmp:Label) XMPProperty +isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="text"
+== UTF-16LE
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification +isSerializationValid actualEncoding="UTF-16LE"
+ Properties[0](http://ns.adobe.com/xap/1.0/ - xmp:Label) XMPProperty +isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="text"
+== UTF-16LE mit Kennung
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification +isSerializationValid actualEncoding="UTF-16LE"
+ Properties[0](http://ns.adobe.com/xap/1.0/ - xmp:Label) XMPProperty +isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="text"
+== UTF-32BE
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification +isSerializationValid actualEncoding="ISO-10646-UCS-4"
+ Properties[0](http://ns.adobe.com/xap/1.0/ - xmp:Label) XMPProperty +isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="text"
+== UTF-32BE mit Kennung
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification +isSerializationValid actualEncoding="UTF-32BE"
+ Properties[0](http://ns.adobe.com/xap/1.0/ - xmp:Label) XMPProperty +isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="text"
+== UTF-32LE
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification +isSerializationValid actualEncoding="ISO-10646-UCS-4"
+ Properties[0](http://ns.adobe.com/xap/1.0/ - xmp:Label) XMPProperty +isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="text"
+== UTF-32LE mit Kennung
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification +isSerializationValid actualEncoding="UTF-32"
+ Properties[0](http://ns.adobe.com/xap/1.0/ - xmp:Label) XMPProperty +isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="text"
+== Windows-1252
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification +isSerializationValid actualEncoding="UTF-8"
+ Properties[0](http://ns.adobe.com/xap/1.0/ - xmp:Label) XMPProperty +isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="text"
+== Kodierung in der Deklaration zählt nicht
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification +isSerializationValid actualEncoding="UTF-8"
+== Steuerzeichen
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification +isSerializationValid actualEncoding="UTF-8"
+ Properties[0](http://ns.adobe.com/xap/1.0/ - xmp:Label) XMPProperty +isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="text"
+== Nullen hinter dem Ende
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification +isSerializationValid actualEncoding="UTF-8"
+ Properties[0](http://ns.adobe.com/xap/1.0/ - xmp:Label) XMPProperty +isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="text"
+== bytes und encoding im Kopf
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification bytes="99" encoding="UTF-8" +isSerializationValid actualEncoding="UTF-8"
+== bytes und encoding leer
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification bytes="" encoding="" +isSerializationValid actualEncoding="UTF-8"
+== Anführungszeichen passen nicht
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification bytes="1\" encoding=" encoding="y" +isSerializationValid actualEncoding="UTF-8"
+== der letzte Kopf zählt
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification encoding="b" +isSerializationValid actualEncoding="UTF-8"
+== Kennung
+XMPPackage[0] MainXMPPackage +containsPDFAIdentification +isSerializationValid actualEncoding="UTF-8"
+ PDFAIdentification[0] PDFAIdentification part=3 conformance="B" partPrefix="pdfaid" conformancePrefix="pdfaid"
+ Properties[0](http://www.aiim.org/pdfa/ns/id/ - pdfaid:part) XMPProperty +isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="integer"
+ Properties[1](http://www.aiim.org/pdfa/ns/id/ - pdfaid:conformance) XMPProperty +isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="text"
+== Kennung als Attribute
+XMPPackage[0] MainXMPPackage +containsPDFAIdentification +isSerializationValid actualEncoding="UTF-8"
+ PDFAIdentification[0] PDFAIdentification part=3 conformance="B" partPrefix="pdfaid" conformancePrefix="pdfaid"
+ Properties[0](http://www.aiim.org/pdfa/ns/id/ - pdfaid:conformance) XMPProperty +isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="text"
+ Properties[1](http://www.aiim.org/pdfa/ns/id/ - pdfaid:part) XMPProperty +isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="integer"
+== Kennung mit anderem Präfix
+XMPPackage[0] MainXMPPackage +containsPDFAIdentification +isSerializationValid actualEncoding="UTF-8"
+ PDFAIdentification[0] PDFAIdentification part=3 conformance="B" partPrefix="a" conformancePrefix="a"
+ Properties[0](http://www.aiim.org/pdfa/ns/id/ - a:part) XMPProperty +isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="integer"
+ Properties[1](http://www.aiim.org/pdfa/ns/id/ - a:conformance) XMPProperty +isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="text"
+== Kennung nur amd
+XMPPackage[0] MainXMPPackage +containsPDFAIdentification +isSerializationValid actualEncoding="UTF-8"
+ PDFAIdentification[0] PDFAIdentification amdPrefix="pdfaid"
+ Properties[0](http://www.aiim.org/pdfa/ns/id/ - pdfaid:amd) XMPProperty +isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="text"
+== Kennung nur corr
+XMPPackage[0] MainXMPPackage +containsPDFAIdentification +isSerializationValid actualEncoding="UTF-8"
+ PDFAIdentification[0] PDFAIdentification corrPrefix="pdfaid"
+ Properties[0](http://www.aiim.org/pdfa/ns/id/ - pdfaid:corr) XMPProperty +isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="text"
+== Kennung mit fremdem Eintrag
+XMPPackage[0] MainXMPPackage +containsPDFAIdentification +isSerializationValid actualEncoding="UTF-8"
+ PDFAIdentification[0] PDFAIdentification
+ Properties[0](http://www.aiim.org/pdfa/ns/id/ - pdfaid:rev) XMPProperty -isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage
+== Kennung mit krummen Werten
+XMPPackage[0] MainXMPPackage +containsPDFAIdentification +isSerializationValid actualEncoding="UTF-8"
+ PDFAIdentification[0] PDFAIdentification conformance="" partPrefix="pdfaid" conformancePrefix="pdfaid"
+ Properties[0](http://www.aiim.org/pdfa/ns/id/ - pdfaid:part) XMPProperty +isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage -isValueTypeCorrect predefinedType="integer"
+ Properties[1](http://www.aiim.org/pdfa/ns/id/ - pdfaid:conformance) XMPProperty +isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="text"
+== Kennung negativ
+XMPPackage[0] MainXMPPackage +containsPDFAIdentification +isSerializationValid actualEncoding="UTF-8"
+ PDFAIdentification[0] PDFAIdentification part=-3 partPrefix="pdfaid" conformancePrefix="pdfaid"
+ Properties[0](http://www.aiim.org/pdfa/ns/id/ - pdfaid:part) XMPProperty +isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="integer"
+ Properties[1](http://www.aiim.org/pdfa/ns/id/ - pdfaid:conformance) XMPProperty +isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage -isValueTypeCorrect predefinedType="text"
+== Sprachen
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification +isSerializationValid actualEncoding="UTF-8"
+ Properties[0](http://purl.org/dc/elements/1.1/ - dc:title) XMPProperty +isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="lang alt"
+== Sprachen ohne Angabe
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification +isSerializationValid actualEncoding="UTF-8"
+ Properties[0](http://purl.org/dc/elements/1.1/ - dc:title) XMPProperty +isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage -isValueTypeCorrect predefinedType="lang alt"
+== alter Namensraum von Dublin Core
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification +isSerializationValid actualEncoding="UTF-8"
+ Properties[0](http://purl.org/dc/elements/1.1/ - d:format) XMPProperty +isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="mimetype"
+== unbekannte Eigenschaft
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification +isSerializationValid actualEncoding="UTF-8"
+ Properties[0](http://ns.adobe.com/xap/1.0/ - xmp:Farbe) XMPProperty -isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage
+ Properties[1](http://fremd/ - q:x) XMPProperty -isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage
+== nach Namensräumen geordnet
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification +isSerializationValid actualEncoding="UTF-8"
+ Properties[0](http://ns.adobe.com/xap/1.0/ - xmp:Label) XMPProperty +isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="text"
+ Properties[1](http://ns.adobe.com/xap/1.0/ - xmp:Rating) XMPProperty +isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="real"
+ Properties[2](http://fremd/ - q:x) XMPProperty -isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage
+== Struktur
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification +isSerializationValid actualEncoding="UTF-8"
+ Properties[0](http://ns.adobe.com/xap/1.0/t/pg/ - tpg:MaxPageSize) XMPProperty +isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="dimensions"
+== Struktur mit falschem Feld
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification +isSerializationValid actualEncoding="UTF-8"
+ Properties[0](http://ns.adobe.com/xap/1.0/t/pg/ - tpg:MaxPageSize) XMPProperty +isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage -isValueTypeCorrect predefinedType="dimensions"
+== Wert in resource
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification +isSerializationValid actualEncoding="UTF-8"
+ Properties[0](http://ns.adobe.com/xap/1.0/ - xmp:BaseURL) XMPProperty +isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="url"
+== Wert in value
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification +isSerializationValid actualEncoding="UTF-8"
+ Properties[0](http://ns.adobe.com/xap/1.0/ - xmp:Rating) XMPProperty +isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="real"
+== Wert in resource und value
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification -isSerializationValid
+== Wert als Struktur mit value
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification +isSerializationValid actualEncoding="UTF-8"
+ Properties[0](http://ns.adobe.com/xap/1.0/ - xmp:Rating) XMPProperty +isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="real"
+== Wert mit Angaben
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification +isSerializationValid actualEncoding="UTF-8"
+ Properties[0](http://ns.adobe.com/xap/1.0/ - xmp:Rating) XMPProperty +isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="real"
+== Wert mit Datentyp
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification +isSerializationValid actualEncoding="UTF-8"
+ Properties[0](http://ns.adobe.com/xap/1.0/ - xmp:Label) XMPProperty +isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="text"
+== Wert mit Kommentar
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification +isSerializationValid actualEncoding="UTF-8"
+ Properties[0](http://ns.adobe.com/xap/1.0/ - xmp:Label) XMPProperty +isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="text"
+== Knoten mit eigenem Namen
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification +isSerializationValid actualEncoding="UTF-8"
+ Properties[0](http://fremd/ - q:s) XMPProperty -isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage
+== nodeID
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification +isSerializationValid actualEncoding="UTF-8"
+ Properties[0](http://ns.adobe.com/xap/1.0/ - xmp:Label) XMPProperty +isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="text"
+== Rest eines alten Programms
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification +isSerializationValid actualEncoding="UTF-8"
+ Properties[0](http://ns.adobe.com/xap/1.0/ - xmp:Label) XMPProperty +isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="text"
+== breites Leerzeichen dazwischen
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification +isSerializationValid actualEncoding="UTF-8"
+ Properties[0](http://ns.adobe.com/xap/1.0/ - xmp:Label) XMPProperty +isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="text"
+== Text dazwischen
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification -isSerializationValid
+== geschütztes Leerzeichen dazwischen
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification -isSerializationValid
+== CDATA
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification -isSerializationValid
+== Anweisung im RDF
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification -isSerializationValid
+== etwas anderes als Beschreibungen
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification -isSerializationValid
+== Beschreibung in der Beschreibung
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification -isSerializationValid
+== zwei verschiedene Dokumente
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification -isSerializationValid
+== dasselbe Dokument, einmal ohne Namen
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification +isSerializationValid actualEncoding="UTF-8"
+== aboutEach
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification -isSerializationValid
+== about und ID
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification -isSerializationValid
+== rdf:about als Eigenschaft
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification -isSerializationValid
+== Eigenschaft zweimal
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification -isSerializationValid
+== Attribut ohne Namensraum
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification -isSerializationValid
+== Element ohne Namensraum
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification -isSerializationValid
+== Attribut und Inhalt
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification -isSerializationValid
+== zwei Knoten
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification -isSerializationValid
+== resource und nodeID
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification -isSerializationValid
+== unbekanntes parseType
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification -isSerializationValid
+== value außerhalb einer Struktur
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification -isSerializationValid
+== Eintrag außerhalb einer Liste
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification -isSerializationValid
+== Sprache zweimal
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification -isSerializationValid
+== bekannte Eigenschaft anders erklärt
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification +isSerializationValid actualEncoding="UTF-8"
+ Properties[0](http://purl.org/dc/elements/1.1/ - dc:format) XMPProperty +isPredefinedInXMP2005 +isDefinedInMainPackage +isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="Integer"
+ ExtensionSchemasContainers[0] ExtensionSchemasContainer prefix="pdfaExtension" +isValidBag
+  ExtensionSchemaDefinitions[0] ExtensionSchemaDefinition +isSchemaValidText +isNamespaceURIValidURI namespaceURIPrefix="pdfaSchema" +isPrefixValidText +isPropertyValidSeq propertyPrefix="pdfaSchema" +isValueTypeValidSeq -containsUndefinedFields undefinedFields=""
+   ExtensionSchemaProperties[0] ExtensionSchemaProperty +isNameValidText namePrefix="pdfaProperty" +isValueTypeValidText +isValueTypeDefined valueTypePrefix="pdfaProperty" +isCategoryValidText +isDescriptionValidText -containsUndefinedFields undefinedFields=""
+== Schemata leer
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification +isSerializationValid actualEncoding="UTF-8"
+ ExtensionSchemasContainers[0] ExtensionSchemasContainer prefix="pdfaExtension" -isValidBag
+== Schemata als Seq
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification +isSerializationValid actualEncoding="UTF-8"
+ ExtensionSchemasContainers[0] ExtensionSchemasContainer prefix="pdfaExtension" -isValidBag
+  ExtensionSchemaDefinitions[0] ExtensionSchemaDefinition +isSchemaValidText +isNamespaceURIValidURI +isPrefixValidText +isPropertyValidSeq +isValueTypeValidSeq -containsUndefinedFields undefinedFields=""
+== Schema ohne Namensraum
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification +isSerializationValid actualEncoding="UTF-8"
+ ExtensionSchemasContainers[0] ExtensionSchemasContainer prefix="pdfaExtension" +isValidBag
+  ExtensionSchemaDefinitions[0] ExtensionSchemaDefinition +isSchemaValidText +isNamespaceURIValidURI +isPrefixValidText prefixPrefix="pdfaSchema" +isPropertyValidSeq +isValueTypeValidSeq +containsUndefinedFields undefinedFields="x(http://fremd/)"

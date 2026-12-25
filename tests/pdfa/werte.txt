@@ -1,0 +1,30 @@
+Text: "" " " "x" "a\nb" "0" "-1" "+1" " 1" "01" "--1" "99999999999999999999" "1.5" "+1.5" ".5" "5." "." "1e5" "1,5" "True" "False" "true" " True" "2020" "-2020" "2020-01" "2020-1-1" "2020-13-41" "2020-01-01T10" "2020-01-01T10Z" "2020-01-01T10:20" "2020-01-01T10:20:30" "2020-01-01T10:20:30.5Z" "2020-01-01T10:20:30+01:00" "2020-01-01T10:20:30+01" "2020-01-01T10:20:30." "2020-01-01 10:20" "2020-01-01Z" "2020-" "T10:20" "10:20" "a/b" "a/b/c" "a/" "text/xml; charset=x" "a.b+c/d_e-f" "ä/b" "51,30.5N" "51,30,15N" "51,30" "51.5N" "999,99W" "1234,30N" "51,30.5n" "1/2" "http://a b"
+integer: "0" "-1" "+1" "01" "99999999999999999999" "2020" "-2020"
+REAL: "0" "-1" "+1" "01" "99999999999999999999" "1.5" "+1.5" ".5" "5." "2020" "-2020"
+boolean: "True" "False"
+date: "" "0" "-1" "01" "99999999999999999999" "2020" "-2020" "2020-01" "2020-1-1" "2020-13-41" "2020-01-01T10" "2020-01-01T10Z" "2020-01-01T10:20" "2020-01-01T10:20:30" "2020-01-01T10:20:30.5Z" "2020-01-01T10:20:30+01:00" "2020-01-01T10:20:30+01"
+MIMEType: "a/b" "a.b+c/d_e-f" "1/2"
+GPSCoordinate: "51,30.5N" "51,30,15N"
+
+integer: 7
+dimensions: Struktur[] Struktur[w=1.5]
+Dimensions: Struktur[] Struktur[w=1.5]
+marker: Struktur[]
+oecf/sfr: Struktur[]
+bag: Bag[] Bag[x] Bag[7] Bag[7,x]
+bag integer: Bag[] Bag[7]
+seq: Seq[] Seq[x] Seq[7]
+seq  integer:
+alt integer: Alt[] Alt[7]
+lang alt: Alt[] Alt[de:x] Alt[7,de:x]
+bag bag integer: Bag[] Bag[Bag[7]]
+bag seq integer: Bag[] Bag[Seq[7]]
+bag dimensions: Bag[] Bag[Struktur[]]
+bag lang alt: Bag[]
+closed Choice of integer: 7
+open choice of bag integer: Bag[] Bag[7]
+Choice: x 7
+bag choice of integer: Bag[] Bag[7]
+ integer : 7
+unbekannt:
+bag unbekannt:

@@ -1,0 +1,102 @@
+== Beispiel
+XMPPackage[0] MainXMPPackage -containsPDFAIdentification +isSerializationValid actualEncoding="UTF-8"
+ Properties[0](http://beispiel/ - b:Zahl) XMPProperty -isPredefinedInXMP2005 +isDefinedInMainPackage +isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="Integer"
+ Properties[1](http://beispiel/ - b:Rand) XMPProperty -isPredefinedInXMP2005 +isDefinedInMainPackage +isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="Mass"
+ Properties[2](http://purl.org/dc/elements/1.1/ - dc:format) XMPProperty +isPredefinedInXMP2005 -isDefinedInMainPackage -isDefinedInCurrentPackage +isValueTypeCorrect predefinedType="mimetype"
+ ExtensionSchemasContainers[0] ExtensionSchemasContainer prefix="pdfaExtension" +isValidBag
+  ExtensionSchemaDefinitions[0] ExtensionSchemaDefinition +isSchemaValidText schemaPrefix="pdfaSchema" +isNamespaceURIValidURI namespaceURIPrefix="pdfaSchema" +isPrefixValidText prefixPrefix="pdfaSchema" +isPropertyValidSeq propertyPrefix="pdfaSchema" +isValueTypeValidSeq valueTypePrefix="pdfaSchema" -containsUndefinedFields undefinedFields=""
+   ExtensionSchemaProperties[0] ExtensionSchemaProperty +isNameValidText namePrefix="pdfaProperty" +isValueTypeValidText +isValueTypeDefined valueTypePrefix="pdfaProperty" +isCategoryValidText category="external" categoryPrefix="pdfaProperty" +isDescriptionValidText descriptionPrefix="pdfaProperty" -containsUndefinedFields undefinedFields=""
+   ExtensionSchemaProperties[1] ExtensionSchemaProperty +isNameValidText namePrefix="pdfaProperty" +isValueTypeValidText +isValueTypeDefined valueTypePrefix="pdfaProperty" +isCategoryValidText category="internal" categoryPrefix="pdfaProperty" +isDescriptionValidText descriptionPrefix="pdfaProperty" -containsUndefinedFields undefinedFields=""
+   ExtensionSchemaValueTypes[0] ExtensionSchemaValueType +isTypeValidText typePrefix="pdfaType" +isNamespaceURIValidURI namespaceURIPrefix="pdfaType" +isPrefixValidText prefixPrefix="pdfaType" +isDescriptionValidText descriptionPrefix="pdfaType" +isFieldValidSeq fieldPrefix="pdfaType" -containsUndefinedFields undefinedFields=""
+    ExtensionSchemaFields[0] ExtensionSchemaField +isNameValidText namePrefix="pdfaField" +isValueTypeValidText +isValueTypeDefined valueTypePrefix="pdfaField" +isDescriptionValidText descriptionPrefix="pdfaField" -containsUndefinedFields undefinedFields=""
+    ExtensionSchemaFields[1] ExtensionSchemaField +isNameValidText namePrefix="pdfaField" +isValueTypeValidText +isValueTypeDefined valueTypePrefix="pdfaField" +isDescriptionValidText descriptionPrefix="pdfaField" -containsUndefinedFields undefinedFields=""
+== Schemata als Alt
+ExtensionSchemasContainers[0]: isValidBag=true -> false
+== anderes Präfix
+ExtensionSchemaFields[0]: namePrefix="pdfaField" -> "f", valueTypePrefix="pdfaField" -> "f", descriptionPrefix="pdfaField" -> "f"
+ExtensionSchemaFields[1]: namePrefix="pdfaField" -> "f", valueTypePrefix="pdfaField" -> "f", descriptionPrefix="pdfaField" -> "f"
+== Schema mit fremdem Feld
+ExtensionSchemaDefinitions[0]: containsUndefinedFields=false -> true, undefinedFields="" -> "foo(http://www.aiim.org/pdfa/ns/schema#),bar(http://fremd/)"
+== Schema mit Liste statt Text
+ExtensionSchemaDefinitions[0]: isSchemaValidText=true -> false
+== Schema ohne Präfix
+ExtensionSchemaDefinitions[0]: prefixPrefix="pdfaSchema" -> null
+== Schema für einen anderen Namensraum
+Properties[0](http://beispiel/ - b:Zahl): isDefinedInMainPackage=true -> false, isDefinedInCurrentPackage=true -> false, isValueTypeCorrect=true -> null, predefinedType="Integer" -> null
+Properties[1](http://beispiel/ - b:Rand): isDefinedInMainPackage=true -> false, isDefinedInCurrentPackage=true -> false, isValueTypeCorrect=true -> null, predefinedType="Mass" -> null
+== Schema mit Leerraum am Namensraum
+Properties[0](http://beispiel/ - b:Zahl): isDefinedInMainPackage=true -> false, isDefinedInCurrentPackage=true -> false, isValueTypeCorrect=true -> null, predefinedType="Integer" -> null
+Properties[1](http://beispiel/ - b:Rand): isDefinedInMainPackage=true -> false, isDefinedInCurrentPackage=true -> false, isValueTypeCorrect=true -> null, predefinedType="Mass" -> null
+== Listen als Bag
+ExtensionSchemaDefinitions[0]: isPropertyValidSeq=true -> false, isValueTypeValidSeq=true -> false
+ExtensionSchemaValueTypes[0]: isFieldValidSeq=true -> false
+== Name als Liste
+Properties[0](http://beispiel/ - b:Zahl): isDefinedInMainPackage=true -> false, isDefinedInCurrentPackage=true -> false, isValueTypeCorrect=true -> null, predefinedType="Integer" -> null
+ExtensionSchemaProperties[0]: isNameValidText=true -> false
+== Name fehlt
+Properties[0](http://beispiel/ - b:Zahl): isDefinedInMainPackage=true -> false, isDefinedInCurrentPackage=true -> false, isValueTypeCorrect=true -> null, predefinedType="Integer" -> null
+ExtensionSchemaProperties[0]: namePrefix="pdfaProperty" -> null
+== Typ fehlt
+Properties[0](http://beispiel/ - b:Zahl): isDefinedInMainPackage=true -> false, isDefinedInCurrentPackage=true -> false, isValueTypeCorrect=true -> null, predefinedType="Integer" -> null
+ExtensionSchemaProperties[0]: valueTypePrefix="pdfaProperty" -> null
+== Typ unbekannt
+Properties[0](http://beispiel/ - b:Zahl): isDefinedInMainPackage=true -> false, isDefinedInCurrentPackage=true -> false, isValueTypeCorrect=true -> null, predefinedType="Integer" -> null
+ExtensionSchemaProperties[0]: isValueTypeDefined=true -> false
+== Typ klein geschrieben
+Properties[1](http://beispiel/ - b:Rand): predefinedType="Mass" -> "mass"
+== Typ mit Auswahl
+Properties[1](http://beispiel/ - b:Rand): predefinedType="Mass" -> "closed Choice of Mass"
+== Typ als Liste
+Properties[1](http://beispiel/ - b:Rand): isValueTypeCorrect=true -> false, predefinedType="Mass" -> "bag Mass"
+== Kategorie falsch geschrieben
+ExtensionSchemaProperties[0]: category="external" -> "External"
+== Kategorie mit Leerzeichen
+ExtensionSchemaProperties[0]: category="external" -> " external"
+== Kategorie als Liste
+ExtensionSchemaProperties[0]: isCategoryValidText=true -> false, category="external" -> ""
+== Kategorie fehlt
+ExtensionSchemaProperties[0]: category="external" -> null, categoryPrefix="pdfaProperty" -> null
+== Beschreibung als Liste
+ExtensionSchemaProperties[0]: isDescriptionValidText=true -> false
+== Eigenschaft mit fremdem Feld
+ExtensionSchemaProperties[0]: containsUndefinedFields=false -> true, undefinedFields="" -> "foo(http://fremd/)"
+== Eigener Typ mit anderem Namensraum
+Properties[1](http://beispiel/ - b:Rand): isValueTypeCorrect=true -> false
+== Eigener Typ ohne Namensraum
+Properties[1](http://beispiel/ - b:Rand): isDefinedInMainPackage=true -> false, isDefinedInCurrentPackage=true -> false, isValueTypeCorrect=true -> null, predefinedType="Mass" -> null
+ExtensionSchemaProperties[1]: isValueTypeDefined=true -> false
+ExtensionSchemaValueTypes[0]: namespaceURIPrefix="pdfaType" -> null
+== Eigener Typ ohne Namen
+Properties[1](http://beispiel/ - b:Rand): isDefinedInMainPackage=true -> false, isDefinedInCurrentPackage=true -> false, isValueTypeCorrect=true -> null, predefinedType="Mass" -> null
+ExtensionSchemaProperties[1]: isValueTypeDefined=true -> false
+ExtensionSchemaValueTypes[0]: typePrefix="pdfaType" -> null
+== Eigener Typ mit bekanntem Namen
+Properties[1](http://beispiel/ - b:Rand): isValueTypeCorrect=true -> false, predefinedType="Mass" -> "Text"
+== Eigener Typ mit Liste statt Text
+ExtensionSchemaValueTypes[0]: isDescriptionValidText=true -> false
+== Eigener Typ mit fremdem Feld
+ExtensionSchemaValueTypes[0]: containsUndefinedFields=false -> true, undefinedFields="" -> "foo(http://www.aiim.org/pdfa/ns/type#)"
+== Eigener Typ ohne Felder
+Properties[1](http://beispiel/ - b:Rand): isValueTypeCorrect=true -> false
+ExtensionSchemaValueTypes[0]: fieldPrefix="pdfaType" -> null, containsUndefinedFields=false -> true, undefinedFields="" -> "foo(http://www.aiim.org/pdfa/ns/type#)"
+- ExtensionSchemaFields[0]
+- ExtensionSchemaFields[1]
+== Feld mit falschem Typ
+Properties[1](http://beispiel/ - b:Rand): isValueTypeCorrect=true -> false
+== Feld mit unbekanntem Typ
+Properties[1](http://beispiel/ - b:Rand): isValueTypeCorrect=true -> false
+ExtensionSchemaFields[1]: isValueTypeDefined=true -> false
+== Feld mit dem Typ, zu dem es gehört
+Properties[1](http://beispiel/ - b:Rand): isValueTypeCorrect=true -> false
+== Feld ohne Namen
+Properties[1](http://beispiel/ - b:Rand): isValueTypeCorrect=true -> false
+ExtensionSchemaFields[1]: namePrefix="pdfaField" -> null
+== Feld mit Liste statt Text
+ExtensionSchemaFields[1]: isDescriptionValidText=true -> false
+== Wert falsch
+Properties[0](http://beispiel/ - b:Zahl): isValueTypeCorrect=true -> false
+== Wert mit unbekanntem Feld
+Properties[1](http://beispiel/ - b:Rand): isValueTypeCorrect=true -> false
+== Wert ohne Felder
+== Wert als Text
+Properties[1](http://beispiel/ - b:Rand): isValueTypeCorrect=true -> false

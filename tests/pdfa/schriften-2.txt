@@ -1,0 +1,803 @@
+root CosDocument nrIndirects=200 headerOffset=0 header="%PDF-1.7" headerByte1=226 headerByte2=227 headerByte3=207 headerByte4=211 lastID="\0\0" postEOFDataSize=0 -NeedsRendering
+ xref[0] CosXRef +xrefEOLMarkersComplyPDFA
+ trailer[0] CosTrailer -isEncrypted
+ document[0] PDDocument -containsAA -containsMetadata -containsStructTreeRoot -containsAlternatePresentations
+  pages[0](4 0 obj PDPage) aus y09-cid-als-type1c PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](5 0 obj PDContentStream)
+    operators[2]
+     font[0](AAAAAA+Sonde) PDType0Font cmapName="Identity-H" CMapOrdering="Identity" CMapRegistry="Adobe" CMapSupplement=0 CIDFontOrdering="Identity" CIDFontRegistry="Adobe" CIDFontSupplement=0 Type="Font" Subtype="Type0" fontName="AAAAAA+Sonde" fontFileSubtype="Type1C" renderingMode=0 -containsFontFile
+      DescendantFonts[0](AAAAAA+Sonde) PDCIDFont -containsCIDSet -cidSetListsAllGlyphs Type="Font" Subtype="CIDFontType0" fontName="AAAAAA+Sonde" fontFileSubtype="Type1C" renderingMode=0 -containsFontFile
+       BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+      Encoding[0] PDCMap CMapName="Identity-H" -containsEmbeddedFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+     usedGlyphs[0] Glyph renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[2] Glyph renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[3] Glyph renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[4] Glyph renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[5] Glyph renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[6] Glyph renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[7] Glyph renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[8] Glyph renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[9] Glyph renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[10] Glyph renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[11] Glyph renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[12] Glyph renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[13] Glyph renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[14] Glyph renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+  pages[1](13 0 obj PDPage) aus j02-standard-mit-luecke PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](14 0 obj PDContentStream)
+    operators[2]
+     font[0](AAAAAA+Sonde) PDType1Font CharSet="/A/B/C/space/adieresis/a.b-c_d/A#42" +charSetListsAllGlyphs -isStandard FirstChar=0 LastChar=255 Widths_size=256 Type="Font" Subtype="Type1" fontName="AAAAAA+Sonde" renderingMode=0 +containsFontFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+     usedGlyphs[0] Glyph widthFromDictionary=1001 widthFromFontProgram=100 -isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph widthFromDictionary=1128 widthFromFontProgram=100 -isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[2] Glyph widthFromDictionary=1160 widthFromFontProgram=100 -isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[3] Glyph widthFromDictionary=1255 widthFromFontProgram=100 -isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[4] Glyph widthFromDictionary=1167 widthFromFontProgram=0 -isGlyphPresent toUnicode="§" renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+  pages[2](21 0 obj PDPage) aus a04-symbol-expert PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](22 0 obj PDContentStream)
+    operators[2]
+     font[0](AAAAAA+Sonde) PDTrueTypeFont +isSymbolic Encoding="MacExpertEncoding" -containsDifferences +differencesAreUnicodeCompliant -isStandard FirstChar=0 LastChar=255 Widths_size=256 Type="Font" Subtype="TrueType" fontName="AAAAAA+Sonde" renderingMode=0 +containsFontFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+      fontFile[0] TrueTypeFontProgram +isSymbolic -cmap30Present nrCmaps=2
+     usedGlyphs[0] Glyph name=" " widthFromDictionary=1000 widthFromFontProgram=100 +isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph name=" " widthFromDictionary=1001 widthFromFontProgram=100 -isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[2] Glyph name=" " widthFromDictionary=1007 widthFromFontProgram=150 +isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[3] Glyph name=" " widthFromDictionary=1031 widthFromFontProgram=100 -isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[4] Glyph name=" " widthFromDictionary=1032 widthFromFontProgram=110 +isGlyphPresent toUnicode=" " renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[5] Glyph name=" " widthFromDictionary=1039 widthFromFontProgram=100 -isGlyphPresent toUnicode="\u{f7b4}" renderingMode=0 +unicodePUA -actualTextPresent
+     usedGlyphs[6] Glyph name=" " widthFromDictionary=1065 widthFromFontProgram=130 +isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[7] Glyph name=" " widthFromDictionary=1066 widthFromFontProgram=120 +isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[8] Glyph name=" " widthFromDictionary=1067 widthFromFontProgram=210 +isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[9] Glyph name=" " widthFromDictionary=1096 widthFromFontProgram=100 -isGlyphPresent toUnicode="\u{f760}" renderingMode=0 +unicodePUA -actualTextPresent
+     usedGlyphs[10] Glyph name=" " widthFromDictionary=1127 widthFromFontProgram=100 -isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[11] Glyph name=" " widthFromDictionary=1128 widthFromFontProgram=100 -isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[12] Glyph name=" " widthFromDictionary=1129 widthFromFontProgram=100 -isGlyphPresent toUnicode="\u{f6e9}" renderingMode=0 +unicodePUA -actualTextPresent
+     usedGlyphs[13] Glyph name=" " widthFromDictionary=1138 widthFromFontProgram=160 +isGlyphPresent toUnicode="\u{f7e4}" renderingMode=0 +unicodePUA -actualTextPresent
+     usedGlyphs[14] Glyph name=" " widthFromDictionary=1149 widthFromFontProgram=100 -isGlyphPresent toUnicode="\u{f7ef}" renderingMode=0 +unicodePUA -actualTextPresent
+     usedGlyphs[15] Glyph name=" " widthFromDictionary=1160 widthFromFontProgram=100 -isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[16] Glyph name=" " widthFromDictionary=1164 widthFromFontProgram=100 -isGlyphPresent toUnicode="₆" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[17] Glyph name=" " widthFromDictionary=1165 widthFromFontProgram=140 +isGlyphPresent toUnicode="₈" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[18] Glyph name=" " widthFromDictionary=1173 widthFromFontProgram=180 +isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[19] Glyph name=" " widthFromDictionary=1183 widthFromFontProgram=100 -isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[20] Glyph name=" " widthFromDictionary=1198 widthFromFontProgram=200 +isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[21] Glyph name=" " widthFromDictionary=1202 widthFromFontProgram=100 -isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[22] Glyph name=" " widthFromDictionary=1219 widthFromFontProgram=250 +isGlyphPresent toUnicode="²" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[23] Glyph name=" " widthFromDictionary=1222 widthFromFontProgram=190 +isGlyphPresent toUnicode="⁵" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[24] Glyph name=" " widthFromDictionary=1228 widthFromFontProgram=100 -isGlyphPresent toUnicode="\u{f6ec}" renderingMode=0 +unicodePUA -actualTextPresent
+     usedGlyphs[25] Glyph name=" " widthFromDictionary=1255 widthFromFontProgram=100 -isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+  pages[3](29 0 obj PDPage) aus d07-sbw PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](30 0 obj PDContentStream)
+    operators[2]
+     font[0](AAAAAA+Sonde) PDType1Font CharSet="/A/B/C/space/adieresis/a.b-c_d/A#42" +charSetListsAllGlyphs -isStandard FirstChar=0 LastChar=255 Widths_size=256 Type="Font" Subtype="Type1" fontName="AAAAAA+Sonde" renderingMode=0 +containsFontFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+     usedGlyphs[0] Glyph widthFromDictionary=1032 widthFromFontProgram=100 -isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph widthFromDictionary=1065 widthFromFontProgram=120 +isGlyphPresent toUnicode="B" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[2] Glyph widthFromDictionary=1066 widthFromFontProgram=150 +isGlyphPresent toUnicode="ä" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[3] Glyph widthFromDictionary=1067 widthFromFontProgram=170 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[4] Glyph widthFromDictionary=1068 widthFromFontProgram=160 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[5] Glyph widthFromDictionary=1090 widthFromFontProgram=100 -isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[6] Glyph widthFromDictionary=1097 widthFromFontProgram=100 -isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[7] Glyph widthFromDictionary=1228 widthFromFontProgram=100 -isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+  pages[4](37 0 obj PDPage) aus i31-cffname-null PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](38 0 obj PDContentStream)
+    operators[2]
+     font[0](AAAAAA+Sonde) PDType0Font cmapName="Identity-H" CMapOrdering="Identity" CMapRegistry="Adobe" CMapSupplement=0 CIDFontOrdering="Identity" CIDFontRegistry="Adobe" CIDFontSupplement=0 Type="Font" Subtype="Type0" fontName="AAAAAA+Sonde" fontFileSubtype="CIDFontType0C" renderingMode=0 +containsFontFile
+      DescendantFonts[0](AAAAAA+Sonde) PDCIDFont +containsCIDSet +cidSetListsAllGlyphs Type="Font" Subtype="CIDFontType0" fontName="AAAAAA+Sonde" fontFileSubtype="CIDFontType0C" renderingMode=0 +containsFontFile
+       BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+      Encoding[0] PDCMap CMapName="Identity-H" -containsEmbeddedFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+     usedGlyphs[0] Glyph widthFromDictionary=1000 widthFromFontProgram=100 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph widthFromDictionary=1000 widthFromFontProgram=110 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[2] Glyph widthFromDictionary=1000 widthFromFontProgram=120 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[3] Glyph widthFromDictionary=1000 widthFromFontProgram=130 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[4] Glyph widthFromDictionary=1000 widthFromFontProgram=140 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[5] Glyph widthFromDictionary=1000 widthFromFontProgram=150 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[6] Glyph widthFromDictionary=1000 widthFromFontProgram=160 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[7] Glyph widthFromDictionary=1000 widthFromFontProgram=170 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[8] Glyph widthFromDictionary=1000 widthFromFontProgram=180 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[9] Glyph name=".notdef" widthFromDictionary=1000 widthFromFontProgram=1000 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[10] Glyph name=".notdef" widthFromDictionary=1000 widthFromFontProgram=1000 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[11] Glyph name=".notdef" widthFromDictionary=1000 widthFromFontProgram=1000 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[12] Glyph name=".notdef" widthFromDictionary=1000 widthFromFontProgram=1000 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[13] Glyph name=".notdef" widthFromDictionary=1000 widthFromFontProgram=1000 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[14] Glyph name=".notdef" widthFromDictionary=1000 widthFromFontProgram=1000 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+  pages[5](49 0 obj PDPage) aus japan+leer PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](50 0 obj PDContentStream)
+    operators[2]
+     font[0](AAAAAA+Sonde) PDType0Font cmapName="90ms-RKSJ-H" CMapOrdering="Japan1" CMapRegistry="Adobe" CMapSupplement=2 CIDFontSupplement=0 Type="Font" Subtype="Type0" fontName="AAAAAA+Sonde" renderingMode=0 +containsFontFile
+      DescendantFonts[0](AAAAAA+Sonde) PDCIDFont CIDToGIDMap="Identity" -containsCIDSet +cidSetListsAllGlyphs Type="Font" Subtype="CIDFontType2" fontName="AAAAAA+Sonde" renderingMode=0 +containsFontFile
+       BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+      Encoding[0] PDCMap CMapName="90ms-RKSJ-H" -containsEmbeddedFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+     usedGlyphs[0] Glyph name=".notdef" widthFromDictionary=555 widthFromFontProgram=100 +isGlyphPresent toUnicode="\u{2002}" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph name=".notdef" widthFromDictionary=555 widthFromFontProgram=100 -isGlyphPresent toUnicode="\"" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[2] Glyph name=".notdef" widthFromDictionary=555 widthFromFontProgram=100 -isGlyphPresent toUnicode="\u{2002}" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[3] Glyph name=".notdef" widthFromDictionary=555 widthFromFontProgram=100 -isGlyphPresent toUnicode="M" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[4] Glyph name=".notdef" widthFromDictionary=555 widthFromFontProgram=100 -isGlyphPresent toUnicode="亜" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[5] Glyph name=".notdef" widthFromDictionary=555 widthFromFontProgram=100 -isGlyphPresent toUnicode="ｰ" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[6] Glyph name=".notdef" widthFromDictionary=555 widthFromFontProgram=100 -isGlyphPresent toUnicode="｡" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[7] Glyph name=".notdef" widthFromDictionary=555 widthFromFontProgram=100 -isGlyphPresent toUnicode="N" renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+  pages[6](58 0 obj PDPage) aus g15-cid-ohne-type PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](59 0 obj PDContentStream)
+    operators[2]
+     font[0](AAAAAA+Sonde) PDType0Font cmapName="Identity-H" CMapOrdering="Identity" CMapRegistry="Adobe" CMapSupplement=0 CIDFontOrdering="Identity" CIDFontRegistry="Adobe" CIDFontSupplement=0 Type="" Subtype="Type0" fontName="AAAAAA+Sonde" renderingMode=0 +containsFontFile
+      DescendantFonts[0](AAAAAA+Sonde) PDCIDFont CIDToGIDMap="Identity" -containsCIDSet +cidSetListsAllGlyphs Type="" Subtype="CIDFontType2" fontName="AAAAAA+Sonde" renderingMode=0 +containsFontFile
+       BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+      Encoding[0] PDCMap CMapName="Identity-H" -containsEmbeddedFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+     usedGlyphs[0] Glyph name=".notdef" widthFromDictionary=1000 widthFromFontProgram=100 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph widthFromDictionary=1000 widthFromFontProgram=110 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[2] Glyph widthFromDictionary=1000 widthFromFontProgram=120 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[3] Glyph widthFromDictionary=1000 widthFromFontProgram=130 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[4] Glyph widthFromDictionary=1000 widthFromFontProgram=140 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[5] Glyph widthFromDictionary=1000 widthFromFontProgram=150 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[6] Glyph widthFromDictionary=1000 widthFromFontProgram=160 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[7] Glyph widthFromDictionary=1000 widthFromFontProgram=170 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[8] Glyph widthFromDictionary=1000 widthFromFontProgram=180 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[9] Glyph name=".notdef" widthFromDictionary=1000 widthFromFontProgram=100 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[10] Glyph name=".notdef" widthFromDictionary=1000 widthFromFontProgram=100 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[11] Glyph name=".notdef" widthFromDictionary=1000 widthFromFontProgram=100 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[12] Glyph name=".notdef" widthFromDictionary=1000 widthFromFontProgram=100 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[13] Glyph name=".notdef" widthFromDictionary=1000 widthFromFontProgram=100 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[14] Glyph name=".notdef" widthFromDictionary=1000 widthFromFontProgram=100 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+  pages[7](67 0 obj PDPage) aus i37-otf-cff-typ2 PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](68 0 obj PDContentStream)
+    operators[2]
+     font[0](AAAAAA+Sonde) PDType0Font cmapName="Identity-H" CMapOrdering="Identity" CMapRegistry="Adobe" CMapSupplement=0 CIDFontOrdering="Identity" CIDFontRegistry="Adobe" CIDFontSupplement=0 Type="Font" Subtype="Type0" fontName="AAAAAA+Sonde" fontFileSubtype="OpenType" renderingMode=0 +containsFontFile
+      DescendantFonts[0](AAAAAA+Sonde) PDCIDFont CIDToGIDMap="Identity" +containsCIDSet +cidSetListsAllGlyphs Type="Font" Subtype="CIDFontType2" fontName="AAAAAA+Sonde" fontFileSubtype="OpenType" renderingMode=0 +containsFontFile
+       BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+      Encoding[0] PDCMap CMapName="Identity-H" -containsEmbeddedFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+     usedGlyphs[0] Glyph name=".notdef" widthFromDictionary=1000 widthFromFontProgram=900 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph widthFromDictionary=1000 widthFromFontProgram=901 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[2] Glyph widthFromDictionary=1000 widthFromFontProgram=902 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[3] Glyph widthFromDictionary=1000 widthFromFontProgram=903 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[4] Glyph widthFromDictionary=1000 widthFromFontProgram=904 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[5] Glyph widthFromDictionary=1000 widthFromFontProgram=905 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[6] Glyph widthFromDictionary=1000 widthFromFontProgram=906 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[7] Glyph widthFromDictionary=1000 widthFromFontProgram=907 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[8] Glyph widthFromDictionary=1000 widthFromFontProgram=908 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[9] Glyph name=".notdef" widthFromDictionary=1000 widthFromFontProgram=900 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[10] Glyph name=".notdef" widthFromDictionary=1000 widthFromFontProgram=900 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[11] Glyph name=".notdef" widthFromDictionary=1000 widthFromFontProgram=900 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[12] Glyph name=".notdef" widthFromDictionary=1000 widthFromFontProgram=900 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[13] Glyph name=".notdef" widthFromDictionary=1000 widthFromFontProgram=900 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[14] Glyph name=".notdef" widthFromDictionary=1000 widthFromFontProgram=900 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+  pages[8](79 0 obj PDPage) aus e15-name-nur-strom PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](80 0 obj PDContentStream)
+    operators[2]
+     font[0](AAAAAA+Sonde) PDType0Font cmapName="" CMapSupplement=0 CIDFontOrdering="Identity" CIDFontRegistry="Adobe" CIDFontSupplement=0 Type="Font" Subtype="Type0" fontName="AAAAAA+Sonde" renderingMode=0 +containsFontFile
+      DescendantFonts[0](AAAAAA+Sonde) PDCIDFont CIDToGIDMap="Identity" -containsCIDSet +cidSetListsAllGlyphs Type="Font" Subtype="CIDFontType2" fontName="AAAAAA+Sonde" renderingMode=0 +containsFontFile
+       BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+      Encoding[0] PDCMap CMapName="" +containsEmbeddedFile
+       embeddedFile[0] CMapFile WMode=0 dictWMode=0 maximalCID=65535
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+     usedGlyphs[0] Glyph name=".notdef" widthFromDictionary=555 widthFromFontProgram=100 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph widthFromDictionary=555 widthFromFontProgram=110 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[2] Glyph widthFromDictionary=555 widthFromFontProgram=120 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[3] Glyph widthFromDictionary=555 widthFromFontProgram=130 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[4] Glyph widthFromDictionary=555 widthFromFontProgram=140 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[5] Glyph widthFromDictionary=555 widthFromFontProgram=150 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[6] Glyph widthFromDictionary=555 widthFromFontProgram=160 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[7] Glyph widthFromDictionary=555 widthFromFontProgram=170 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[8] Glyph widthFromDictionary=555 widthFromFontProgram=180 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[9] Glyph name=".notdef" widthFromDictionary=555 widthFromFontProgram=100 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[10] Glyph name=".notdef" widthFromDictionary=555 widthFromFontProgram=100 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[11] Glyph name=".notdef" widthFromDictionary=555 widthFromFontProgram=100 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[12] Glyph name=".notdef" widthFromDictionary=555 widthFromFontProgram=100 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[13] Glyph name=".notdef" widthFromDictionary=555 widthFromFontProgram=100 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[14] Glyph name=".notdef" widthFromDictionary=555 widthFromFontProgram=100 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+  pages[9](90 0 obj PDPage) aus c21-als-fontfile PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](91 0 obj PDContentStream)
+    operators[2]
+     font[0](AAAAAA+Sonde) PDType1Font -charSetListsAllGlyphs -isStandard FirstChar=0 LastChar=255 Widths_size=256 Type="Font" Subtype="Type1" fontName="AAAAAA+Sonde" renderingMode=0 -containsFontFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+     usedGlyphs[0] Glyph name=".notdef" toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph name=".notdef" toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[2] Glyph name=".notdef" toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[3] Glyph name=".notdef" toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[4] Glyph name="space" toUnicode=" " renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[5] Glyph name="quotesingle" toUnicode="'" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[6] Glyph name="A" toUnicode="A" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[7] Glyph name="B" toUnicode="B" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[8] Glyph name="C" toUnicode="C" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[9] Glyph name="grave" toUnicode="`" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[10] Glyph name="bullet" toUnicode="•" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[11] Glyph name="Euro" toUnicode="€" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[12] Glyph name="bullet" toUnicode="•" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[13] Glyph name="Scaron" toUnicode="Š" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[14] Glyph name="bullet" toUnicode="•" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[15] Glyph name="space" toUnicode=" " renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[16] Glyph name="currency" toUnicode="¤" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[17] Glyph name="yen" toUnicode="¥" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[18] Glyph name="hyphen" toUnicode="-" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[19] Glyph name="periodcentered" toUnicode="·" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[20] Glyph name="AE" toUnicode="Æ" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[21] Glyph name="Ecircumflex" toUnicode="Ê" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[22] Glyph name="Ucircumflex" toUnicode="Û" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[23] Glyph name="Thorn" toUnicode="Þ" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[24] Glyph name="adieresis" toUnicode="ä" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[25] Glyph name="ydieresis" toUnicode="ÿ" renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+  pages[10](98 0 obj PDPage) aus e08-fontfile3-type1c-tt PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](99 0 obj PDContentStream)
+    operators[2]
+     font[0](AAAAAA+Sonde) PDTrueTypeFont -isSymbolic Encoding="WinAnsiEncoding" -containsDifferences -differencesAreUnicodeCompliant -isStandard FirstChar=0 LastChar=255 Widths_size=256 Type="Font" Subtype="TrueType" fontName="AAAAAA+Sonde" fontFileSubtype="Type1C" renderingMode=0 -containsFontFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+     usedGlyphs[0] Glyph name=".notdef" toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph name=".notdef" toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[2] Glyph name=".notdef" toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[3] Glyph name=".notdef" toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[4] Glyph name="space" toUnicode=" " renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[5] Glyph name="quotesingle" toUnicode="'" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[6] Glyph name="A" toUnicode="A" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[7] Glyph name="B" toUnicode="B" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[8] Glyph name="C" toUnicode="C" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[9] Glyph name="grave" toUnicode="`" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[10] Glyph name="bullet" toUnicode="•" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[11] Glyph name="Euro" toUnicode="€" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[12] Glyph name="bullet" toUnicode="•" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[13] Glyph name="Scaron" toUnicode="Š" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[14] Glyph name="bullet" toUnicode="•" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[15] Glyph name="space" toUnicode=" " renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[16] Glyph name="currency" toUnicode="¤" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[17] Glyph name="yen" toUnicode="¥" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[18] Glyph name="hyphen" toUnicode="-" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[19] Glyph name="periodcentered" toUnicode="·" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[20] Glyph name="AE" toUnicode="Æ" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[21] Glyph name="Ecircumflex" toUnicode="Ê" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[22] Glyph name="Ucircumflex" toUnicode="Û" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[23] Glyph name="Thorn" toUnicode="Þ" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[24] Glyph name="adieresis" toUnicode="ä" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[25] Glyph name="ydieresis" toUnicode="ÿ" renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+  pages[11](106 0 obj PDPage) aus c18-cidfonttype0c PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](107 0 obj PDContentStream)
+    operators[2]
+     font[0](AAAAAA+Sonde) PDType1Font -charSetListsAllGlyphs -isStandard FirstChar=0 LastChar=255 Widths_size=256 Type="Font" Subtype="Type1" fontName="AAAAAA+Sonde" fontFileSubtype="CIDFontType0C" renderingMode=0 -containsFontFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+     usedGlyphs[0] Glyph name=".notdef" toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph name=".notdef" toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[2] Glyph name=".notdef" toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[3] Glyph name=".notdef" toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[4] Glyph name="space" toUnicode=" " renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[5] Glyph name="quotesingle" toUnicode="'" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[6] Glyph name="A" toUnicode="A" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[7] Glyph name="B" toUnicode="B" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[8] Glyph name="C" toUnicode="C" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[9] Glyph name="grave" toUnicode="`" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[10] Glyph name="bullet" toUnicode="•" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[11] Glyph name="Euro" toUnicode="€" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[12] Glyph name="bullet" toUnicode="•" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[13] Glyph name="Scaron" toUnicode="Š" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[14] Glyph name="bullet" toUnicode="•" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[15] Glyph name="space" toUnicode=" " renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[16] Glyph name="currency" toUnicode="¤" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[17] Glyph name="yen" toUnicode="¥" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[18] Glyph name="hyphen" toUnicode="-" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[19] Glyph name="periodcentered" toUnicode="·" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[20] Glyph name="AE" toUnicode="Æ" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[21] Glyph name="Ecircumflex" toUnicode="Ê" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[22] Glyph name="Ucircumflex" toUnicode="Û" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[23] Glyph name="Thorn" toUnicode="Þ" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[24] Glyph name="adieresis" toUnicode="ä" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[25] Glyph name="ydieresis" toUnicode="ÿ" renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+  pages[12](114 0 obj PDPage) aus a10-feld PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](115 0 obj PDContentStream)
+    operators[2]
+     font[0](AAAAAA+Sonde) PDType1Font CharSet="/A/B/C/space/adieresis/a.b-c_d/A#42" +charSetListsAllGlyphs -isStandard FirstChar=0 LastChar=255 Widths_size=256 Type="Font" Subtype="Type1" fontName="AAAAAA+Sonde" renderingMode=0 +containsFontFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+     usedGlyphs[0] Glyph widthFromDictionary=1032 widthFromFontProgram=100 -isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph widthFromDictionary=1065 widthFromFontProgram=120 +isGlyphPresent toUnicode="B" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[2] Glyph widthFromDictionary=1066 widthFromFontProgram=150 +isGlyphPresent toUnicode="ä" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[3] Glyph widthFromDictionary=1067 widthFromFontProgram=100 -isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[4] Glyph widthFromDictionary=1068 widthFromFontProgram=100 -isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[5] Glyph widthFromDictionary=1090 widthFromFontProgram=100 -isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[6] Glyph widthFromDictionary=1097 widthFromFontProgram=100 -isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[7] Glyph widthFromDictionary=1228 widthFromFontProgram=100 -isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+  pages[13](122 0 obj PDPage) aus k25-tt-otf-cff PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](123 0 obj PDContentStream)
+    operators[2]
+     font[0](AAAAAA+Sonde) PDTrueTypeFont -isSymbolic Encoding="WinAnsiEncoding" -containsDifferences +differencesAreUnicodeCompliant -isStandard FirstChar=0 LastChar=255 Widths_size=256 Type="Font" Subtype="TrueType" fontName="AAAAAA+Sonde" fontFileSubtype="OpenType" renderingMode=0 +containsFontFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+      fontFile[0] TrueTypeFontProgram -isSymbolic -cmap30Present nrCmaps=1
+     usedGlyphs[0] Glyph name=".notdef" widthFromDictionary=1000 widthFromFontProgram=900 +isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph name=".notdef" widthFromDictionary=1001 widthFromFontProgram=900 -isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[2] Glyph name=".notdef" widthFromDictionary=1002 widthFromFontProgram=900 -isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[3] Glyph name=".notdef" widthFromDictionary=1003 widthFromFontProgram=900 -isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[4] Glyph name=".notdef" widthFromDictionary=1004 widthFromFontProgram=900 -isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[5] Glyph name=".notdef" widthFromDictionary=1005 widthFromFontProgram=900 -isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[6] Glyph name=".notdef" widthFromDictionary=1006 widthFromFontProgram=900 -isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[7] Glyph name=".notdef" widthFromDictionary=1007 widthFromFontProgram=900 -isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[8] Glyph name=".notdef" widthFromDictionary=1008 widthFromFontProgram=900 -isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[9] Glyph name=".notdef" widthFromDictionary=1009 widthFromFontProgram=900 -isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[10] Glyph name="space" widthFromDictionary=1032 widthFromFontProgram=900 -isGlyphPresent toUnicode=" " renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[11] Glyph name="A" widthFromDictionary=1065 widthFromFontProgram=902 +isGlyphPresent toUnicode="A" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[12] Glyph name="B" widthFromDictionary=1066 widthFromFontProgram=903 +isGlyphPresent toUnicode="B" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[13] Glyph name="C" widthFromDictionary=1067 widthFromFontProgram=900 -isGlyphPresent toUnicode="C" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[14] Glyph name="D" widthFromDictionary=1068 widthFromFontProgram=900 -isGlyphPresent toUnicode="D" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[15] Glyph name="E" widthFromDictionary=1069 widthFromFontProgram=900 -isGlyphPresent toUnicode="E" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[16] Glyph name="Euro" widthFromDictionary=1128 widthFromFontProgram=900 -isGlyphPresent toUnicode="€" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[17] Glyph name="Egrave" widthFromDictionary=1200 widthFromFontProgram=900 -isGlyphPresent toUnicode="È" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[18] Glyph name="ydieresis" widthFromDictionary=1255 widthFromFontProgram=900 -isGlyphPresent toUnicode="ÿ" renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+  pages[14](130 0 obj PDPage) aus e10-usecmap-strom PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](131 0 obj PDContentStream)
+    operators[2]
+     font[0](AAAAAA+Sonde) PDType0Font cmapName="Sonde-H" CMapOrdering="Identity" CMapRegistry="Adobe" CMapSupplement=0 CIDFontOrdering="Identity" CIDFontRegistry="Adobe" CIDFontSupplement=0 Type="Font" Subtype="Type0" fontName="AAAAAA+Sonde" renderingMode=0 +containsFontFile
+      DescendantFonts[0](AAAAAA+Sonde) PDCIDFont CIDToGIDMap="Identity" -containsCIDSet +cidSetListsAllGlyphs Type="Font" Subtype="CIDFontType2" fontName="AAAAAA+Sonde" renderingMode=0 +containsFontFile
+       BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+      Encoding[0] PDCMap CMapName="Sonde-H" +containsEmbeddedFile
+       UseCMap[0] PDReferencedCMap CMapName="Basis-H" +containsEmbeddedFile
+        embeddedFile[0] CMapFile WMode=0 dictWMode=1 maximalCID=65534
+       embeddedFile[0] CMapFile WMode=0 dictWMode=0 maximalCID=65534
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+     usedGlyphs[0] Glyph name=".notdef" widthFromDictionary=555 widthFromFontProgram=100 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph widthFromDictionary=555 widthFromFontProgram=110 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[2] Glyph widthFromDictionary=555 widthFromFontProgram=130 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[3] Glyph widthFromDictionary=555 widthFromFontProgram=130 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[4] Glyph widthFromDictionary=555 widthFromFontProgram=140 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[5] Glyph widthFromDictionary=555 widthFromFontProgram=150 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[6] Glyph widthFromDictionary=555 widthFromFontProgram=160 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[7] Glyph widthFromDictionary=555 widthFromFontProgram=170 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[8] Glyph widthFromDictionary=555 widthFromFontProgram=180 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[9] Glyph name=".notdef" widthFromDictionary=555 widthFromFontProgram=100 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[10] Glyph name=".notdef" widthFromDictionary=555 widthFromFontProgram=100 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[11] Glyph name=".notdef" widthFromDictionary=555 widthFromFontProgram=100 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[12] Glyph name=".notdef" widthFromDictionary=555 widthFromFontProgram=100 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[13] Glyph name=".notdef" widthFromDictionary=555 widthFromFontProgram=100 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[14] Glyph name=".notdef" widthFromDictionary=555 widthFromFontProgram=100 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+  pages[15](142 0 obj PDPage) aus h04-mac-31-reihenfolge PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](143 0 obj PDContentStream)
+    operators[2]
+     font[0](AAAAAA+Sonde) PDTrueTypeFont -isSymbolic Encoding="MacRomanEncoding" -containsDifferences +differencesAreUnicodeCompliant -isStandard FirstChar=0 LastChar=255 Widths_size=256 Type="Font" Subtype="TrueType" fontName="AAAAAA+Sonde" renderingMode=0 +containsFontFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+      fontFile[0] TrueTypeFontProgram -isSymbolic -cmap30Present nrCmaps=2
+     usedGlyphs[0] Glyph name="A" widthFromDictionary=1065 widthFromFontProgram=120 +isGlyphPresent toUnicode="A" renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+  pages[16](150 0 obj PDPage) aus u07-ein-byte-ziel PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](151 0 obj PDContentStream)
+    operators[2]
+     font[0](AAAAAA+Sonde) PDTrueTypeFont -isSymbolic Encoding="WinAnsiEncoding" -containsDifferences +differencesAreUnicodeCompliant -isStandard FirstChar=0 LastChar=255 Widths_size=256 Type="Font" Subtype="TrueType" fontName="AAAAAA+Sonde" renderingMode=0 +containsFontFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+      fontFile[0] TrueTypeFontProgram -isSymbolic -cmap30Present nrCmaps=1
+     usedGlyphs[0] Glyph name="A" widthFromDictionary=1065 widthFromFontProgram=120 +isGlyphPresent toUnicode="a" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph name="B" widthFromDictionary=1066 widthFromFontProgram=130 +isGlyphPresent toUnicode="慢�" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[2] Glyph name="C" widthFromDictionary=1067 widthFromFontProgram=160 +isGlyphPresent toUnicode="C" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[3] Glyph name="D" widthFromDictionary=1068 widthFromFontProgram=180 +isGlyphPresent toUnicode="D" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[4] Glyph name="E" widthFromDictionary=1069 widthFromFontProgram=100 -isGlyphPresent toUnicode="E" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[5] Glyph name=".notdef" widthFromDictionary=1001 widthFromFontProgram=100 -isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[6] Glyph name=".notdef" widthFromDictionary=1002 widthFromFontProgram=100 -isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[7] Glyph name=".notdef" widthFromDictionary=1003 widthFromFontProgram=100 -isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+  pages[17](161 0 obj PDPage) aus d03-t1-latin1 PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](162 0 obj PDContentStream)
+    operators[2]
+     font[0](AAAAAA+Sonde) PDType1Font CharSet="/A/B/C/space/adieresis/a.b-c_d/A#42" +charSetListsAllGlyphs -isStandard FirstChar=0 LastChar=255 Widths_size=256 Type="Font" Subtype="Type1" fontName="AAAAAA+Sonde" renderingMode=0 +containsFontFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+     usedGlyphs[0] Glyph widthFromDictionary=1000 widthFromFontProgram=777 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph widthFromDictionary=1032 widthFromFontProgram=777 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[2] Glyph widthFromDictionary=1065 widthFromFontProgram=777 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[3] Glyph widthFromDictionary=1066 widthFromFontProgram=777 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[4] Glyph widthFromDictionary=1067 widthFromFontProgram=777 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[5] Glyph widthFromDictionary=1068 widthFromFontProgram=777 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[6] Glyph widthFromDictionary=1001 widthFromFontProgram=777 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[7] Glyph widthFromDictionary=1255 widthFromFontProgram=777 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+  pages[18](169 0 obj PDPage) aus d04-leniv-minus PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](170 0 obj PDContentStream)
+    operators[2]
+     font[0](AAAAAA+Sonde) PDType1Font CharSet="/A/B/C/space/adieresis/a.b-c_d/A#42" -charSetListsAllGlyphs -isStandard FirstChar=0 LastChar=255 Widths_size=256 Type="Font" Subtype="Type1" fontName="AAAAAA+Sonde" renderingMode=0 +containsFontFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+     usedGlyphs[0] Glyph widthFromDictionary=1032 widthFromFontProgram=0 -isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph widthFromDictionary=1065 widthFromFontProgram=0 -isGlyphPresent toUnicode="B" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[2] Glyph widthFromDictionary=1066 widthFromFontProgram=0 -isGlyphPresent toUnicode="ä" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[3] Glyph widthFromDictionary=1067 widthFromFontProgram=0 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[4] Glyph widthFromDictionary=1068 widthFromFontProgram=0 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[5] Glyph widthFromDictionary=1090 widthFromFontProgram=0 -isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[6] Glyph widthFromDictionary=1097 widthFromFontProgram=0 -isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[7] Glyph widthFromDictionary=1228 widthFromFontProgram=0 -isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+  pages[19](177 0 obj PDPage) aus i20-breite-gebrochen PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](178 0 obj PDContentStream)
+    operators[2]
+     font[0](AAAAAA+Sonde) PDType1Font CharSet="/A/B/C/space/adieresis/a.b-c_d/A#42" +charSetListsAllGlyphs -isStandard FirstChar=0 LastChar=255 Widths_size=256 Type="Font" Subtype="Type1" fontName="AAAAAA+Sonde" renderingMode=0 +containsFontFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+     usedGlyphs[0] Glyph widthFromDictionary=1000 widthFromFontProgram=14 +isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph widthFromDictionary=1032 widthFromFontProgram=14 -isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[2] Glyph widthFromDictionary=1065 widthFromFontProgram=17 +isGlyphPresent toUnicode="B" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[3] Glyph widthFromDictionary=1066 widthFromFontProgram=21 +isGlyphPresent toUnicode="ä" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[4] Glyph widthFromDictionary=1067 widthFromFontProgram=24 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[5] Glyph widthFromDictionary=1068 widthFromFontProgram=22 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[6] Glyph widthFromDictionary=1001 widthFromFontProgram=14 -isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[7] Glyph widthFromDictionary=1255 widthFromFontProgram=14 -isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+  pages[20](185 0 obj PDPage) aus a06-radix PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](186 0 obj PDContentStream)
+    operators[2]
+     font[0](AAAAAA+Sonde) PDType1Font CharSet="/A/B/C/space/adieresis/a.b-c_d/A#42" +charSetListsAllGlyphs -isStandard FirstChar=0 LastChar=255 Widths_size=256 Type="Font" Subtype="Type1" fontName="AAAAAA+Sonde" renderingMode=0 +containsFontFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+     usedGlyphs[0] Glyph widthFromDictionary=1032 widthFromFontProgram=100 -isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph widthFromDictionary=1065 widthFromFontProgram=120 +isGlyphPresent toUnicode="B" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[2] Glyph widthFromDictionary=1066 widthFromFontProgram=150 +isGlyphPresent toUnicode="ä" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[3] Glyph widthFromDictionary=1067 widthFromFontProgram=170 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[4] Glyph widthFromDictionary=1068 widthFromFontProgram=160 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[5] Glyph widthFromDictionary=1090 widthFromFontProgram=100 -isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[6] Glyph widthFromDictionary=1097 widthFromFontProgram=100 -isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[7] Glyph widthFromDictionary=1228 widthFromFontProgram=100 -isGlyphPresent toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+  pages[21](193 0 obj PDPage) aus n12-Helvetica-MMType1 PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](194 0 obj PDContentStream)
+    operators[2]
+     font[0](Helvetica) PDType1Font -charSetListsAllGlyphs +isStandard Type="Font" Subtype="MMType1" fontName="Helvetica" renderingMode=0 -containsFontFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="Helvetica" internalRepresentation="Helvetica"
+     usedGlyphs[0] Glyph name=".notdef" toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph name=".notdef" toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[2] Glyph name=".notdef" toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[3] Glyph name=".notdef" toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[4] Glyph name="space" toUnicode=" " renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[5] Glyph name="quotesingle" toUnicode="'" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[6] Glyph name="A" toUnicode="A" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[7] Glyph name="B" toUnicode="B" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[8] Glyph name="C" toUnicode="C" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[9] Glyph name="grave" toUnicode="`" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[10] Glyph name="bullet" toUnicode="•" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[11] Glyph name="Euro" toUnicode="€" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[12] Glyph name="bullet" toUnicode="•" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[13] Glyph name="Scaron" toUnicode="Š" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[14] Glyph name="bullet" toUnicode="•" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[15] Glyph name="space" toUnicode=" " renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[16] Glyph name="currency" toUnicode="¤" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[17] Glyph name="yen" toUnicode="¥" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[18] Glyph name="hyphen" toUnicode="-" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[19] Glyph name="periodcentered" toUnicode="·" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[20] Glyph name="AE" toUnicode="Æ" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[21] Glyph name="Ecircumflex" toUnicode="Ê" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[22] Glyph name="Ucircumflex" toUnicode="Û" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[23] Glyph name="Thorn" toUnicode="Þ" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[24] Glyph name="adieresis" toUnicode="ä" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[25] Glyph name="ydieresis" toUnicode="ÿ" renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="Helvetica" internalRepresentation="Helvetica"
+  pages[22](199 0 obj PDPage) aus n17-Helvetica-Type1 PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](200 0 obj PDContentStream)
+    operators[2]
+     font[0](Helvetica) PDType1Font -charSetListsAllGlyphs +isStandard FirstChar=65 LastChar=65 Widths_size=1 Type="Font" Subtype="Type1" fontName="Helvetica" renderingMode=0 -containsFontFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="Helvetica" internalRepresentation="Helvetica"
+     usedGlyphs[0] Glyph name=".notdef" toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph name=".notdef" toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[2] Glyph name=".notdef" toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[3] Glyph name=".notdef" toUnicode="\0" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[4] Glyph name="space" toUnicode=" " renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[5] Glyph name="quotesingle" toUnicode="'" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[6] Glyph name="A" toUnicode="A" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[7] Glyph name="B" toUnicode="B" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[8] Glyph name="C" toUnicode="C" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[9] Glyph name="grave" toUnicode="`" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[10] Glyph name="bullet" toUnicode="•" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[11] Glyph name="Euro" toUnicode="€" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[12] Glyph name="bullet" toUnicode="•" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[13] Glyph name="Scaron" toUnicode="Š" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[14] Glyph name="bullet" toUnicode="•" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[15] Glyph name="space" toUnicode=" " renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[16] Glyph name="currency" toUnicode="¤" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[17] Glyph name="yen" toUnicode="¥" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[18] Glyph name="hyphen" toUnicode="-" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[19] Glyph name="periodcentered" toUnicode="·" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[20] Glyph name="AE" toUnicode="Æ" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[21] Glyph name="Ecircumflex" toUnicode="Ê" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[22] Glyph name="Ucircumflex" toUnicode="Û" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[23] Glyph name="Thorn" toUnicode="Þ" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[24] Glyph name="adieresis" toUnicode="ä" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[25] Glyph name="ydieresis" toUnicode="ÿ" renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="Helvetica" internalRepresentation="Helvetica"
+  pages[23](232 0 obj PDPage) aus a08-form-innen PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](233 0 obj PDContentStream)
+    operators[0]
+     xObject[0] PDXForm -containsPS -containsOPI -containsRef Subtype="Form"
+      contentStream[0](216 0 obj PDContentStream)
+       operators[3]
+        font[0](AAAAAA+Sonde) PDTrueTypeFont -isSymbolic Encoding="WinAnsiEncoding" -containsDifferences +differencesAreUnicodeCompliant -isStandard FirstChar=0 LastChar=255 Widths_size=256 Type="Font" Subtype="TrueType" fontName="AAAAAA+Sonde" renderingMode=0 +containsFontFile
+         BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+         fontFile[0] TrueTypeFontProgram -isSymbolic -cmap30Present nrCmaps=1
+        usedGlyphs[0] Glyph name="A" widthFromDictionary=1065 widthFromFontProgram=120 +isGlyphPresent toUnicode="A" renderingMode=0 -unicodePUA +actualTextPresent
+        usedGlyphs[1] Glyph name="C" widthFromDictionary=1067 widthFromFontProgram=160 +isGlyphPresent toUnicode="C" renderingMode=0 -unicodePUA +actualTextPresent
+        fillCS[0] PDDeviceGray
+       operators[5]
+        usedGlyphs[0] Glyph name="A" widthFromDictionary=1065 widthFromFontProgram=120 +isGlyphPresent toUnicode="A" renderingMode=0 -unicodePUA -actualTextPresent
+        fillCS[0] PDDeviceGray
+       resources[0]
+        resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+    operators[3]
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+  pages[24](236 0 obj PDPage) aus t14-direkt PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](237 0 obj PDContentStream)
+    operators[3]
+     font[0] PDSimpleFont -isStandard FirstChar=65 LastChar=68 Widths_size=4 Type="Font" Subtype="Type3" renderingMode=3 -containsFontFile
+      charStrings[0](253 0 obj PDContentStream)
+       operators[2]
+        fillCS[0] PDDeviceGray
+      charStrings[2](255 0 obj PDContentStream)
+       operators[2]
+        fillCS[0] PDDeviceGray
+     usedGlyphs[0] Glyph name="a" widthFromDictionary=1000 widthFromFontProgram=1000 +isGlyphPresent toUnicode="a" renderingMode=3 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph name="b" widthFromDictionary=1001 widthFromFontProgram=1001 +isGlyphPresent toUnicode="b" renderingMode=3 -unicodePUA -actualTextPresent
+     usedGlyphs[2] Glyph name="c" widthFromDictionary=1002 widthFromFontProgram=900 +isGlyphPresent toUnicode="c" renderingMode=3 -unicodePUA -actualTextPresent
+     usedGlyphs[3] Glyph name="d" widthFromDictionary=1003 widthFromFontProgram=0 -isGlyphPresent toUnicode="d" renderingMode=3 -unicodePUA -actualTextPresent
+     usedGlyphs[4] Glyph widthFromDictionary=0 widthFromFontProgram=0 -isGlyphPresent renderingMode=3 -unicodePUA -actualTextPresent
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+  pages[25](258 0 obj PDPage) aus t09-basefont PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](259 0 obj PDContentStream)
+    operators[2]
+     font[0](Name3) PDSimpleFont -isStandard FirstChar=65 LastChar=68 Widths_size=4 Type="Font" Subtype="Type3" fontName="Name3" renderingMode=0 -containsFontFile
+      charStrings[0](275 0 obj PDContentStream)
+       operators[2]
+        fillCS[0] PDDeviceGray
+      charStrings[2](277 0 obj PDContentStream)
+       operators[2]
+        fillCS[0] PDDeviceGray
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="Name3" internalRepresentation="Name3"
+     usedGlyphs[0] Glyph name="a" widthFromDictionary=1000 widthFromFontProgram=1000 +isGlyphPresent toUnicode="a" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph name="b" widthFromDictionary=1001 widthFromFontProgram=1001 +isGlyphPresent toUnicode="b" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[2] Glyph name="c" widthFromDictionary=1002 widthFromFontProgram=900 +isGlyphPresent toUnicode="c" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[3] Glyph name="d" widthFromDictionary=1003 widthFromFontProgram=0 -isGlyphPresent toUnicode="d" renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[4] Glyph widthFromDictionary=0 widthFromFontProgram=0 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="Drei" internalRepresentation="Drei"
+  pages[26](280 0 obj PDPage) aus g18-cid-truetype PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](281 0 obj PDContentStream)
+    operators[2]
+     font[0](AAAAAA+Sonde) PDType0Font cmapName="Identity-H" CMapOrdering="Identity" CMapRegistry="Adobe" CMapSupplement=0 CIDFontOrdering="Identity" CIDFontRegistry="Adobe" CIDFontSupplement=0 Type="Font" Subtype="Type0" fontName="AAAAAA+Sonde" renderingMode=0 -containsFontFile
+      DescendantFonts[0](AAAAAA+Sonde) PDCIDFont CIDToGIDMap="Identity" -containsCIDSet -cidSetListsAllGlyphs Type="Font" Subtype="TrueType" fontName="AAAAAA+Sonde" renderingMode=0 -containsFontFile
+       BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+      Encoding[0] PDCMap CMapName="Identity-H" -containsEmbeddedFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+     usedGlyphs[0] Glyph renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[2] Glyph renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[3] Glyph renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[4] Glyph renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[5] Glyph renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[6] Glyph renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[7] Glyph renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[8] Glyph renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[9] Glyph renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[10] Glyph renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[11] Glyph renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[12] Glyph renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[13] Glyph renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[14] Glyph renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+  pages[27](289 0 obj PDPage) aus g16-cid-ohne-subtype PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](290 0 obj PDContentStream)
+    operators[2]
+     font[0](AAAAAA+Sonde) PDType0Font cmapName="Identity-H" CMapOrdering="Identity" CMapRegistry="Adobe" CMapSupplement=0 CIDFontOrdering="Identity" CIDFontRegistry="Adobe" CIDFontSupplement=0 Type="Font" Subtype="Type0" fontName="AAAAAA+Sonde" renderingMode=0 -containsFontFile
+      DescendantFonts[0](AAAAAA+Sonde) PDCIDFont CIDToGIDMap="Identity" -containsCIDSet -cidSetListsAllGlyphs Type="Font" fontName="AAAAAA+Sonde" renderingMode=0 -containsFontFile
+       BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+      Encoding[0] PDCMap CMapName="Identity-H" -containsEmbeddedFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+     usedGlyphs[0] Glyph renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[2] Glyph renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[3] Glyph renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[4] Glyph renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[5] Glyph renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[6] Glyph renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[7] Glyph renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[8] Glyph renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[9] Glyph renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[10] Glyph renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[11] Glyph renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[12] Glyph renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[13] Glyph renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[14] Glyph renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+  pages[28](298 0 obj PDPage) aus z12-w-kaputt PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](299 0 obj PDContentStream)
+    operators[2]
+     font[0](AAAAAA+Sonde) PDType0Font cmapName="Identity-H" CMapOrdering="Identity" CMapRegistry="Adobe" CMapSupplement=0 CIDFontOrdering="Identity" CIDFontRegistry="Adobe" CIDFontSupplement=0 Type="Font" Subtype="Type0" fontName="AAAAAA+Sonde" renderingMode=0 +containsFontFile
+      DescendantFonts[0](AAAAAA+Sonde) PDCIDFont CIDToGIDMap="Identity" -containsCIDSet +cidSetListsAllGlyphs Type="Font" Subtype="CIDFontType2" fontName="AAAAAA+Sonde" renderingMode=0 +containsFontFile
+       BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+      Encoding[0] PDCMap CMapName="Identity-H" -containsEmbeddedFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+     usedGlyphs[0] Glyph name=".notdef" widthFromDictionary=1000 widthFromFontProgram=100 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph widthFromDictionary=501 widthFromFontProgram=110 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[2] Glyph widthFromDictionary=1000 widthFromFontProgram=120 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[3] Glyph widthFromDictionary=503 widthFromFontProgram=130 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[4] Glyph widthFromDictionary=5 widthFromFontProgram=140 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[5] Glyph widthFromDictionary=1000 widthFromFontProgram=150 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[6] Glyph widthFromDictionary=1000 widthFromFontProgram=160 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[7] Glyph widthFromDictionary=1000 widthFromFontProgram=170 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[8] Glyph widthFromDictionary=1000 widthFromFontProgram=180 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[9] Glyph name=".notdef" widthFromDictionary=1000 widthFromFontProgram=100 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[10] Glyph name=".notdef" widthFromDictionary=1000 widthFromFontProgram=100 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[11] Glyph name=".notdef" widthFromDictionary=1000 widthFromFontProgram=100 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[12] Glyph name=".notdef" widthFromDictionary=1000 widthFromFontProgram=100 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[13] Glyph name=".notdef" widthFromDictionary=1000 widthFromFontProgram=100 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[14] Glyph name=".notdef" widthFromDictionary=1000 widthFromFontProgram=100 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+  pages[29](307 0 obj PDPage) aus c-H PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](308 0 obj PDContentStream)
+    operators[2]
+     font[0](AAAAAA+Sonde) PDType0Font cmapName="H" CMapOrdering="Japan1" CMapRegistry="Adobe" CMapSupplement=1 CIDFontOrdering="Identity" CIDFontRegistry="Adobe" CIDFontSupplement=0 Type="Font" Subtype="Type0" fontName="AAAAAA+Sonde" renderingMode=0 +containsFontFile
+      DescendantFonts[0](AAAAAA+Sonde) PDCIDFont CIDToGIDMap="Identity" -containsCIDSet +cidSetListsAllGlyphs Type="Font" Subtype="CIDFontType2" fontName="AAAAAA+Sonde" renderingMode=0 +containsFontFile
+       BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+      Encoding[0] PDCMap CMapName="H" -containsEmbeddedFile
+      BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+     usedGlyphs[0] Glyph name=".notdef" widthFromDictionary=555 widthFromFontProgram=100 +isGlyphPresent toUnicode="�" renderingMode=0 -unicodePUA -actualTextPresent
+     fillCS[0] PDDeviceGray
+   MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
+   resources[0]
+    resourcesNames[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
+  pages[0](4 0 obj PDPage) aus y09-cid-als-type1c
+   contentStream[0](5 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[1](13 0 obj PDPage) aus j02-standard-mit-luecke
+   contentStream[0](14 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[2](21 0 obj PDPage) aus a04-symbol-expert
+   contentStream[0](22 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[3](29 0 obj PDPage) aus d07-sbw
+   contentStream[0](30 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[4](37 0 obj PDPage) aus i31-cffname-null
+   contentStream[0](38 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[5](49 0 obj PDPage) aus japan+leer
+   contentStream[0](50 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[6](58 0 obj PDPage) aus g15-cid-ohne-type
+   contentStream[0](59 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[7](67 0 obj PDPage) aus i37-otf-cff-typ2
+   contentStream[0](68 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[8](79 0 obj PDPage) aus e15-name-nur-strom
+   contentStream[0](80 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[9](90 0 obj PDPage) aus c21-als-fontfile
+   contentStream[0](91 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[10](98 0 obj PDPage) aus e08-fontfile3-type1c-tt
+   contentStream[0](99 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[11](106 0 obj PDPage) aus c18-cidfonttype0c
+   contentStream[0](107 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[12](114 0 obj PDPage) aus a10-feld
+   contentStream[0](115 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[13](122 0 obj PDPage) aus k25-tt-otf-cff
+   contentStream[0](123 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[14](130 0 obj PDPage) aus e10-usecmap-strom
+   contentStream[0](131 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[15](142 0 obj PDPage) aus h04-mac-31-reihenfolge
+   contentStream[0](143 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[16](150 0 obj PDPage) aus u07-ein-byte-ziel
+   contentStream[0](151 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[17](161 0 obj PDPage) aus d03-t1-latin1
+   contentStream[0](162 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[18](169 0 obj PDPage) aus d04-leniv-minus
+   contentStream[0](170 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[19](177 0 obj PDPage) aus i20-breite-gebrochen
+   contentStream[0](178 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[20](185 0 obj PDPage) aus a06-radix
+   contentStream[0](186 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[21](193 0 obj PDPage) aus n12-Helvetica-MMType1
+   contentStream[0](194 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[22](199 0 obj PDPage) aus n17-Helvetica-Type1
+   contentStream[0](200 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[23](232 0 obj PDPage) aus a08-form-innen
+   contentStream[0](233 0 obj PDContentStream)
+    operators[0]
+     xObject[0]
+      contentStream[0](216 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+   contentStream[0](233 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[24](236 0 obj PDPage) aus t14-direkt
+   contentStream[0](237 0 obj PDContentStream)
+    operators[3]
+     font[0]
+      charStrings[0](253 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+      charStrings[1](254 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+      charStrings[2](255 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+   contentStream[0](237 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[25](258 0 obj PDPage) aus t09-basefont
+   contentStream[0](259 0 obj PDContentStream)
+    operators[2]
+     font[0](Name3)
+      charStrings[0](275 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+      charStrings[1](276 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+      charStrings[2](277 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+   contentStream[0](259 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[26](280 0 obj PDPage) aus g18-cid-truetype
+   contentStream[0](281 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[27](289 0 obj PDPage) aus g16-cid-ohne-subtype
+   contentStream[0](290 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[28](298 0 obj PDPage) aus z12-w-kaputt
+   contentStream[0](299 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[29](307 0 obj PDPage) aus c-H
+   contentStream[0](308 0 obj PDContentStream) PDContentStream inheritedResourceNames=""

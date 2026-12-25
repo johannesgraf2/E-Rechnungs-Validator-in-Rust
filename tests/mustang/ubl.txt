@@ -1,0 +1,15 @@
+validation
+xml
+info
+version 2
+profile urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0
+rules
+failed 4
+messages
+error criterion=//r:TypeCode location=/*:Invoice[namespace-uri()='urn:beispiel:rechnung'][1] type=24 Die Art der Rechnung fehlt. from /xslt/en16931schematron/EN16931-UBL-validation.xslt)
+warning criterion=string-length(.) < 10 location=/*:Invoice[namespace-uri()='urn:beispiel:rechnung'][1]/*:AccountingCustomerParty[namespace-uri()='urn:beispiel:rechnung'][1]/*:Party[namespace-uri()='urn:beispiel:rechnung'][1]/*:PartyName[namespace-uri()='urn:beispiel:rechnung'][1]/*:Name[namespace-uri()='urn:beispiel:rechnung'][1] type=24 [R-2] Der Name <Leim und Lack GmbH> ist lang. [ID R-2] from /xslt/en16931schematron/EN16931-UBL-validation.xslt)
+error criterion=//r:TypeCode location=/*:Invoice[namespace-uri()='urn:beispiel:rechnung'][1] type=27 Die Art der Rechnung fehlt. from /xslt/XR_30/XRechnung-UBL-validation.xslt)
+warning criterion=string-length(.) < 10 location=/*:Invoice[namespace-uri()='urn:beispiel:rechnung'][1]/*:AccountingCustomerParty[namespace-uri()='urn:beispiel:rechnung'][1]/*:Party[namespace-uri()='urn:beispiel:rechnung'][1]/*:PartyName[namespace-uri()='urn:beispiel:rechnung'][1]/*:Name[namespace-uri()='urn:beispiel:rechnung'][1] type=27 [R-2] Der Name <Leim und Lack GmbH> ist lang. [ID R-2] from /xslt/XR_30/XRechnung-UBL-validation.xslt)
+summary status=invalid
+messages
+summary status=invalid

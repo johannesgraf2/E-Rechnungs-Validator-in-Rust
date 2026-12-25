@@ -1,0 +1,105 @@
+//! Prüft Rechnungen im PDF wie mit Mustang, aber nach kleinen eigenen Regeldateien. Die Sollwerte
+//! (`mustang/pdf.txt`) stammen von Mustang 2.26.0 mit denselben Dateien, siehe `abgleich/README.md`.
+
+#[path = "../examples/gemeinsam/aussagen.rs"]
+mod aussagen;
+mod gemeinsam;
+
+use aussagen::statements;
+use gemeinsam::zugferd::{CATALOG, METADATA, attach, good, metadata};
+use gemeinsam::{compare, keep, rule_file};
+use pruefkern::mustang::{Report, Severity, Validator};
+
+fn check(name: &str, data: &[u8]) -> Report {
+    keep(name, data);
+    Validator::new(rule_file).check(&format!("{name}.pdf"), data).unwrap()
+}
+
+#[test]
+fn berichte_wie_mustang() {
+    let xmp = |from: &str, to: &str| {
+        assert!(METADATA.contains(from), "{from}");
+        metadata(good(), &METADATA.replace(from, to))
+    };
+    let catalog = |from: &str, to: &str| {
+        assert!(CATALOG.contains(from), "{from}");
+        good().object(1, &CATALOG.replace(from, to))
+    };
+    let invoice = |xml: &[u8]| attach(good(), 5, "factur-x.xml", xml);
+    let two = |second: &str| {
+        let names = format!("(factur-x.xml) 5 0 R ({second}) 7 0 R");
+        attach(catalog("(factur-x.xml) 5 0 R", &names), 7, second, b"<Name/>")
+    };
+    let sample = |name: &str| std::fs::read(format!("tests/mustang/{name}.xml")).unwrap();
+    let ubl = String::from_utf8(sample("ubl")).unwrap();
+    let miscalculated = ubl.replace("#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0", "").replace("75.01", "75.02");
+    let entries = METADATA.split_once("    <fx:").unwrap().0;
+    let cases = [
+        ("in Ordnung", good()),
+        ("Verstöße gegen PDF-A", catalog("/AF [5 0 R]", "/Verstossgegenregeln /Beispiel")),
+        ("andere Stufe", xmp("pdfaid:part='3'", "pdfaid:part='2'")),
+        ("Metadaten fehlen", catalog("/Metadata 4 0 R", "")),
+        ("Metadaten leer", metadata(good(), "")),
+        ("Metadaten kaputt", metadata(good(), METADATA.strip_suffix("'w'?>").unwrap())),
+        ("Angaben fehlen", metadata(good(), &format!("{entries}</rdf:Description></rdf:RDF>"))),
+        (
+            "Angaben falsch",
+            metadata(
+                good(),
+                &METADATA
+                    .replace("EXTENDED", "extended")
+                    .replace("INVOICE", "RECHNUNG")
+                    .replace("factur-x.xml", "rechnung.xml")
+                    .replace("1.0<", "9<"),
+            ),
+        ),
+        (
+            "Angaben aus mehreren Stücken",
+            metadata(
+                good(),
+                &METADATA
+                    .replace("INVOICE<", "INVOICE<fx:x>N</fx:x><")
+                    .replace("1.0<", "9<fx:Version>1<fx:x/>.<!-- 5 -->0</fx:Version><"),
+            ),
+        ),
+        ("Rechnung heißt anders", attach(good(), 5, "rechnung.xml", &sample("gruppen"))),
+        ("Rechnung ist keine Datei", good().object(6, "null")),
+        ("Rechnung leer", invoice(b"")),
+        ("Rechnung kaputt", invoice(&sample("kaputt"))),
+        ("Rechnung mit Fehlern", invoice(&sample("meldungen"))),
+        ("Rechnung in UBL", invoice(ubl.as_bytes())),
+        ("Rechnung in UBL mit Rechenfehler", invoice(miscalculated.as_bytes())),
+        ("letzte von zwei Rechnungen zählt", two("xrechnung.xml")),
+        ("andere Datei daneben", two("lieferschein.xml")),
+        ("Ergänzung mit Fehler", two("additional_data.xml")),
+    ];
+    let mut text = String::new();
+    for (name, pdf) in cases {
+        let report = check(name, &pdf.build());
+        let lines = statements(report.xml().as_bytes()).unwrap();
+        let summaries: Vec<_> = lines.iter().filter_map(|line| line.strip_prefix("summary status=")).collect();
+        assert_eq!(report.valid(), summaries == ["valid", "valid"], "{name}");
+        text += &format!("== {name}\n{}\n", lines.join("\n"));
+    }
+    compare("tests/mustang/pdf.txt", &text);
+}
+
+/// Hier weicht der Prüfkern ab: Er nennt den Grund, und er sucht nicht nach Resten einer Rechnung.
+#[test]
+fn pdf_das_sich_nicht_oeffnen_laesst() {
+    let mut cut = good().build();
+    cut.truncate(cut.len() - 40);
+    let locked = std::fs::read("tests/pdf/kennwort.pdf").unwrap();
+    let no_start = "Am Ende des PDFs fehlt \"startxref\".";
+    for (data, reason) in [(cut, no_start), (locked, "Das PDF ist mit einem Kennwort geschützt.")] {
+        let report = check("unlesbar", &data);
+        let part = report.pdf.as_ref().unwrap();
+        let messages: Vec<_> = part.messages.iter().map(|m| (m.severity, m.kind, m.text.as_str())).collect();
+        let text = format!("Das PDF lässt sich nicht öffnen: {reason}");
+        let want = [(7, text.as_str()), (17, "Invalid XMP Metadata not found"), (23, "Not a PDF/A-3")];
+        assert_eq!(messages, want.map(|(kind, text)| (Severity::Error, kind, text)));
+        assert_eq!((part.level.as_str(), part.valid(), report.valid()), ("0", false, false));
+        assert!(report.xml.is_none());
+        assert_eq!((report.messages[0].severity, report.messages[0].kind), (Severity::Exception, 17));
+    }
+}

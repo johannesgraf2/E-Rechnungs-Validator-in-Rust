@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xs:schema [
+  <!ATTLIST xs:schema xmlns:p CDATA #FIXED "urn:probe"> <!-- it's nur ein Kommentar > -->
+  <!ENTITY unbenutzt "]>">
+]>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:p="urn:probe" xmlns:z="urn:zweites"
+           targetNamespace="urn:probe" elementFormDefault="unqualified" attributeFormDefault="qualified">
+  <xs:import namespace="urn:zweites" schemaLocation="../zweites.xsd"/>
+  <xs:element name="teil">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="innen" type="p:Prozent" maxOccurs="2"/>
+        <xs:element name="aussen" type="xs:int" form="qualified" minOccurs="0"/>
+        <xs:element ref="z:wert" minOccurs="0"/>
+      </xs:sequence>
+      <xs:attribute name="q" type="xs:int" use="required"/>
+      <xs:attribute name="u" type="xs:int" form="unqualified"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

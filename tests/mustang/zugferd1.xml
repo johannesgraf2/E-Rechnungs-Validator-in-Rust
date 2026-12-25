@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ZUGFeRD 1.0: Die Regeldatei kennt dieses Wurzelelement nicht, also trifft keine Regel zu -->
+<CrossIndustryDocument xmlns="urn:beispiel:rechnung">
+  <SpecifiedExchangedDocumentContext>
+    <GuidelineSpecifiedDocumentContextParameter><ID>urn:ferd:CrossIndustryDocument:invoice:1p0:comfort</ID></GuidelineSpecifiedDocumentContextParameter>
+  </SpecifiedExchangedDocumentContext>
+  <HeaderExchangedDocument>
+    <ID>R-4</ID>
+    <TypeCode>380</TypeCode>
+    <IssueDateTime><DateTimeString format="102">20261224</DateTimeString></IssueDateTime>
+  </HeaderExchangedDocument>
+</CrossIndustryDocument>

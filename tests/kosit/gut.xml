@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<r:rechnung xmlns:r="urn:beispiel:rechnung" xmlns:k="urn:beispiel:kern" version="1">
+  <k:nummer>R-1</k:nummer>
+  <k:land>DE</k:land>
+  <r:zeile nr="1"><k:menge einheit="C62">10</k:menge><k:preis>05</k:preis><k:betrag>50</k:betrag></r:zeile>
+  <r:summe>50</r:summe>
+</r:rechnung>

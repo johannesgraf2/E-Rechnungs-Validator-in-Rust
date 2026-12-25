@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<p:rechnung xmlns:p="urn:p" xmlns:q="urn:q" art="380">
+  <!-- Kommentar -->
+  <?ziel daten?>
+  <p:nummer>R-1</p:nummer>
+  <p:zeile nr="1"><p:menge einheit="C62">2</p:menge><p:preis>10.50</p:preis><p:steuer>S</p:steuer></p:zeile>
+  <p:zeile nr="2"><p:menge einheit="HUR">3.5</p:menge><p:preis>100</p:preis><p:steuer>E</p:steuer></p:zeile>
+  <p:zeile nr="3"><p:menge>1</p:menge><p:preis> 7.00 </p:preis><p:steuer>S</p:steuer><p:rabatt/></p:zeile>
+  <q:summe waehrung="EUR">378.00</q:summe>
+  <q:summe waehrung="USD">400</q:summe>
+  <q:datum>2026-01-31</q:datum>
+  <q:text>  viel   Luft
+  hier </q:text>
+  <ohne q:art="x">ä€😀</ohne>
+</p:rechnung>

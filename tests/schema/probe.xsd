@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Eigenes Schema für die Tests: ein Element je Eigenschaft, die der Schema-Prüfer beherrscht. -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:p="urn:probe" xmlns:z="urn:zweites"
+           targetNamespace="urn:probe" elementFormDefault="qualified" version="1">
+  <xs:annotation><xs:documentation>Nur für Tests</xs:documentation></xs:annotation>
+  <xs:import namespace="urn:zweites" schemaLocation="zweites.xsd"/>
+  <xs:import schemaLocation="ohne.xsd"/>
+  <xs:include schemaLocation="unter/teil.xsd"/>
+
+  <!-- Hülle: beliebig viele Elemente dieses Namensraums -->
+  <xs:element name="liste">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:any namespace="##targetNamespace" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- Eingebaute Datentypen -->
+  <xs:element name="anySimpleType" type="xs:anySimpleType"/>
+  <xs:element name="string" type="xs:string"/>
+  <xs:element name="normalizedString" type="xs:normalizedString"/>
+  <xs:element name="token" type="xs:token"/>
+  <xs:element name="language" type="xs:language"/>
+  <xs:element name="NMTOKEN" type="xs:NMTOKEN"/>
+  <xs:element name="Name" type="xs:Name"/>
+  <xs:element name="NCName" type="xs:NCName"/>
+  <xs:element name="ID" type="xs:ID"/>
+  <xs:element name="anyURI" type="xs:anyURI"/>
+  <xs:element name="boolean" type="xs:boolean"/>
+  <xs:element name="decimal" type="xs:decimal"/>
+  <xs:element name="integer" type="xs:integer"/>
+  <xs:element name="nonPositiveInteger" type="xs:nonPositiveInteger"/>
+  <xs:element name="negativeInteger" type="xs:negativeInteger"/>
+  <xs:element name="nonNegativeInteger" type="xs:nonNegativeInteger"/>
+  <xs:element name="positiveInteger" type="xs:positiveInteger"/>
+  <xs:element name="long" type="xs:long"/>
+  <xs:element name="int" type="xs:int"/>
+  <xs:element name="short" type="xs:short"/>
+  <xs:element name="byte" type="xs:byte"/>
+  <xs:element name="unsignedLong" type="xs:unsignedLong"/>
+  <xs:element name="unsignedInt" type="xs:unsignedInt"/>
+  <xs:element name="unsignedShort" type="xs:unsignedShort"/>
+  <xs:element name="unsignedByte" type="xs:unsignedByte"/>
+  <xs:element name="date" type="xs:date"/>
+  <xs:element name="dateTime" type="xs:dateTime"/>
+  <xs:element name="time" type="xs:time"/>
+  <xs:element name="base64Binary" type="xs:base64Binary"/>
+  <xs:element name="anyType"/>
+
+  <!-- Einschränkungen -->
+  <xs:simpleType name="Waehrung">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="EUR"/>
+      <xs:enumeration value=" US  D "/>
+      <xs:enumeration value="CHF"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="auswahl" type="p:Waehrung"/>
+  <xs:element name="muster">
+    <xs:simpleType>
+      <xs:restriction base="xs:token">
+        <xs:pattern value="[A-Z]{2}\d+"/>
+        <xs:pattern value="x$"/>
+      </xs:restriction>
+    </xs:simpleType>
+  </xs:element>
+  <xs:simpleType name="Gross">
+    <xs:restriction base="xs:token"><xs:pattern value="[A-Z0-9]*"/></xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="GrossKurz">
+    <xs:restriction base="p:Gross"><xs:pattern value=".{0,3}"/></xs:restriction>
+  </xs:simpleType>
+  <xs:element name="doppelmuster">
+    <xs:simpleType>
+      <xs:restriction base="p:GrossKurz"><xs:pattern value="A.*"/><xs:maxLength value="2"/></xs:restriction>
+    </xs:simpleType>
+  </xs:element>
+  <xs:element name="laenge">
+    <xs:simpleType>
+      <xs:restriction base="xs:string"><xs:minLength value="2"/><xs:maxLength value="4"/></xs:restriction>
+    </xs:simpleType>
+  </xs:element>
+  <xs:element name="genau">
+    <xs:simpleType>
+      <xs:restriction base="xs:normalizedString"><xs:length value="3"/></xs:restriction>
+    </xs:simpleType>
+  </xs:element>
+  <xs:element name="dateilaenge">
+    <xs:simpleType>
+      <xs:restriction base="xs:base64Binary"><xs:maxLength value="4"/><xs:minLength value="2"/></xs:restriction>
+    </xs:simpleType>
+  </xs:element>
+  <xs:element name="gekuerzt">
+    <xs:simpleType>
+      <xs:restriction base="xs:string"><xs:whiteSpace value="collapse"/><xs:maxLength value="5"/></xs:restriction>
+    </xs:simpleType>
+  </xs:element>
+  <xs:simpleType name="Prozent">
+    <xs:restriction base="xs:decimal">
+      <xs:minInclusive value="0"/>
+      <xs:maxInclusive value="100.0"/>
+      <xs:fractionDigits value="2"/>
+      <xs:totalDigits value="4"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="prozent" type="p:Prozent"/>
+  <xs:element name="unter">
+    <xs:simpleType>
+      <xs:restriction base="p:Prozent"><xs:maxExclusive value="50.5"/><xs:minExclusive value="1"/></xs:restriction>
+    </xs:simpleType>
+  </xs:element>
+  <xs:element name="stufe">
+    <xs:simpleType>
+      <xs:restriction base="xs:positiveInteger"><xs:maxExclusive value="10"/></xs:restriction>
+    </xs:simpleType>
+  </xs:element>
+  <xs:element name="adresse">
+    <xs:simpleType>
+      <xs:restriction base="xs:anyURI"><xs:maxLength value="6"/><xs:enumeration value="urn:a"/></xs:restriction>
+    </xs:simpleType>
+  </xs:element>
+
+  <!-- Listen und Vereinigungen -->
+  <xs:simpleType name="Zahlen"><xs:list itemType="xs:integer"/></xs:simpleType>
+  <xs:element name="zahlen" type="p:Zahlen"/>
+  <xs:element name="wenigeZahlen">
+    <xs:simpleType>
+      <xs:restriction base="p:Zahlen"><xs:minLength value="1"/><xs:maxLength value="2"/></xs:restriction>
+    </xs:simpleType>
+  </xs:element>
+  <xs:element name="waehrungen">
+    <xs:simpleType>
+      <xs:list><xs:simpleType><xs:restriction base="xs:token"><xs:maxLength value="3"/></xs:restriction></xs:simpleType></xs:list>
+    </xs:simpleType>
+  </xs:element>
+  <xs:element name="kennungen"><xs:simpleType><xs:list itemType="xs:ID"/></xs:simpleType></xs:element>
+  <xs:element name="zeitpunkt">
+    <xs:simpleType><xs:union memberTypes="xs:dateTime xs:date"/></xs:simpleType>
+  </xs:element>
+  <xs:element name="gemischteWerte">
+    <xs:simpleType>
+      <xs:union memberTypes="p:Prozent p:Waehrung">
+        <xs:simpleType><xs:restriction base="xs:string"><xs:length value="1"/></xs:restriction></xs:simpleType>
+      </xs:union>
+    </xs:simpleType>
+  </xs:element>
+
+  <!-- Text mit Attributen -->
+  <xs:complexType name="Betrag">
+    <xs:simpleContent>
+      <xs:extension base="xs:decimal">
+        <xs:attribute name="waehrung" type="p:Waehrung" use="required"/>
+        <xs:attribute name="art" type="xs:token" fixed="netto"/>
+        <xs:attribute name="stand" type="xs:date" default="2026-01-01"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:element name="betrag" type="p:Betrag"/>
+  <xs:complexType name="Kleinbetrag">
+    <xs:simpleContent>
+      <xs:restriction base="p:Betrag">
+        <xs:maxInclusive value="250"/>
+        <xs:attribute name="stand" use="prohibited"/>
+        <xs:attribute name="art" type="xs:token" use="required" fixed="netto"/>
+      </xs:restriction>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:element name="kleinbetrag" type="p:Kleinbetrag"/>
+  <xs:element name="mehrbetrag">
+    <xs:complexType>
+      <xs:simpleContent>
+        <xs:extension base="p:Kleinbetrag">
+          <xs:attribute name="Id" type="xs:ID"/>
+          <xs:attribute ref="z:sprache" use="required"/>
+          <xs:attribute name="qualifiziert" form="qualified" use="required">
+            <xs:simpleType><xs:restriction base="xs:string"><xs:maxLength value="2"/></xs:restriction></xs:simpleType>
+          </xs:attribute>
+        </xs:extension>
+      </xs:simpleContent>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- Reihenfolge und Anzahl -->
+  <xs:element name="folge">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="a" type="xs:int" minOccurs="0"/>
+        <xs:element name="b" type="xs:int"/>
+        <xs:element name="c" type="xs:int" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+      <xs:attribute name="n" type="xs:int" use="optional"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="zaehler">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="a" type="xs:int" minOccurs="2" maxOccurs="3"/>
+        <xs:element name="b" type="xs:int" minOccurs="0" maxOccurs="2"/>
+        <xs:element name="c" type="xs:int" minOccurs="3" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="hoechstens">
+    <xs:complexType><xs:sequence><xs:element name="a" type="xs:int" minOccurs="0" maxOccurs="2"/></xs:sequence></xs:complexType>
+  </xs:element>
+  <xs:element name="genauZwei">
+    <xs:complexType><xs:sequence maxOccurs="2" minOccurs="2"><xs:element name="a" type="xs:int"/></xs:sequence></xs:complexType>
+  </xs:element>
+  <xs:element name="wiederholt">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:choice maxOccurs="unbounded">
+          <xs:element name="a" type="xs:int"/>
+          <xs:element name="b" type="xs:int" minOccurs="2" maxOccurs="2"/>
+          <xs:any namespace="urn:zweites"/>
+        </xs:choice>
+        <xs:element name="c" type="xs:int" minOccurs="0"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="gruppe">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:sequence minOccurs="0" maxOccurs="2">
+          <xs:element name="a" type="xs:int"/>
+          <xs:element name="b" type="xs:int" minOccurs="0"/>
+        </xs:sequence>
+        <xs:sequence minOccurs="2" maxOccurs="unbounded">
+          <xs:element name="c" type="xs:int"/>
+          <xs:element name="d" type="xs:int" minOccurs="0"/>
+        </xs:sequence>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="entweder">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:choice>
+          <xs:sequence/>
+          <xs:element name="a" type="xs:int"/>
+        </xs:choice>
+        <xs:choice>
+          <xs:element name="b" type="xs:int"/>
+          <xs:element name="c" type="xs:int" maxOccurs="2"/>
+          <xs:element name="nie" type="xs:int" minOccurs="0" maxOccurs="0"/>
+        </xs:choice>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- Platzhalter -->
+  <xs:element name="fremd">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="2"/>
+        <xs:any namespace="##targetNamespace ##local" processContents="skip"/>
+      </xs:sequence>
+      <xs:anyAttribute namespace="##other" processContents="strict"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="lokal">
+    <xs:complexType>
+      <xs:sequence><xs:any namespace="##local" processContents="strict" maxOccurs="unbounded"/></xs:sequence>
+      <xs:anyAttribute namespace="##local urn:zweites" processContents="lax"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="beliebig">
+    <xs:complexType>
+      <xs:sequence><xs:any processContents="lax" minOccurs="0"/></xs:sequence>
+      <xs:anyAttribute processContents="skip"/>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- Leerer und gemischter Inhalt -->
+  <xs:element name="leer"><xs:complexType><xs:attribute name="n" type="xs:int"/></xs:complexType></xs:element>
+  <xs:element name="nichts">
+    <xs:complexType><xs:sequence><xs:element name="a" minOccurs="0" maxOccurs="0"/></xs:sequence></xs:complexType>
+  </xs:element>
+  <xs:element name="gemischt">
+    <xs:complexType mixed="true"><xs:sequence><xs:element name="a" type="xs:int" minOccurs="0"/></xs:sequence></xs:complexType>
+  </xs:element>
+  <xs:element name="nurText"><xs:complexType mixed="true"/></xs:element>
+
+  <!-- Ableitungen -->
+  <xs:complexType name="Basis" abstract="true">
+    <xs:sequence><xs:element name="a" type="xs:int"/></xs:sequence>
+    <xs:attribute name="n" type="xs:int"/>
+    <xs:attribute name="m" type="xs:int" use="required"/>
+  </xs:complexType>
+  <xs:complexType name="Erweitert">
+    <xs:complexContent>
+      <xs:extension base="p:Basis">
+        <xs:sequence><xs:element name="b" type="p:Baum" minOccurs="0"/></xs:sequence>
+        <xs:attribute name="o" type="xs:int" use="required"/>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="Baum">
+    <xs:sequence><xs:element name="ast" type="p:Baum" minOccurs="0" maxOccurs="unbounded"/></xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="Eingeschraenkt">
+    <xs:complexContent>
+      <xs:restriction base="p:Erweitert">
+        <xs:sequence>
+          <xs:element name="a" type="xs:int"/>
+        </xs:sequence>
+        <xs:attribute name="n" use="prohibited"/>
+        <xs:attribute name="m" type="xs:short" use="required"/>
+      </xs:restriction>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="NurAttribute">
+    <xs:complexContent>
+      <xs:extension base="p:Eingeschraenkt"><xs:anyAttribute namespace="urn:zweites"/></xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="basis" type="p:Basis"/>
+  <xs:element name="erweitert" type="p:Erweitert"/>
+  <xs:element name="eingeschraenkt" type="p:Eingeschraenkt"/>
+  <xs:element name="nurAttribute" type="p:NurAttribute"/>
+  <xs:element name="abstrakt" type="xs:int" abstract="true"/>
+  <xs:element name="offen">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="xs:anyType"><xs:attribute name="n" type="xs:int"/></xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="fest">
+    <xs:complexType><xs:attribute ref="z:fest"/><xs:attribute ref="z:sprache" fixed="de"/></xs:complexType>
+  </xs:element>
+</xs:schema>

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Kleine Konfiguration im Format des KoSIT-Validators für ../kosit.rs -->
+<scenarios xmlns="http://www.xoev.de/de/validator/framework/1/scenarios" frameworkVersion="1.0.0">
+  <name>Beispiel</name>
+  <author>Prüfkern</author>
+  <date>2026-12-24</date>
+  <description>
+    <p>Beispiel für die Tests</p>
+  </description>
+  <scenario>
+    <name>Strenge Prüfung</name>
+    <description>
+      <p>Alle Regeln zählen,
+         wie die Regeldatei es vorgibt.</p>
+      <ul>
+        <li>Schema</li>
+        <li>zwei Regeldateien</li>
+      </ul>
+    </description>
+    <namespace prefix="r">urn:beispiel:rechnung</namespace>
+    <namespace prefix="rep">http://www.xoev.de/de/validator/varl/1</namespace>
+    <match>exists(/r:rechnung[@version = ('1', '3')])</match>
+    <validateWithXmlSchema>
+      <resource>
+        <name>Schema der Beispielrechnung</name>
+        <location>rechnung.xsd</location>
+      </resource>
+    </validateWithXmlSchema>
+    <validateWithSchematron>
+      <resource>
+        <name>Regeln (SchXslt)</name>
+        <location>schxslt.xsl</location>
+      </resource>
+    </validateWithSchematron>
+    <validateWithSchematron>
+      <resource>
+        <name>Regeln (Skeleton)</name>
+        <location>./skeleton.xsl</location>
+      </resource>
+    </validateWithSchematron>
+    <createReport>
+      <resource>
+        <name>Bericht</name>
+        <location>default-report.xsl</location>
+      </resource>
+    </createReport>
+    <acceptMatch>/rep:report/rep:assessment[1]/rep:accept[1]</acceptMatch>
+  </scenario>
+  <scenario>
+    <name>Milde Prüfung</name>
+    <namespace prefix="r">urn:beispiel:rechnung</namespace>
+    <namespace prefix="rep">http://www.xoev.de/de/validator/varl/1</namespace>
+    <match>exists(/r:rechnung[@version = ('2', '3')])</match>
+    <validateWithXmlSchema>
+      <resource>
+        <name>Schema der Beispielrechnung</name>
+        <location>rechnung.xsd</location>
+      </resource>
+    </validateWithXmlSchema>
+    <validateWithSchematron>
+      <resource>
+        <name>Regeln (SchXslt)</name>
+        <location>schxslt.xsl</location>
+      </resource>
+    </validateWithSchematron>
+    <createReport>
+      <resource>
+        <name>Bericht</name>
+        <location>xrechnung-report.xsl</location>
+      </resource>
+      <customLevel level="warning">E-1 S-1</customLevel>
+      <customLevel level="information">N-2</customLevel>
+    </createReport>
+    <acceptMatch>/rep:report/rep:assessment[1]/rep:accept[1]</acceptMatch>
+  </scenario>
+  <noScenarioReport>
+    <resource>
+      <name>Bericht ohne Szenario</name>
+      <location>default-report.xsl</location>
+    </resource>
+  </noScenarioReport>
+</scenarios>

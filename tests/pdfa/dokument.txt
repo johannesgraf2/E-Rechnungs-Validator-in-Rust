@@ -1,0 +1,194 @@
+root CosDocument nrIndirects=105 headerOffset=0 header="%PDF-1.7" headerByte1=226 headerByte2=227 headerByte3=207 headerByte4=211 lastID="\0\u{11}\"3DUfw\u{88}\u{99}ª»ÌÝîÿ\0\u{11}\"3DUfw\u{88}\u{99}ª»ÌÝîÿ" postEOFDataSize=0 -NeedsRendering +Marked MarkInfo="vorhanden"
+ EmbeddedFiles[0] CosFileSpecification +containsEF F="117.txt"
+  EF[0] EmbeddedFile Subtype="text/plain"
+ EmbeddedFiles[1] CosFileSpecification +containsEF F="116.txt" UF="116.txt"
+  EF[0] EmbeddedFile Subtype="kein-Typ"
+ EmbeddedFiles[2] CosFileSpecification +containsEF F="118.txt" UF="118.txt"
+  EF[0] EmbeddedFile
+ EmbeddedFiles[3] CosFileSpecification +containsEF F="direkt.txt"
+  EF[0] EmbeddedFile Subtype="text/plain"
+ xref[0] CosXRef +xrefEOLMarkersComplyPDFA
+ trailer[0] CosTrailer -isEncrypted
+ document[0] PDDocument +containsAA -containsMetadata +containsStructTreeRoot +containsAlternatePresentations
+  outputIntents[0] OutputIntents -sameOutputProfileIndirect outputProfileIndirects="200 0,201 0"
+   outputIntents[0](20 0 obj PDOutputIntent) PDOutputIntent S="GTS_PDFA1" -containsDestOutputProfileRef
+    destProfile[0] ICCOutputProfile deviceClass="mntr" colorSpace="RGB " version=2.1 S="GTS_PDFA1"
+   outputIntents[1](21 0 obj PDOutputIntent) PDOutputIntent S="GTS_PDFX" +containsDestOutputProfileRef
+    destProfile[0] ICCOutputProfile deviceClass="mntr" colorSpace="RGB " version=2.1 S="GTS_PDFX"
+   outputIntents[2](22 0 obj PDOutputIntent) PDOutputIntent -containsDestOutputProfileRef
+    destProfile[0] ICCOutputProfile deviceClass="prtr" colorSpace="CMYK" version=4.2
+   outputIntents[3](23 0 obj PDOutputIntent) PDOutputIntent S="GTS_PDFA1" -containsDestOutputProfileRef
+  pages[0](5 0 obj PDPage) PDPage +containsAA -containsPresSteps -containsTransparency +containsGroupCS
+   AA[0]
+    Actions[0](30 0 obj PDNamedAction) PDNamedAction N="NextPage" S="Named"
+    Actions[1] PDNamedAction N="Foo" S="Named"
+   contentStream[0](8 0 obj PDContentStream)
+    operators[2]
+     fillCS[0] PDDeviceGray
+   annots[0](10 0 obj PDWidgetAnnot) PDWidgetAnnot +containsA +containsAA entries="Type&Subtype&Rect&F&Parent&A&AA&AP" Subtype="Widget" F=4 AP="N&D" N_type="Dict" FT="Tx" +containsAppearances width=1 height=1
+    appearance[0] PDXForm -containsPS -containsOPI -containsRef Subtype="Form"
+     contentStream[0](28 0 obj PDContentStream)
+      operators[1]
+       fillCS[0] PDDeviceGray
+    appearance[1] PDXForm -containsPS -containsOPI -containsRef Subtype="Form"
+    appearance[2] PDXForm -containsPS -containsOPI -containsRef Subtype="Form"
+    AA[0]
+     Actions[0](31 0 obj PDAction) PDAction S="JavaScript"
+   annots[1](11 0 obj PDLinkAnnot) PDAnnot Subtype="Link" -containsAppearances width=0 height=0
+    A[0] PDAction S="GoTo"
+     Next[0] PDAction S="GoToR"
+     Next[1](33 0 obj PDNamedAction) PDNamedAction S="Named"
+    Lang[0] CosLang unicodeValue="fr" value="fr" -isHex +containsOnlyHex hexCount=0
+   annots[2](12 0 obj PDPopupAnnot) PDAnnot Subtype="Popup" F=28 -containsAppearances width=3 height=3
+   annots[3](13 0 obj PDAnnot) PDAnnot Subtype="Text" F=0 AP="N&R" N_type="Stream" +containsAppearances width=-1 height=-1.5
+    appearance[0] PDXForm -containsPS -containsOPI -containsRef Subtype="Form"
+    appearance[1] PDXForm -containsPS -containsOPI -containsRef Subtype="Form"
+   annots[4](14 0 obj PDAnnot) PDAnnot Subtype="FileAttachment" F=28 AP="N" N_type="Stream" +containsAppearances width=1 height=1
+    appearance[0] PDXForm -containsPS -containsOPI -containsRef Subtype="Form"
+   annots[5](15 0 obj PDAnnot) PDAnnot Subtype="3D" -containsAppearances
+   annots[6](16 0 obj PDWidgetAnnot) PDWidgetAnnot -containsA -containsAA entries="Type&Subtype&FT&Rect&F&AP" Subtype="Widget" F=4 AP="N" N_type="Dict" FT="Btn" +containsAppearances width=1 height=1
+    appearance[0] PDXForm -containsPS -containsOPI -containsRef Subtype="Form"
+   annots[7](17 0 obj PDAnnot) PDAnnot F=6 AP="N" N_type="Dict" -containsAppearances width=1 height=1
+    Lang[0] CosLang unicodeValue="falsch_" value="falsch_" -isHex +containsOnlyHex hexCount=0
+   annots[8](18 0 obj PDWidgetAnnot) PDWidgetAnnot -containsA -containsAA entries="Type&Subtype&FT&Rect&F&Parent&AP" Subtype="Widget" F=132 AP="N" N_type="Stream" FT="Sig" +containsAppearances width=0 height=0
+    appearance[0] PDXForm -containsPS -containsOPI -containsRef Subtype="Form"
+   Group[0]
+    colorSpace[0] PDDeviceRGB
+   MediaBox[0] CosBBox top=842 bottom=0 left=0 right=595.5
+   CropBox[0] CosBBox top=500 bottom=10 left=10 right=500
+  pages[1](6 0 obj PDPage) PDPage -containsAA +containsPresSteps -containsTransparency -containsGroupCS
+   contentStream[0](9 0 obj PDContentStream)
+    operators[0]
+     xObject[0] PDXForm -containsPS -containsOPI -containsRef Subtype="Form"
+      contentStream[0](24 0 obj PDContentStream)
+       operators[0]
+        xObject[0] PDXForm -containsPS -containsOPI -containsRef Subtype="Form"
+   MediaBox[0] CosBBox top=842 bottom=0 left=0 right=595.5
+   CropBox[0] CosBBox top=500 bottom=10 left=10 right=500
+   BleedBox[0] CosBBox top=1 bottom=0 left=0 right=1
+   TrimBox[0] CosBBox top=0 bottom=1 left=1 right=0
+   ArtBox[0] CosBBox bottom=1 right=2
+  pages[2](7 0 obj PDPage) PDPage -containsAA -containsPresSteps +containsTransparency -containsGroupCS
+   annots[1] PDAnnot Subtype="Stamp" F=4 AP="N" N_type="Stream" +containsAppearances width=1 height=1
+    appearance[0] PDXForm -containsPS -containsOPI -containsRef Subtype="Form"
+     Group[0]
+      colorSpace[0] PDDeviceCMYK
+   MediaBox[0] CosBBox top=842 bottom=0 left=0 right=595.5
+  pages[3](4 0 obj PDPage) PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
+   MediaBox[0] CosBBox top=14401 bottom=0 left=0 right=2
+  AcroForm[0](50 0 obj PDAcroForm) PDAcroForm +NeedAppearances +containsXFA
+   formFields[0](51 0 obj PDTextField) PDFormField +containsAA
+    AA[0]
+     Actions[1] PDAction S="JavaScript"
+     Actions[3](32 0 obj PDAction) PDAction S="Launch"
+      Next[0] PDAction S="Rendition"
+      Next[2] PDAction
+    Kids[0](52 0 obj PDTextField) PDFormField -containsAA
+   formFields[1](53 0 obj PDSignatureField) PDFormField -containsAA
+    V[0](57 0 obj PDSignature) PDSignature +doesByteRangeCoverEntireDocument
+     Contents[0] PKCSDataObject SignerInfoCount=1 +signingCertificatePresent
+     Reference[0] PDSigRef +permsContainDocMDP entries="Type&TransformMethod"
+     Reference[1] PDSigRef +permsContainDocMDP entries="DigestLocation&DigestMethod&DigestValue"
+   formFields[2](54 0 obj PDSignatureField) PDFormField -containsAA
+    V[0](58 0 obj PDSignature) PDSignature -doesByteRangeCoverEntireDocument
+     Contents[0] PKCSDataObject SignerInfoCount=1 -signingCertificatePresent
+   formFields[3](55 0 obj PDSignatureField) PDFormField -containsAA
+    V[0](59 0 obj PDSignature) PDSignature -doesByteRangeCoverEntireDocument
+     Contents[0] PKCSDataObject SignerInfoCount=0 -signingCertificatePresent
+   formFields[4](60 0 obj PDFormField) PDFormField -containsAA
+  OpenAction[0](61 0 obj PDNamedAction) PDNamedAction N="LastPage" S="Named"
+  Outlines[4](outline 43 0)
+   A[0] PDAction S="URI"
+  OCProperties[0](70 0 obj PDOCProperties)
+   D[0](74 0 obj PDOCConfig) PDOCConfig Name="A" -hasDuplicateName OCGsNotContainedInOrder="" AS=""
+   Configs[0] PDOCConfig Name="A" +hasDuplicateName
+   Configs[1](75 0 obj PDOCConfig) PDOCConfig Name="B" -hasDuplicateName OCGsNotContainedInOrder=",Eins" AS="ViewPrint"
+  StructTreeRoot[0](80 0 obj PDStructTreeRoot)
+   roleMapNames[0] CosUnicodeName +isValidUtf8 unicodeValue="Absatz" internalRepresentation="Absatz"
+   roleMapNames[1] CosUnicodeName +isValidUtf8 unicodeValue="P" internalRepresentation="P"
+   roleMapNames[2] CosUnicodeName +isValidUtf8 unicodeValue="A1" internalRepresentation="A1"
+   roleMapNames[3] CosUnicodeName +isValidUtf8 unicodeValue="A2" internalRepresentation="A2"
+   roleMapNames[4] CosUnicodeName +isValidUtf8 unicodeValue="A2" internalRepresentation="A2"
+   roleMapNames[5] CosUnicodeName +isValidUtf8 unicodeValue="H1" internalRepresentation="H1"
+   roleMapNames[6] CosUnicodeName +isValidUtf8 unicodeValue="K1" internalRepresentation="K1"
+   roleMapNames[7] CosUnicodeName +isValidUtf8 unicodeValue="K2" internalRepresentation="K2"
+   roleMapNames[8] CosUnicodeName +isValidUtf8 unicodeValue="K2" internalRepresentation="K2"
+   roleMapNames[9] CosUnicodeName +isValidUtf8 unicodeValue="K1" internalRepresentation="K1"
+   roleMapNames[10] CosUnicodeName +isValidUtf8 unicodeValue="Fremd" internalRepresentation="Fremd"
+   roleMapNames[11] CosUnicodeName +isValidUtf8 unicodeValue="Fremder" internalRepresentation="Fremder"
+   roleMapNames[12] CosUnicodeName +isValidUtf8 unicodeValue="P" internalRepresentation="P"
+   roleMapNames[13] CosUnicodeName +isValidUtf8 unicodeValue="Fremd" internalRepresentation="Fremd"
+   roleMapNames[14] CosUnicodeName +isValidUtf8 unicodeValue="Span" internalRepresentation="Span"
+   roleMapNames[15] CosUnicodeName +isValidUtf8 unicodeValue="Span" internalRepresentation="Span"
+   roleMapNames[16] CosUnicodeName +isValidUtf8 unicodeValue="Sect" internalRepresentation="Sect"
+   roleMapNames[17] CosUnicodeName +isValidUtf8 unicodeValue="Part" internalRepresentation="Part"
+   roleMapNames[18] CosUnicodeName +isValidUtf8 unicodeValue="Umläut" internalRepresentation="Umläut"
+   roleMapNames[19] CosUnicodeName -isValidUtf8 unicodeValue="Aÿ" internalRepresentation="Aÿ"
+   K[0](81 0 obj PDStructElem)
+    S[0] CosUnicodeName +isValidUtf8 unicodeValue="Document" internalRepresentation="Document"
+    K[0](120 0 obj PDStructElem)
+     S[0] CosUnicodeName +isValidUtf8 unicodeValue="Absatz" internalRepresentation="Absatz"
+    K[1](121 0 obj PDStructElem)
+     S[0] CosUnicodeName +isValidUtf8 unicodeValue="A1" internalRepresentation="A1"
+    K[2](122 0 obj PDStructElem) SENonStandard -isNotMappedToStandardType valueS="K1" +circularMappingExist
+     S[0] CosUnicodeName +isValidUtf8 unicodeValue="K1" internalRepresentation="K1"
+    K[3](123 0 obj PDStructElem) SENonStandard +isNotMappedToStandardType valueS="Fremd" -circularMappingExist
+     S[0] CosUnicodeName +isValidUtf8 unicodeValue="Fremd" internalRepresentation="Fremd"
+    K[4](124 0 obj PDStructElem) SENonStandard -isNotMappedToStandardType valueS="P" -circularMappingExist remappedStandardType="P"
+     S[0] CosUnicodeName +isValidUtf8 unicodeValue="P" internalRepresentation="P"
+    K[5](125 0 obj PDStructElem)
+     S[0] CosUnicodeName +isValidUtf8 unicodeValue="Span" internalRepresentation="Span"
+    K[6](126 0 obj PDStructElem)
+     S[0] CosUnicodeName +isValidUtf8 unicodeValue="Sect" internalRepresentation="Sect"
+    K[7](127 0 obj PDStructElem) SENonStandard +isNotMappedToStandardType valueS="Falsch" -circularMappingExist
+     S[0] CosUnicodeName +isValidUtf8 unicodeValue="Falsch" internalRepresentation="Falsch"
+    K[8](128 0 obj PDStructElem) SENonStandard +isNotMappedToStandardType valueS="UmlÃ¤ut" -circularMappingExist
+     S[0] CosUnicodeName +isValidUtf8 unicodeValue="Umläut" internalRepresentation="Umläut"
+    K[9](129 0 obj PDStructElem) SENonStandard +isNotMappedToStandardType valueS="H7" -circularMappingExist
+     S[0] CosUnicodeName +isValidUtf8 unicodeValue="H7" internalRepresentation="H7"
+    K[10](82 0 obj PDStructElem)
+     S[0] CosUnicodeName +isValidUtf8 unicodeValue="Link" internalRepresentation="Link"
+     Lang[0] CosLang unicodeValue="fr" value="fr" -isHex +containsOnlyHex hexCount=0
+    K[11](83 0 obj PDStructElem)
+     S[0] CosUnicodeName +isValidUtf8 unicodeValue="Annot" internalRepresentation="Annot"
+     Lang[0] CosLang unicodeValue="falsch_" value="falsch_" -isHex +containsOnlyHex hexCount=0
+    K[12](84 0 obj PDStructElem)
+     S[0] CosUnicodeName +isValidUtf8 unicodeValue="Span" internalRepresentation="Span"
+    K[13](95 0 obj PDStructElem) SENonStandard +isNotMappedToStandardType
+     K[0] SENonStandard -isNotMappedToStandardType valueS="P" -circularMappingExist remappedStandardType="P"
+      S[0] CosUnicodeName +isValidUtf8 unicodeValue="P" internalRepresentation="P"
+   K[1] SENonStandard +isNotMappedToStandardType valueS="Fremd" -circularMappingExist
+    S[0] CosUnicodeName +isValidUtf8 unicodeValue="Fremd" internalRepresentation="Fremd"
+  Lang[0] CosLang unicodeValue="de-DE" value="de-DE" -isHex +containsOnlyHex hexCount=0
+  Perms[0] PDPerms entries="DocMDP&UR3"
+ EmbeddedFiles[0] CosFileSpecification -isAssociatedFile
+ EmbeddedFiles[1] CosFileSpecification -isAssociatedFile
+ EmbeddedFiles[2] CosFileSpecification -isAssociatedFile
+ EmbeddedFiles[3] CosFileSpecification -isAssociatedFile
+ document[0]
+  pages[0](5 0 obj PDPage)
+   contentStream[0](8 0 obj PDContentStream) PDContentStream inheritedResourceNames="N"
+   annots[0](10 0 obj PDWidgetAnnot)
+    appearance[0]
+     contentStream[0](28 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+    appearance[1]
+     contentStream[0](29 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+   annots[4](14 0 obj PDAnnot)
+    appearance[0]
+     contentStream[0](34 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[1](6 0 obj PDPage)
+   contentStream[0](9 0 obj PDContentStream)
+    operators[0]
+     xObject[0]
+      contentStream[0](24 0 obj PDContentStream)
+       operators[0]
+        xObject[0]
+         contentStream[0](36 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+      contentStream[0](24 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+   contentStream[0](9 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[2](7 0 obj PDPage)
+   annots[1]
+    appearance[0]
+     contentStream[0](35 0 obj PDContentStream) PDContentStream inheritedResourceNames=""
+  pages[3](4 0 obj PDPage)
+   contentStream[0] PDContentStream inheritedResourceNames=""

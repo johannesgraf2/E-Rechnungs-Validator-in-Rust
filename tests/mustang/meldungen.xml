@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Jede Art von Meldung einmal -->
+<CrossIndustryInvoice xmlns="urn:beispiel:rechnung">
+  <ExchangedDocumentContext>
+    <GuidelineSpecifiedDocumentContextParameter><ID> urn:cen.eu:en16931:2017 </ID></GuidelineSpecifiedDocumentContextParameter>
+  </ExchangedDocumentContext>
+  <ExchangedDocument>
+    <ID>R-1</ID>
+    <TypeCode>380 a</TypeCode>
+    <IssueDateTime><DateTimeString format="102">20261224</DateTimeString></IssueDateTime>
+  </ExchangedDocument>
+  <SupplyChainTradeTransaction>
+    <IncludedSupplyChainTradeLineItem>
+      <AssociatedDocumentLineDocument><LineID>1</LineID></AssociatedDocumentLineDocument>
+      <SpecifiedTradeProduct><Name>Brett</Name></SpecifiedTradeProduct>
+      <SpecifiedLineTradeAgreement>
+        <NetPriceProductTradePrice><ChargeAmount>10.005</ChargeAmount></NetPriceProductTradePrice>
+      </SpecifiedLineTradeAgreement>
+      <SpecifiedLineTradeDelivery><BilledQuantity unitCode="C62">3</BilledQuantity></SpecifiedLineTradeDelivery>
+      <SpecifiedLineTradeSettlement>
+        <ApplicableTradeTax>
+          <TypeCode>1</TypeCode><CategoryCode>S</CategoryCode><RateApplicablePercent>19.00</RateApplicablePercent>
+        </ApplicableTradeTax>
+        <SpecifiedTradeSettlementLineMonetarySummation><LineTotalAmount>30.02</LineTotalAmount></SpecifiedTradeSettlementLineMonetarySummation>
+      </SpecifiedLineTradeSettlement>
+    </IncludedSupplyChainTradeLineItem>
+    <ApplicableHeaderTradeAgreement>
+      <SellerTradeParty><Name>  </Name></SellerTradeParty>
+      <BuyerTradeParty><Name>&lt;Holz &amp; Leim GmbH&gt;</Name></BuyerTradeParty>
+    </ApplicableHeaderTradeAgreement>
+    <ApplicableHeaderTradeDelivery/>
+    <ApplicableHeaderTradeSettlement>
+      <InvoiceCurrencyCode>EUR</InvoiceCurrencyCode>
+      <SpecifiedTradeSettlementHeaderMonetarySummation>
+        <LineTotalAmount>30.02</LineTotalAmount>
+        <TaxBasisTotalAmount>30.02</TaxBasisTotalAmount>
+        <TaxTotalAmount currencyID="EUR">5.70</TaxTotalAmount>
+        <GrandTotalAmount>35.72</GrandTotalAmount>
+        <DuePayableAmount>35.70</DuePayableAmount>
+      </SpecifiedTradeSettlementHeaderMonetarySummation>
+    </ApplicableHeaderTradeSettlement>
+  </SupplyChainTradeTransaction>
+</CrossIndustryInvoice>
