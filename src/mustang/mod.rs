@@ -87,21 +87,21 @@ impl<'r> Validator<'r> {
             self.check_pdf(bytes, &mut report)?;
             return Ok(report);
         }
-        match Document::parse_indexed(bytes) {
+        match Document::parse_without_comments(bytes) {
             Ok(doc) => report.xml = Some(self.xml_part(&doc)?),
             Err(e) if !e.malformed => return Err(LoadError(e.message)),
             Err(e) => {
-                let text = format!("File does not look like PDF nor XML (contains neither %PDF nor <?xml): {e}");
+                let text = format!("Die Datei ist kein PDF und auch kein fehlerfreies XML. {e}");
                 report.messages.push(Message::new(Severity::Exception, 8, text));
             }
         }
         Ok(report)
     }
 
-    /// Prüft die Rechnungsdaten.
+    /// Prüft die Rechnungsdaten. Kommentare fehlen darin schon, denn auch Mustang zeigt sie den Regeln nicht.
     fn xml_part(&self, doc: &Document) -> Load<XmlPart> {
         let start = Instant::now();
-        let profile = profile(doc).unwrap_or_default();
+        let profile = profile(doc)?;
         let plan = Plan::new(doc, profile)?;
         let rules: Vec<&str> = plan.rules.iter().map(|r| &*r.0).collect();
         let (findings, outcomes) = self.library.check(doc, plan.schema.as_deref(), &rules, false)?;
@@ -149,14 +149,19 @@ fn rule_message(file: &str, kind: u8, finding: schematron::Finding) -> Message {
 }
 
 /// Kennung des Profils (BT-24). Steht sie mehrfach da, gilt wie bei Mustang die letzte.
-fn profile(doc: &Document) -> Option<&str> {
+fn profile(doc: &Document) -> Load<&str> {
     let named = |id: NodeId| match doc.local_name(id) {
         "CustomizationID" => true,
         "ID" => doc.parent(id).is_some_and(|p| doc.local_name(p) == "GuidelineSpecifiedDocumentContextParameter"),
         _ => false,
     };
     let text = (0..doc.len()).rev().find(|&t| doc.kind(t) == Kind::Text && doc.parent(t).is_some_and(named));
-    text.map(|t| doc.value(t).trim_matches(|c| c <= ' '))
+    match text {
+        // Mustang läse nur eines der Stücke und wählte danach die Regeln.
+        Some(t) if doc.is_split(t) => bad("CDATA oder ein Kommentar teilt die Kennung des Profils (BT-24)."),
+        Some(t) => Ok(doc.value(t).trim_matches(|c| c <= ' ')),
+        None => Ok(""),
+    }
 }
 
 /// Nennt das Profil diese Kennung, allein oder mit einem Zusatz nach `#`?
@@ -321,6 +326,40 @@ mod tests {
         let text = ["<a>".repeat(990), seller, "</a>".repeat(990)].concat();
         assert!(!is_french(&Document::parse_str(text).unwrap()));
         assert!(start.elapsed() < Duration::from_secs(10), "{:?}", start.elapsed());
+    }
+
+    #[test]
+    fn kennung_des_profils() {
+        let profile = |id: &str| {
+            let text = format!(
+                "<Invoice><CustomizationID>alt</CustomizationID><CustomizationID>{id}</CustomizationID></Invoice>"
+            );
+            let doc = Document::parse_without_comments(text.as_bytes()).unwrap();
+            profile(&doc).map(String::from).map_err(|e| e.0)
+        };
+        for (id, want) in [
+            ("urn:a#b", "urn:a#b"),
+            ("\n urn:a&#35;b\t", "urn:a#b"),
+            ("<![CDATA[ urn:a#b ]]>", "urn:a#b"),
+            ("<!--x--><![CDATA[urn:a#b]]><!--x-->", "urn:a#b"),
+            ("", "alt"),
+            ("<![CDATA[]]>", "alt"),
+        ] {
+            assert_eq!(profile(id).as_deref(), Ok(want), "{id}");
+        }
+        for id in [
+            "urn:<![CDATA[a]]>#b",
+            "urn:a<![CDATA[#b]]>",
+            "<![CDATA[urn:a]]>#b",
+            "<![CDATA[urn:a]]><![CDATA[#b]]>",
+            "<![CDATA[]]>urn:a#b",
+            "urn:a#b<![CDATA[]]>",
+            "\n<![CDATA[urn:a#b]]>\n",
+            "urn:a<!--x-->#b",
+        ] {
+            let want = "CDATA oder ein Kommentar teilt die Kennung des Profils (BT-24).";
+            assert_eq!(profile(id).unwrap_err(), want, "{id}");
+        }
     }
 
     #[test]

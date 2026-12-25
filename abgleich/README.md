@@ -12,7 +12,7 @@ Seite nennt die Ergebnisse, die Befehle zum Nachmachen und alle bekannten Unters
 | Vergleich mit | Umfang | Unterschiede |
 |---|---|---|
 | KoSIT-Validator 1.6.3 | 19.979 Berichte | 3 Berichte, nur in der Schreibweise des Dateinamens |
-| Mustang 2.26.0, Rechnung als XML | 20.143 Berichte | 20 andere Urteile, [alle geklärt](#mustang-rechnung-als-xml) |
+| Mustang 2.26.0, Rechnung als XML | 20.143 Berichte | 20 andere Urteile, [alle geklärt](#mustang-rechnung-als-xml); zu 7 Dateien gibt der Prüfkern keines ab |
 | Mustang 2.26.0, Rechnung im PDF | 156 Berichte | kein anderes Urteil |
 | veraPDF 1.30.2 | [Testsammlung von veraPDF](https://github.com/veraPDF/veraPDF-corpus): 2.940 Dateien, je drei Profile | kein anderes Urteil; zu 5 Dateien gibt der Prüfkern keines ab |
 
@@ -28,8 +28,8 @@ Seite nennt die Ergebnisse, die Befehle zum Nachmachen und alle bekannten Unters
 - In über 2 Millionen Läufen mit zufällig beschädigten Dateien stürzte der Prüfkern kein einziges Mal ab.
 
 Ein [gesonderter Abgleich der Verarbeitungsempfehlung](entscheidung.md) untersucht an 1.851 Prüfungen,
-wann `report.decision()` eine Rechnung zur manuellen Prüfung gibt. Er erklärt auch die Unterschiede
-bei XML-Verarbeitungsanweisungen, Profilkennungen mit CDATA und Base64-Anhängen.
+wann `report.decision()` eine Rechnung zur manuellen Prüfung gibt. Er erklärt auch Unterschiede bei
+Base64-Anhängen und zwei, die seither behoben sind: bei XML-Verarbeitungsanweisungen und Profilkennungen mit CDATA.
 
 ## Vorbereitung
 
@@ -147,6 +147,8 @@ Bekannte Unterschiede:
 - **Sehr große oder aufwendige Rechnungen:** Auch hier gibt es kein Ergebnis, siehe
   [Fremde Dateien](../README.md#fremde-dateien).
 - **Angaben zur Datei:** Als Bezug steht nur der Dateiname im Bericht, nicht der ganze Pfad. Die Uhrzeit ist UTC.
+  Die Prüfsumme gilt immer für die ganze Datei. Beim KoSIT-Validator fehlt darin der Rest, wenn er mitten in der Datei
+  zu lesen aufhört.
 - **HTML:** Eingebettete Anlagen erscheinen nicht als Text.
 
 ### Mustang: Rechnung als XML
@@ -161,16 +163,24 @@ cargo run --release --example berichte -- mustang pruefkern-mustang
 ```
 
 Von den 20.143 Berichten sind 14.886 völlig gleich. 20 Urteile weichen ab: Achtmal stürzt Mustang ab, zehnmal hält es
-eine Rechnung nach einer abgebrochenen Regel für gültig, zweimal liest es UTF-16 nicht. Alle Unterschiede gehen auf
+eine Rechnung nach einer abgebrochenen Regel für gültig, zweimal liest es UTF-16 nicht. Eine Datei ist eine Bestellung,
+in sechs teilt ein Kommentar die Profilkennung; zu ihnen gibt der Prüfkern kein Ergebnis. Alle Unterschiede gehen auf
 diese Punkte zurück:
 
 - **Abgebrochene Regeln:** Lässt sich eine Regel nicht auswerten, beendet Mustang die Prüfung ohne Hinweis; gab es bis
   dahin keinen Fehler, lautet das Ergebnis „valid“. Der Prüfkern nennt Regel und Grund (Meldung 22), wertet die
   übrigen Regeldateien noch aus und weist die Rechnung zurück.
-- **Abstürze:** Einige Angaben lassen Mustang beim Nachrechnen abstürzen, z. B. ein Verweis auf ein Dokument ohne Art
-  oder ein fehlendes Profil. Der Prüfkern liefert dann ein Ergebnis.
+- **Abstürze:** Einige Angaben lassen Mustang beim Nachrechnen abstürzen, z. B. ein Verweis auf ein Dokument ohne Art,
+  ein fehlendes Profil oder Leerraum in Base64-Daten. Der Prüfkern liefert dann ein Ergebnis.
 - **Nachrechnen:** Eine unlesbare Zahl nimmt Mustang als 0. Der Prüfkern rechnet dann nicht nach; die Regeln melden
-  den Fehler ohnehin.
+  den Fehler ohnehin. Die Summe der Positionen in Meldung 10 geht bei Mustang nicht auf, wenn eine Rechnung Gruppen oder
+  reine Angaben enthält, denn es zählt sie mit auf. Der Prüfkern nennt nur Positionen, die zur Summe gehören.
+- **Fundstellen:** Stehen in einer Rechnung zwei Präfixe für denselben Namensraum, nennt Mustang bei manchen Regeln die
+  falsche Position. Der Prüfkern zählt gleiche Elemente unabhängig vom Präfix.
+- **Geteilte Profilkennung:** Unterbricht ein CDATA-Abschnitt oder ein Kommentar die Kennung (BT-24), liest Mustang nur
+  einen Teil davon und wählt danach die Regeln. Der Prüfkern gibt kein Ergebnis.
+- **Unlesbares XML:** Mustang meldet dann, die Datei enthalte weder `%PDF` noch `<?xml`, auch wenn das nicht stimmt. Der
+  Prüfkern nennt Zeile und Spalte des Fehlers (Meldung 8).
 - **Bedingung im Bericht (`criterion`):** Geschweifte Klammern in einem Muster wie `[0-9]{2}` verliert Mustang. Der
   Prüfkern zeigt die Bedingung so, wie sie in der Regeldatei steht.
 - **Zähler `fired`:** Mustang nennt nur die Zahl der letzten Regeldatei, der Prüfkern die Summe.

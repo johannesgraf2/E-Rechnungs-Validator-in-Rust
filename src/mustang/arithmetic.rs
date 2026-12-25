@@ -4,7 +4,7 @@
 //! Die offiziellen Regeln prüfen nur, ob die Summen zueinander passen, nicht ob eine Position richtig
 //! gerechnet ist. Rechenweg und Wortlaut folgen Mustang. Das Ergebnis ist ein Hinweis, kein Fehler.
 
-use crate::decimal::{DIVIDE_PRECISION, Decimal};
+use crate::decimal::Decimal;
 use crate::write::Quota;
 use crate::xml::{Document, NodeId};
 use crate::{Load, LoadError};
@@ -90,7 +90,8 @@ impl Invoice<'_> {
         }
         let (mut charges, mut allowances) = (Decimal::ZERO, Decimal::ZERO);
         for id in self.surcharges() {
-            let (charge, value, rate) = self.surcharge(id)?;
+            let Some(charge) = self.is_charge(id, false) else { continue };
+            let (value, rate) = self.surcharge(id)?;
             let side = if charge { &mut charges } else { &mut allowances };
             *side = side.add(&value);
             if let Some(rate) = rate {
@@ -108,7 +109,11 @@ impl Invoice<'_> {
         if calculated == due {
             return Some(groups(&lines));
         }
-        let nets: Vec<String> = lines.iter().map(|l| amount(&l.net)).collect();
+        // Mustang zählt hier auch Gruppen und reine Angaben auf. Dann stimmt die Gleichung nicht.
+        let mut nets: Vec<String> = lines.iter().filter(|l| l.counts()).map(|l| amount(&l.net)).collect();
+        if nets.is_empty() {
+            nets.push(amount(&total));
+        }
         let rounding = rounding.map(|id| format!(" and rounding amount {}", self.text(id).trim_start_matches('+')));
         Some(vec![format!(
             "Arithmetical issue:Payable total in XML is {}, but calculated total is {} with tax basis {} and with \
@@ -147,10 +152,11 @@ impl Invoice<'_> {
         let mut deducted = Decimal::ZERO;
         let holder = find(&[settlement]).unwrap_or(id);
         for surcharge in self.children(holder, &["SpecifiedTradeAllowanceCharge", "AllowanceCharge"]) {
-            let (charge, value, _) = self.surcharge(surcharge)?;
+            let Some(charge) = self.is_charge(surcharge, true) else { continue };
+            let (value, _) = self.surcharge(surcharge)?;
             deducted = if charge { deducted.sub(&value) } else { deducted.add(&value) };
         }
-        let mut net = cents(&quantity.mul(&price).div(&per, DIVIDE_PRECISION)?.sub(&cents(&deducted)));
+        let mut net = cents(&quantity.mul(&price).div_half_up(&per, 18)?.sub(&cents(&deducted)));
 
         let status = document("LineStatusReasonCode");
         if status.as_deref() == Some("GROUP") && net.is_zero() {
@@ -173,11 +179,32 @@ impl Invoice<'_> {
         cii.chain(ubl).flat_map(|id| self.children(id, names))
     }
 
-    /// Zuschlag statt Abschlag? Dazu Betrag und Steuersatz.
-    fn surcharge(&self, id: NodeId) -> Option<(bool, Decimal, Option<Decimal>)> {
+    /// Zuschlag statt Abschlag? `None`: Mustang übergeht den Eintrag.
+    ///
+    /// Erlaubt sind nur `true` und `false`. Alles andere liest Mustang in CII und UBL und bei Positionen (`line`)
+    /// und der ganzen Rechnung verschieden.
+    fn is_charge(&self, id: NodeId, line: bool) -> Option<bool> {
+        let cii = self.doc.local_name(id) == "SpecifiedTradeAllowanceCharge";
+        let find = |id, name| {
+            let mut found = self.children(id, name);
+            if line { found.next() } else { found.last() }
+        };
+        let outer = find(id, &["ChargeIndicator"]);
+        let inner = outer.and_then(|id| find(id, &["Indicator"]));
+        if line && cii && inner.is_none() {
+            return None;
+        }
+        let text = inner.or(outer).map_or_else(String::new, |id| self.raw(id));
+        Some(match (line, cii) {
+            (true, _) => !text.eq_ignore_ascii_case("false"),
+            (false, true) => matches!(text.trim(), "true" | ""),
+            (false, false) => text.trim() != "false",
+        })
+    }
+
+    /// Betrag und Steuersatz eines Zu- oder Abschlags.
+    fn surcharge(&self, id: NodeId) -> Option<(Decimal, Option<Decimal>)> {
         let logistics = self.doc.local_name(id) == "SpecifiedLogisticsServiceCharge";
-        let indicator = self.child(id, &["ChargeIndicator"]).map(|id| self.child(id, &["Indicator"]).unwrap_or(id));
-        let charge = indicator.is_none_or(|id| !self.text(id).eq_ignore_ascii_case("false"));
         let value = self.number(self.child(id, &["ActualAmount", "Amount", "AppliedAmount"])?)?;
         let tax = self.child(id, &["CategoryTradeTax", "TaxCategory", "AppliedTradeTax"]);
         let rate = tax.and_then(|tax| self.child(tax, &["RateApplicablePercent", "ApplicablePercent", "Percent"]));
@@ -185,7 +212,7 @@ impl Invoice<'_> {
             Some(rate) => Some(self.number(rate)?),
             None => (!logistics).then_some(Decimal::ZERO),
         };
-        Some((charge, value, rate))
+        Some((value, rate))
     }
 
     /// Alle Elemente mit einem dieser Namen, gleich in welchem Namensraum.
@@ -255,6 +282,103 @@ fn groups(lines: &[Line]) -> Vec<String> {
 mod tests {
     use super::*;
     use std::time::{Duration, Instant};
+
+    /// Rechnung in CII mit einer Position. Zahlbetrag ist 0, damit immer eine Meldung kommt.
+    fn cii(price: &str, line: &str, header: &str) -> String {
+        format!(
+            "<CrossIndustryInvoice><IncludedSupplyChainTradeLineItem><SpecifiedLineTradeAgreement>\
+             <NetPriceProductTradePrice><ChargeAmount>{price}</ChargeAmount></NetPriceProductTradePrice>\
+             </SpecifiedLineTradeAgreement><SpecifiedLineTradeDelivery><BilledQuantity>1</BilledQuantity>\
+             </SpecifiedLineTradeDelivery><SpecifiedLineTradeSettlement>{line}</SpecifiedLineTradeSettlement>\
+             </IncludedSupplyChainTradeLineItem><ApplicableHeaderTradeSettlement>{header}\
+             <SpecifiedTradeSettlementHeaderMonetarySummation><DuePayableAmount>0</DuePayableAmount>\
+             </SpecifiedTradeSettlementHeaderMonetarySummation></ApplicableHeaderTradeSettlement>\
+             </CrossIndustryInvoice>"
+        )
+    }
+
+    /// Dieselbe Rechnung in UBL.
+    fn ubl(price: &str, line: &str, header: &str) -> String {
+        format!(
+            "<Invoice>{header}<LegalMonetaryTotal><PayableAmount>0</PayableAmount></LegalMonetaryTotal><InvoiceLine>\
+             <InvoicedQuantity>1</InvoicedQuantity>{line}<Price><PriceAmount>{price}</PriceAmount></Price>\
+             </InvoiceLine></Invoice>"
+        )
+    }
+
+    /// Nachgerechneter Zahlbetrag aus der Meldung.
+    fn calculated(xml: String) -> String {
+        let found = check(&Document::parse_str(xml).unwrap()).unwrap();
+        found
+            .first()
+            .map_or("0", |text| text.split("calculated total is ").nth(1).unwrap())
+            .split(' ')
+            .next()
+            .unwrap()
+            .into()
+    }
+
+    /// Stückpreise knapp unter einem halben Cent. Mustang rundet erst auf 18 Stellen, dann auf zwei.
+    #[test]
+    fn rundet_zweimal_wie_mustang() {
+        for (price, want) in [
+            ("0.004999999999999999", "0"),
+            ("0.0049999999999999999", "0.01"),
+            ("1.0049999999999999999", "1.01"),
+            ("0.9949999999999999999", "1.00"),
+            ("0.9949999999999999994", "0.99"),
+        ] {
+            for xml in [cii(price, "", ""), ubl(price, "", "")] {
+                assert_eq!(calculated(xml), want, "{price}");
+            }
+        }
+    }
+
+    /// Zuschlag (11) oder Abschlag (9)? Die Sollwerte stammen von Mustang 2.26.0.
+    #[test]
+    fn schreibweisen_fuer_zuschlag_und_abschlag() {
+        let entry = |value: Option<&str>| {
+            let value = |tag: &str| value.map_or(String::new(), |v| format!("<{tag}>{v}</{tag}>"));
+            let cii =
+                format!("<ChargeIndicator>{}</ChargeIndicator><ActualAmount>1</ActualAmount>", value("Indicator"));
+            let ubl = format!("{}<Amount>1</Amount>", value("ChargeIndicator"));
+            [
+                format!("<SpecifiedTradeAllowanceCharge>{cii}</SpecifiedTradeAllowanceCharge>"),
+                format!("<AllowanceCharge>{ubl}</AllowanceCharge>"),
+            ]
+        };
+        // Position und ganze Rechnung in CII, dann dasselbe in UBL.
+        for (value, want) in [
+            (Some("true"), ["11.00", "11.00", "11.00", "11.00"]),
+            (Some("false"), ["9.00", "9.00", "9.00", "9.00"]),
+            (Some("0"), ["11.00", "9.00", "11.00", "11.00"]),
+            (Some("1"), ["11.00", "9.00", "11.00", "11.00"]),
+            (Some("\n true "), ["11.00", "11.00", "11.00", "11.00"]),
+            (Some("\n false "), ["11.00", "9.00", "11.00", "9.00"]),
+            // Ohne Angabe übergeht Mustang den Eintrag bei Positionen in CII; in UBL stürzt es ab.
+            (None, ["10.00", "11.00", "11.00", "11.00"]),
+        ] {
+            let [c, u] = entry(value);
+            let found = [cii("10", &c, ""), cii("10", "", &c), ubl("10", &u, ""), ubl("10", "", &u)].map(calculated);
+            assert_eq!(found, want, "{value:?}");
+        }
+        let twice = entry(Some("false</Indicator><Indicator>true"))[0].clone();
+        assert_eq!([cii("10", &twice, ""), cii("10", "", &twice)].map(calculated), ["9.00", "11.00"]);
+    }
+
+    /// Zählt keine Position zur Summe, steht hinter dem Gleichheitszeichen trotzdem ein Betrag.
+    #[test]
+    fn nur_gruppen_und_angaben() {
+        let status = "</SpecifiedLineTradeSettlement><AssociatedDocumentLineDocument><LineStatusReasonCode>INFORMATION\
+                      </LineStatusReasonCode></AssociatedDocumentLineDocument><SpecifiedLineTradeSettlement>";
+        let xml = cii("10", status, "").replace(">0</DuePayableAmount>", ">1</DuePayableAmount>");
+        let found = check(&Document::parse_str(xml).unwrap()).unwrap();
+        assert_eq!(
+            found,
+            ["Arithmetical issue:Payable total in XML is 1.00, but calculated total is 0.00 with tax basis 0.00 and \
+              with positions 0.00 = 0.00"]
+        );
+    }
 
     /// Zu jeder Gruppe alle Positionen durchzugehen, dauert bei dieser Menge Minuten.
     #[test]

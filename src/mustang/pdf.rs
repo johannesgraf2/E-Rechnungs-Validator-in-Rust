@@ -120,7 +120,7 @@ impl Validator<'_> {
         if data.is_empty() {
             return failed(3, NO_INVOICE.into());
         }
-        match Document::parse_indexed(data) {
+        match Document::parse_without_comments(data) {
             Ok(doc) => {
                 let mut part = self.xml_part(&doc)?;
                 if matches!(doc.local_name(doc.root_element()), "Invoice" | "CreditNote") {
