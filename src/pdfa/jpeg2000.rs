@@ -85,6 +85,11 @@ impl<'d> Jpeg2000<'d> {
         self.number() == Some(12)
     }
 
+    /// Alle Farbprofile, die das Bild enthält.
+    pub fn profiles(&self) -> impl Iterator<Item = &'d [u8]> {
+        self.colors.iter().filter(|color| color.method == 2).map(|color| color.content)
+    }
+
     /// Farbprofil, das den Farbraum bestimmt. Eine Nummer geht vor.
     pub fn profile(&self) -> Option<&'d [u8]> {
         self.valid().find(|color| color.method == 2 && self.number().is_none()).map(|color| color.content)

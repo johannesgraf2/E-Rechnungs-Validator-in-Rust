@@ -138,8 +138,10 @@ impl<'a> Color<'a> {
 }
 
 impl IccProfile {
-    pub fn read(data: &[u8]) -> IccProfile {
-        IccProfile {
+    /// Liest ein Profil, das in `file` steckt.
+    pub fn read(file: &File, data: &[u8]) -> Load<IccProfile> {
+        check_texts(file, data)?;
+        Ok(IccProfile {
             class: data.get(12..16).map(latin1),
             space: data.get(16..20).map(latin1),
             version: data.get(8..10).map(|version| {
@@ -147,7 +149,7 @@ impl IccProfile {
                 let minor = f64::from(version[1] >> 4);
                 f64::from(version[0]) + minor / if minor < 10.0 { 10.0 } else { 100.0 }
             }),
-        }
+        })
     }
 
     /// Anzahl der Farbkanäle; `None`, wenn das Profil keinen bekannten Farbraum nennt.
@@ -160,6 +162,30 @@ impl IccProfile {
             space => space.strip_suffix("CLR")?.chars().next()?.to_digit(16).filter(|channels| *channels > 1),
         }
     }
+}
+
+/// veraPDF liest auch, wie ein Profil heißt und wem es gehört. An einer unmöglichen Länge scheitert dabei die ganze
+/// Prüfung.
+fn check_texts(file: &File, data: &[u8]) -> Load<()> {
+    let number = |at: usize| {
+        let bytes = data.get(at..).and_then(|rest| rest.first_chunk());
+        bytes.map_or(0, |bytes| u32::from_be_bytes(*bytes) as usize)
+    };
+    let entries = (132..data.len()).step_by(12).take(number(128));
+    for entry in entries.filter(|&entry| data[entry..].starts_with(b"desc") || data[entry..].starts_with(b"cprt")) {
+        let start = number(entry + 4);
+        let lengths = match data.get(start..start.saturating_add(4)) {
+            Some(b"desc") => start + 8..start + 9,
+            // Mehrere Sprachen, je mit Länge und Stelle des Texts
+            Some(b"mluc") => start + 20..start + 20 + 12 * number(start + 8).min(data.len() / 12),
+            _ => continue,
+        };
+        file.spend(lengths.len() / 12)?;
+        if lengths.step_by(12).any(|at| number(at) > data.len()) {
+            return Err(file.suspect("Ein Farbprofil im PDF ist beschädigt."));
+        }
+    }
+    Ok(())
 }
 
 impl<'a> Walk<'a> {
@@ -297,7 +323,7 @@ impl<'a> Walk<'a> {
         if let Some(known) = self.profiles.get(&stream.key) {
             return Ok(known.clone());
         }
-        let profile = IccProfile::read(&self.file.content(stream)?);
+        let profile = IccProfile::read(self.file, &self.file.content(stream)?)?;
         self.profiles.insert(stream.key, profile.clone());
         Ok(profile)
     }
@@ -492,19 +518,43 @@ fn same_entries(file: &File, a: &Dict, b: &Dict, depth: usize) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::font::tests::empty;
 
     #[test]
     fn liest_den_kopf_von_farbprofilen() {
+        let file = empty();
         let profile = |major, minor| {
             let mut data = [0; 128];
             data[8..10].copy_from_slice(&[major, minor]);
             data[12..20].copy_from_slice(b"mntrRGB ");
             data
         };
-        let read = |major, minor| IccProfile::read(&profile(major, minor)).version;
+        let read = |major, minor| IccProfile::read(&file, &profile(major, minor)).unwrap().version;
         assert_eq!([read(2, 0x10), read(4, 0x40), read(4, 0xF0)], [Some(2.1), Some(4.4), Some(4.15)]);
         // Jede Angabe zählt für sich, soweit die Daten reichen.
-        let cut = IccProfile::read(&profile(4, 0x40)[..16]);
+        let cut = IccProfile::read(&file, &profile(4, 0x40)[..16]).unwrap();
         assert_eq!((cut.class.as_deref(), cut.space, cut.version), (Some("mntr"), None, Some(4.4)));
+    }
+
+    #[test]
+    fn unmoegliche_texte_in_farbprofilen() {
+        let file = empty();
+        let is_readable = |tag: &[u8; 4], content: &[u8]| {
+            let header = [&[0; 131][..], &[1], tag, &[0, 0, 0, 144, 0, 0, 0, 99], content].concat();
+            IccProfile::read(&file, &header).is_ok()
+        };
+        // In Version 2 steht vor dem Text seine Länge, danach gibt es ihn in mehreren Sprachen.
+        let old = |length: u32| [b"desc\0\0\0\0", &length.to_be_bytes()[..], b"sRGB\0"].concat();
+        let new = |length: u32| {
+            let languages = [b"deDE\0\0\0\x08\0\0\0\x28enUS", &length.to_be_bytes()[..], b"\0\0\0\x28"].concat();
+            [b"mluc\0\0\0\0\0\0\0\x02\0\0\0\x0C", &languages[..], b"\0s\0R\0G\0B"].concat()
+        };
+        assert!(is_readable(b"desc", &old(5)) && is_readable(b"cprt", &new(8)));
+        for length in [1000, 1 << 31, u32::MAX] {
+            assert!(!is_readable(b"desc", &old(length)) && !is_readable(b"cprt", &new(length)));
+            // Andere Marken liest veraPDF nicht.
+            assert!(is_readable(b"dmnd", &old(length)));
+        }
+        assert!(is_readable(b"desc", b"") && is_readable(b"desc", b"text\0\0\0\0sRGB\0"));
     }
 }

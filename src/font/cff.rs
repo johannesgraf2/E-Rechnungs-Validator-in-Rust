@@ -145,9 +145,12 @@ impl Settings {
     }
 
     /// Stehen vor diesen Schlüsseln, wo immer sie vorkommen, genug Zahlen? Sonst ist die Schrift unbrauchbar.
-    fn require(self, needed: &[(u16, usize)]) -> Parsed<Settings> {
+    /// Schlüssel 4 (Weight) muss zudem einen Text nennen, den es gibt; so viele bringt die Schrift selbst mit.
+    fn require(self, needed: &[(u16, usize)], strings: usize) -> Parsed<Settings> {
+        let texts = 0.0..(CFF_STRINGS.len() + strings) as f64;
         let is_enough = |(key, numbers): &(u16, Vec<f64>)| {
             needed.iter().all(|(needed, count)| needed != key || numbers.len() >= *count)
+                && (*key != 4 || numbers.last().is_some_and(|number| texts.contains(&number.trunc())))
         };
         if self.0.iter().all(is_enough) { Ok(self) } else { Err(Flaw::Broken) }
     }
@@ -222,7 +225,7 @@ impl<'a> Cff<'a> {
         }
         let top = Settings::read(file, data, fonts.place(0))?;
         let is_cid = top.0.iter().any(|(key, _)| *key == ROS);
-        let top = top.require(if is_cid { &NEEDED_WITH_CIDS } else { &NEEDED })?;
+        let top = top.require(if is_cid { &NEEDED_WITH_CIDS } else { &NEEDED }, strings.count)?;
         let programs = Index::read(file, &mut Reader::new(data, top.place(17).ok_or(Flaw::Broken)?))?;
         let scale = top.scale();
         let mut program_type = top.number(0x0C06).unwrap_or(2.0);
@@ -235,7 +238,7 @@ impl<'a> Cff<'a> {
                 return unclear("Eine Schrift im PDF hat zu viele Gruppen.");
             }
             for i in 0..list.count {
-                let settings = Settings::read(file, data, list.place(i))?.require(&NEEDED_WITH_CIDS)?;
+                let settings = Settings::read(file, data, list.place(i))?.require(&NEEDED_WITH_CIDS, strings.count)?;
                 // Was einer Gruppe fehlt, übernimmt veraPDF von der davor.
                 program_type = settings.number(0x0C06).unwrap_or(program_type);
                 let subroutines = parts.last().map_or(Index::default(), |part| part.subroutines);
@@ -607,10 +610,13 @@ mod tests {
         assert_eq!(read(&[12]), "kein Urteil: Eine Schrift im PDF bricht mitten in einer Angabe ab.");
         assert_eq!(read(&[139; 0x10000]), "kein Urteil: In einer Schrift im PDF sind die Angaben zu lang.");
         let enough = |data: &[u8]| {
-            Settings::read(&file, data, 0..data.len()).unwrap_or(Settings(Vec::new())).require(&NEEDED).is_ok()
+            Settings::read(&file, data, 0..data.len()).unwrap_or(Settings(Vec::new())).require(&NEEDED, 2).is_ok()
         };
         assert!(enough(&[140, 17, 5, 140, 140, 18]));
         assert!(!enough(&[140, 17, 17]));
         assert!(!enough(&[140, 18]));
+        // Zwei eigene Texte haben die Nummern 391 und 392.
+        assert!(enough(&[138, 139, 4, 28, 1, 136, 4]));
+        assert!(!enough(&[139, 138, 4]) && !enough(&[28, 1, 137, 4]));
     }
 }

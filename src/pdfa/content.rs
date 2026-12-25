@@ -336,7 +336,11 @@ impl<'a> Content<'a> {
                     self.state.font = self.font(file, name);
                 }
             }
-            b"Tr" => self.state.rendering_mode = operands.last().and_then(Object::integer).unwrap_or(0),
+            b"Tr" => {
+                // veraPDF rechnet mit 32 Bit. Was es nicht gibt, gilt als 0.
+                let mode = operands.last().and_then(Object::integer).map(|mode| i64::from(mode as i32));
+                self.state.rendering_mode = mode.filter(|mode| (0..=7).contains(mode)).unwrap_or(0);
+            }
             // Zeichen, die ihre Farbe vom Text bekommen
             b"d1" => self.state.colorless = true,
             b"cs" | b"scn" | b"g" | b"rg" | b"k" => {

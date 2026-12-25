@@ -4,7 +4,7 @@
 //! Wo die Norm etwas offen lässt oder eine Tabelle gegen sie verstößt, gilt die Lesart von veraPDF.
 
 use super::{Flaw, Parsed, unclear};
-use crate::pdf::lexer::{Lexer, Token};
+use crate::pdf::lexer::{Lexer, Token, is_eol, is_space};
 use crate::pdf::{Object, latin1};
 use crate::{Load, bad};
 use std::collections::{BTreeMap, HashMap};
@@ -336,6 +336,12 @@ impl CMap {
 
 /// Nächstes Stück einer Tabelle.
 fn token<'a>(lexer: &mut Lexer<'a>) -> Parsed<Token<'a>> {
+    lexer.take(is_space);
+    while lexer.eat(b"%") {
+        // Hier endet ein Kommentar für veraPDF auch an einem Seitenvorschub.
+        lexer.take(|byte| !is_eol(byte) && byte != 0x0C);
+        lexer.take(is_space);
+    }
     match lexer.token()? {
         // Eine geschweifte Klammer beginnt in PostScript ein Programm, `#` folgt auf die Basis einer Zahl.
         Token::Word([b'>' | b'{' | b'#', ..]) => unclear("In einer CMap im PDF steht ein ungewöhnliches Zeichen."),
@@ -543,6 +549,7 @@ mod tests {
             "2 beginbfrange <41> <41> [<0041> <0042>] <42> <42> <0042> endbfrange",
             "1 beginbfrange <41> <42> x endbfrange",
             "1 1 add pop",
+            "% x\u{C}1 1 add pop",
             "{1}",
             "foo dup",
             "currentdict defineresource pop",

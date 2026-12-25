@@ -96,7 +96,7 @@ fn u16_at(data: &[u8], pos: usize) -> Parsed<u16> {
 }
 
 #[cfg(test)]
-mod tests {
+pub(crate) mod tests {
     use super::{Flaw, Parsed};
     use crate::pdf::File;
 
@@ -110,7 +110,7 @@ mod tests {
     }
 
     /// Was herauskommt, oder warum nichts.
-    pub fn outcome(parsed: Parsed<String>) -> String {
+    pub(super) fn outcome(parsed: Parsed<String>) -> String {
         match parsed {
             Ok(text) => text,
             Err(Flaw::Broken) => "verworfen".into(),

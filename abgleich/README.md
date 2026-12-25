@@ -333,8 +333,9 @@ Urteil kommen, hält sich der Prüfkern auch dann an veraPDF.
   auf einer anderen Seite über einen anderen Eintrag da, bleiben falsche Breiten dort unbemerkt.
 - **TrueType, Aufbau:** Von einer Tabelle zählt nur, wo sie anfängt, nicht die angegebene Länge. Reicht `head`,
   `hhea`, `hmtx`, `maxp`, `cmap` oder `post` über das Ende der Datei, ist die Schrift unbrauchbar und gilt als nicht
-  eingebettet; ebenso ohne `hhea` oder `hmtx` und bei Sammlungen (`ttcf`). Fehlt `head`, gelten 2048 Einheiten, fehlt
-  `maxp`, so viele Zeichen wie Breiten. `glyf`, `loca`, `OS/2` und `name` liest veraPDF nicht.
+  eingebettet; ebenso ohne `hhea` oder `hmtx` und bei Sammlungen (`ttcf`). Bei `post` in der Fassung 2.0 zählt dafür
+  auch die angegebene Länge. Fehlt `head`, gelten 2048 Einheiten, fehlt `maxp`, so viele Zeichen wie Breiten. `glyf`,
+  `loca`, `OS/2` und `name` liest veraPDF nicht.
 - **TrueType, Breiten:** Zeichen ohne eigene Breite sind so breit wie das letzte mit einer; solche, die es gar nicht
   gibt, so breit wie das erste. In OpenType-Schriften mit CFF gelten die Breiten aus `hmtx`.
 - **TrueType, Zuordnung:** `cmap` zählt in den Formaten 0, 4 und 6, `post` in den Fassungen 2.0 und 2.5. In 2.5 liest
@@ -343,9 +344,9 @@ Urteil kommen, hält sich der Prüfkern auch dann an veraPDF.
   für (3,0) stammt vom ersten Code darin. Als vorhanden zählt ein Zeichen nur über (3,0) oder, wenn es die nicht gibt,
   (1,0).
 - **TrueType, andere Schriften:** Der Name des Zeichens führt über (3,1), sonst (1,0), sonst `post` zum Zeichen.
-- **CFF, Aufbau:** Eine abgeschnittene Zahl oder ein Verzeichnis (INDEX), das über das Ende reicht, macht die ganze
-  Schrift unbrauchbar. Steht eine Angabe mehrfach da, gilt die letzte. Zahlen vor `ROS` zählen auch noch zur nächsten
-  Angabe. Allgemeine Breiten kürzt veraPDF auf ganze Zahlen.
+- **CFF, Aufbau:** Eine abgeschnittene Zahl, ein Verzeichnis (INDEX), das über das Ende reicht, oder eine Strichstärke
+  (`Weight`), deren Text es nicht gibt, macht die ganze Schrift unbrauchbar. Steht eine Angabe mehrfach da, gilt die
+  letzte. Zahlen vor `ROS` zählen auch noch zur nächsten Angabe. Allgemeine Breiten kürzt veraPDF auf ganze Zahlen.
 - **CFF, Zeichenprogramme:** Aufrufe von Unterprogrammen, die es nicht gibt, und ein `return` ohne Aufruf bewirken
   nichts. Hat eine Gruppe keine Unterprogramme, gelten die der Gruppe davor. Bei `CharstringType 1` steht die Breite
   in `hsbw` oder `sbw`, bei unbekannten Typen ist sie um 1 kleiner als die allgemeine.
@@ -358,6 +359,7 @@ Urteil kommen, hält sich der Prüfkern auch dann an veraPDF.
   zehnmal verschachtelt, gibt es keine Breite.
 - **Type 3:** Ein Zeichen nennt seine Breite nur dann, wenn `d0` als drittes oder `d1` als siebtes Wort dasteht.
 - **Zeichentabellen (CMaps):** Überschneiden sich zwei Bereiche, gilt der erste. Ist einer falsch aufgebaut, zählt keiner.
+  Ein Kommentar endet auch bei einem Seitenvorschub (`0C`).
 - **Kodierung:** In `/Differences` zählen nur ganze Zahlen als Code, `65.0` nicht.
 - **Zeichenliste (`/CharSet`):** Zwischen den Namen dürfen Leerraum und Kommentare stehen. Ein leerer Name oder etwas
   anderes als ein Name macht die Liste falsch (6.2.11.4.2-1).
@@ -440,6 +442,9 @@ nicht sicher lesen kann, könnte einen davon aufheben. Betroffen sind:
 - **Schriften:** CMaps, die beschädigt sind, zwei verschiedene andere ergänzen oder über mehr als acht Stufen aufeinander
   aufbauen; CFF-Schriften, deren Verzeichnisse (INDEX) durcheinander sind oder deren Zeichenliste nicht aufgeht;
   Type-1-Schriften, denen der Schluss fehlt; Breiten (`/W`), die keine Zahlen sind
+- **Unterschriften,** die beschädigt oder ungewöhnlich aufgebaut sind: ohne feste Längen (BER statt DER), mit der Kennung
+  des Schlüssels statt der Nummer des Zertifikats, mit eigenen Sperrlisten, unbekannten Angaben oder anderen Verfahren als
+  RSA und ECDSA auf P-256, P-384 und P-521
 - **Metadaten** mit einer DTD, in XML 1.1 oder in UTF-32 ohne Kennung am Anfang, außerdem solche, die den Typ `XPath`
   erklären
 - alles, was eine der [Grenzen für fremde Dateien](../README.md#fremde-dateien) überschreitet

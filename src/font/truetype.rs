@@ -1,6 +1,6 @@
 //! Liest TrueType- und OpenType-Schriften.
 //!
-//! Wie lang eine Tabelle laut Verzeichnis ist, zählt wie bei veraPDF nicht, nur wo sie anfängt. Endet die Datei
+//! Wie lang eine Tabelle laut Verzeichnis ist, zählt wie bei veraPDF meist nicht, nur wo sie anfängt. Endet die Datei
 //! mitten in einer Angabe, die der Prüfkern braucht, ist die ganze Schrift unbrauchbar.
 
 use super::encoding::MACINTOSH;
@@ -57,11 +57,16 @@ fn table<'a>(data: &'a [u8], name: &[u8; 4]) -> Parsed<Option<&'a [u8]>> {
     data.get(Reader::new(entry, 8).uint(4)?..).map(Some).ok_or(Flaw::Broken)
 }
 
-/// Schriftprogramm im Format CFF in einer OpenType-Schrift. Hier zählt auch die Länge der Tabelle.
+/// Inhalt einer Tabelle, bei der auch die Länge zählt. Sie darf nicht über das Ende der Datei hinausreichen.
+fn whole_table<'a>(data: &'a [u8], name: &[u8; 4]) -> Parsed<&'a [u8]> {
+    let mut place = Reader::new(entry(data, name)?.ok_or(Flaw::Broken)?, 8);
+    let (start, length) = (place.uint(4)?, place.uint(4)?);
+    Reader::new(data, start).take(length)
+}
+
+/// Schriftprogramm im Format CFF in einer OpenType-Schrift.
 pub fn outlines(data: &[u8]) -> Option<&[u8]> {
-    let mut place = Reader::new(entry(data, b"CFF ").ok()??, 8);
-    let (start, length) = (place.uint(4).ok()?, place.uint(4).ok()?);
-    Reader::new(data, start).take(length).ok()
+    whole_table(data, b"CFF ").ok()
 }
 
 impl<'a> TrueType<'a> {
@@ -78,7 +83,7 @@ impl<'a> TrueType<'a> {
         let metrics = Reader::new(table(data, b"hmtx")?.ok_or(Flaw::Broken)?, 0).take(4 * count)?.as_chunks().0;
         let glyphs = table(data, b"maxp")?.map_or(Ok(count), |maxp| u16_at(maxp, 4).map(usize::from))?;
         let maps = table(data, b"cmap")?.map_or(Ok(Vec::new()), |cmap| maps(file, cmap))?;
-        let names = table(data, b"post")?.map_or(Ok(Vec::new()), |post| names(file, post, glyphs))?;
+        let names = names(file, data, glyphs)?;
         let effort = (names.len() + maps.iter().map(|map| 1 + map.ranges.len()).sum::<usize>()) / 8;
         Ok(TrueType { maps, glyphs, metrics, units_per_em: units_per_em.into(), names, effort })
     }
@@ -104,10 +109,12 @@ impl<'a> TrueType<'a> {
 
 /// Namen aller Zeichen nach der Tabelle `post`. Mit Version 1 meint die Schrift die übliche Reihenfolge der
 /// Zeichen; die übergeht der Prüfkern wie veraPDF.
-fn names<'a>(file: &File, post: &'a [u8], glyphs: usize) -> Parsed<Vec<&'a [u8]>> {
+fn names<'a>(file: &File, data: &'a [u8], glyphs: usize) -> Parsed<Vec<&'a [u8]>> {
+    let Some(post) = table(data, b"post")? else { return Ok(Vec::new()) };
     let mut reader = Reader::new(post, 32);
     match Reader::new(post, 0).uint(4) {
         Ok(0x0002_0000) => {
+            whole_table(data, b"post")?;
             let count = usize::from(reader.u16()?);
             file.spend(count)?;
             file.store(size_of::<&[u8]>() * count)?;
@@ -212,5 +219,35 @@ impl Range<'_> {
             },
             Glyphs::Bytes(glyphs) => glyphs[index].into(),
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::super::tests::empty;
+    use super::*;
+
+    /// Schrift mit einem Zeichen, das `A` heißt. Die Tabelle mit dem Namen steht am Ende; im Verzeichnis ist sie um
+    /// `excess` Bytes länger.
+    fn font(version: u8, excess: u32) -> Vec<u8> {
+        let hhea = [&[0; 34][..], &[0, 1]].concat();
+        let post = [&[0, version, 0, 0][..], &[0; 28], &[0, 1, 1, 2, 1, b'A']].concat();
+        let (mut directory, mut content) = (vec![0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0], Vec::new());
+        for (name, table, excess) in [(b"hhea", hhea, 0), (b"hmtx", vec![1, 0, 0, 0], 0), (b"post", post, excess)] {
+            let (start, length) = (60 + content.len() as u32, table.len() as u32 + excess);
+            directory.extend([&name[..], &[0; 4], &start.to_be_bytes(), &length.to_be_bytes()].concat());
+            content.extend(table);
+        }
+        [directory, content].concat()
+    }
+
+    #[test]
+    fn laenge_der_tabelle_mit_den_namen() {
+        let name = |version, excess| {
+            TrueType::read(&empty(), &font(version, excess)).unwrap().map(|font| font.named("A").is_some())
+        };
+        assert_eq!((name(2, 0), name(3, 0)), (Some(true), Some(false)));
+        // Reicht sie über das Ende hinaus, ist die Schrift unbrauchbar, aber nur, wenn es Namen zu lesen gibt.
+        assert_eq!((name(2, 1), name(3, 1)), (None, Some(false)));
     }
 }

@@ -468,7 +468,9 @@ impl<'a> Walk<'a> {
             walk.check(Kind::PDSignature, &|_| covers_file(file, dict).into())?;
             if let Some(contents) = file.get(dict, "Contents").string() {
                 file.spend(contents.len() / 4)?;
-                let found = cms::read(contents);
+                let Some(found) = cms::read(contents) else {
+                    return Err(file.suspect("Eine Unterschrift im PDF ist beschädigt oder ungewöhnlich."));
+                };
                 walk.at("Contents", 0, Label::None, |walk| {
                     walk.check(Kind::PKCSDataObject, &|name| match name {
                         "SignerInfoCount" => found.signers.into(),

@@ -28,6 +28,19 @@ Die Schriften heißen `Sonde` und haben nur wenige Zeichen mit einfachen Formen.
 [fontTools](https://github.com/fonttools/fonttools) oder Byte für Byte. Die Unterschriften in
 `dokument.pdf` beruhen auf einem selbst ausgestellten Zertifikat (`CN=Beispiel`) und bestätigen nichts.
 
+## Unterschriften
+
+Die Dateien in `cms/` sind einzelne Unterschriften, wie sie in einem PDF unter `/Contents` stehen (CMS in DER). Die
+Tests setzen sie in kleine PDF-Dateien ein und beschädigen sie. Erzeugt sind sie mit [OpenSSL](https://www.openssl.org/)
+und selbst ausgestellten Zertifikaten auf erfundene Namen; auch sie bestätigen nichts.
+
+| Datei | Inhalt |
+|---|---|
+| `p256.der` | ECDSA mit der Kurve P-256 |
+| `rsa.der` | RSA |
+| `pss.der` | RSASSA-PSS |
+| `zeitstempel.der` | Zeitstempel (RFC 3161) |
+
 ## Verschlüsselte Dateien
 
 Die Dateien in [`../pdf`](../pdf) haben alle denselben Inhalt. Verschlüsselt sind sie mit

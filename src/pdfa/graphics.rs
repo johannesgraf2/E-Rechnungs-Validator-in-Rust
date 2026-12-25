@@ -170,6 +170,10 @@ impl<'a> Walk<'a> {
             let stream = file.resolve(object).stream().filter(|_| is_jpeg);
             let data = stream.map(|stream| file.packed(stream, &filters)).transpose()?;
             let jpeg = data.as_deref().map(Jpeg2000::read);
+            // Auch Profile, die nicht gelten, liest veraPDF.
+            for profile in jpeg.iter().flat_map(Jpeg2000::profiles) {
+                IccProfile::read(file, profile)?;
+            }
             // Masken haben keine Farbe.
             if kind == "PDXImage" {
                 walk.image_color(dict, dict.raw("ColorSpace"), jpeg.as_ref(), content)?;
@@ -257,7 +261,7 @@ impl<'a> Walk<'a> {
             // Ohne Angabe gilt der Farbraum, den das Bild selbst nennt.
             (_, Some(jpeg)) if jpeg.is_cmyk() => self.color("imageCS", Color::Cmyk.or_default(file, scope), content),
             (_, Some(jpeg)) => {
-                let profile = IccProfile::read(jpeg.profile().unwrap_or_default());
+                let profile = IccProfile::read(file, jpeg.profile().unwrap_or_default())?;
                 let Some(channels) = profile.channels() else { return Ok(()) };
                 self.icc_based("imageCS", 0, &NULL, &profile, channels == 4, content.overprint)
             }

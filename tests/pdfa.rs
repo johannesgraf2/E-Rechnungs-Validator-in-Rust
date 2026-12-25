@@ -121,6 +121,17 @@ fn deutet_werte_der_falschen_art_wie_verapdf() {
 }
 
 #[test]
+fn unbekannte_art_text_zu_zeigen() {
+    let page = "<</Type /Page /Parent 2 0 R /Contents 4 0 R /Resources <</Font <</F 5 0 R>>>>>>";
+    let file = Pdf::new().object(3, page).object(5, "<</Type /Font /Subtype /Type1 /BaseFont /Helvetica>>");
+    // veraPDF rechnet mit 32 Bit und nimmt statt Unbekanntem 0.
+    for (mode, meant) in [("3", "3"), ("7", "7"), ("8", "0"), ("-1", "0"), ("4294967299", "3")] {
+        let data = file.clone().stream(4, "", format!("BT /F 9 Tf {mode} Tr (a) Tj ET").as_bytes()).build();
+        assert_eq!(property(&data, "PDType1Font", "renderingMode"), meant, "{mode}");
+    }
+}
+
+#[test]
 fn eingebettete_dateien_zaehlen_nur_unter_ihren_namen() {
     for (entries, count) in [
         ("/F 6 0 R", 1),
@@ -261,6 +272,21 @@ fn zu_unlesbarem_gibt_es_kein_urteil() {
             assert_eq!(pdf(&format!("{start}{rest}")).unwrap_err().to_string(), message);
         }
     }
+}
+
+#[test]
+fn unterschriften() {
+    let pdf = |contents: &str| {
+        run(&Pdf::new()
+            .object(1, "<</Type /Catalog /Pages 2 0 R /AcroForm <</Fields [4 0 R]>>>>")
+            .object(4, &format!("<</FT /Sig /T (x) /V <</Type /Sig /ByteRange [0 9 9 9] /Contents <{contents}>>>>>"))
+            .build())
+    };
+    let signature = std::fs::read("tests/pdfa/cms/p256.der").unwrap();
+    let signature: String = signature.iter().map(|byte| format!("{byte:02X}")).collect();
+    assert!(pdf(&signature).is_ok() && pdf("00000000").is_ok());
+    let error = pdf(&signature[..signature.len() - 2]).unwrap_err().to_string();
+    assert_eq!(error, "Eine Unterschrift im PDF ist beschädigt oder ungewöhnlich.");
 }
 
 #[test]
