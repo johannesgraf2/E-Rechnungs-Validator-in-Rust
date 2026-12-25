@@ -7,14 +7,14 @@
 
 Der Prüfkern stellt fest, ob eine E-Rechnung (XRechnung, ZUGFeRD, Factur-X) den Vorgaben entspricht. Er wendet
 dieselben offiziellen Regeldateien an wie die beiden verbreiteten Java-Werkzeuge und kommt zum selben Ergebnis.
-Er ist aber ein einzelnes Programm, das ohne Java auskommt, und braucht je Rechnung rund eine Zehntelsekunde
-statt mehrerer Sekunden.
+Er ist aber ein einzelnes, in Rust geschriebenes Programm, das ohne Java auskommt, und braucht je Rechnung rund eine
+Zehntelsekunde statt mehrerer Sekunden.
 
 Es gibt zwei Prüfungen. Jede entspricht einem der Werkzeuge, und sie ergänzen sich:
 
 | | `pruefkern kosit` | `pruefkern mustang` |
 |---|---|---|
-| **Vorbild** | [KoSIT-Validator](https://github.com/itplr-kosit/validator) 1.6.3 | [Mustang](https://github.com/ZUGFeRD/mustangproject) 2.26.0 mit [veraPDF](https://verapdf.org/) |
+| **Vorbild (Java)** | [KoSIT-Validator](https://github.com/itplr-kosit/validator) 1.6.3 | [Mustang](https://github.com/ZUGFeRD/mustangproject) 2.26.0 mit [veraPDF](https://verapdf.org/) |
 | **Rechnungen** | XRechnung und EN 16931, als XML | XRechnung und alle Profile von ZUGFeRD und Factur-X, als XML oder im PDF |
 | **Geprüft wird** | Aufbau (XML Schema) und Regeln (Schematron) | Aufbau, Regeln und Beträge; beim PDF auch das Format PDF/A-3, die Metadaten und die eingebettete Rechnung |
 | **Ergebnis** | Empfehlung nach den Vorgaben der KoSIT: annehmen oder zurückweisen | gültig oder ungültig |
@@ -71,19 +71,21 @@ zugferd.pdf: gültig
 
 ## Tempo
 
-So lange dauert ein Aufruf mit einer Rechnung, vom Start des Programms bis zum fertigen Bericht:
+Eine einzelne Rechnung prüft der Prüfkern rund 30- bis 80-mal so schnell wie die Java-Werkzeuge. So lange dauert ein
+Aufruf, vom Start des Programms bis zum fertigen Bericht. **Fett** stehen die Zeiten des Prüfkerns, links daneben die
+des Java-Werkzeugs, dem die Prüfung entspricht:
 
-| Rechnung als XML | KoSIT-Validator | `pruefkern kosit` | Mustang | `pruefkern mustang` |
+| Rechnung als XML | KoSIT-Validator<br>(Java) | Prüfkern (Rust)<br>`pruefkern kosit` | Mustang<br>(Java) | Prüfkern (Rust)<br>`pruefkern mustang` |
 |---|--:|--:|--:|--:|
-| Factur-X, Profil EN 16931 | 5,8 s | 0,08 s | 2,7 s | 0,07 s |
-| XRechnung (CII) | 6,0 s | 0,08 s | 2,7 s | 0,09 s |
-| XRechnung (UBL) | 6,0 s | 0,08 s | 3,0 s | 0,07 s |
-| XRechnung (UBL) mit Fehlern | 6,3 s | 0,08 s | 2,9 s | 0,08 s |
+| Factur-X, Profil EN 16931 | 5,8 s | **0,08 s** | 2,7 s | **0,07 s** |
+| XRechnung (CII) | 6,0 s | **0,08 s** | 2,7 s | **0,09 s** |
+| XRechnung (UBL) | 6,0 s | **0,08 s** | 3,0 s | **0,07 s** |
+| XRechnung (UBL) mit Fehlern | 6,3 s | **0,08 s** | 2,9 s | **0,08 s** |
 
-| Rechnung im PDF | Mustang | `pruefkern mustang` |
+| Rechnung im PDF | Mustang<br>(Java) | Prüfkern (Rust)<br>`pruefkern mustang` |
 |---|--:|--:|
-| Beispieldateien, rund 24 KB | 4,4 bis 5,0 s | 0,07 bis 0,10 s |
-| 122 echte Rechnungen | nicht gemessen | 0,09 s; die langsamste 0,36 s |
+| Beispieldateien, rund 24 KB | 4,4 bis 5,0 s | **0,07 bis 0,10 s** |
+| 122 echte Rechnungen | nicht gemessen | **0,09 s**; die langsamste 0,36 s |
 
 Gemessen auf einem Notebook mit 8 Kernen unter Windows, mit Java 21. Jeder Aufruf ist ein eigener Prozess.
 Angegeben ist der Median aus 21 Aufrufen, bei Java aus 3.
@@ -128,7 +130,8 @@ Prüfkern nennt dann den Grund und gibt kein Ergebnis aus.
 - **Beschädigte PDF-Dateien** repariert der Prüfkern nicht. Lässt sich eine Datei gar nicht öffnen, auch wegen
   eines Kennworts, ist sie ungültig, und der Bericht nennt den Grund. Kann er nur einen Teil nicht sicher lesen,
   gibt es kein Ergebnis, auch wenn schon Verstöße gefunden sind: Das Fehlende könnte sie aufheben.
-- **Elektronische Unterschriften** prüft er nicht auf Echtheit, sondern nur auf die Form, die PDF/A verlangt.
+- **Elektronische Unterschriften** prüft er nicht auf Echtheit, sondern nur auf die Form, die PDF/A verlangt. Ist
+  eine Unterschrift beschädigt oder ungewöhnlich aufgebaut, gibt es kein Ergebnis.
 - **Bestellungen (Order-X)** kennt er nicht.
 
 Kommt der Prüfkern zu einem anderen Ergebnis als sein Vorbild und steht das nicht bei den
