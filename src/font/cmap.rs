@@ -166,6 +166,8 @@ impl CMap {
         let mut entries = Entries::default();
         let lexer = &mut Lexer::new(data, 0);
         let mut previous = Token::End;
+        // So viele ganze Zahlen stehen unmittelbar davor.
+        let mut numbers = 0;
         loop {
             let current = token(lexer)?;
             match (&current, previous) {
@@ -184,7 +186,13 @@ impl CMap {
                     }
                 }
                 // Wie viele Einträge ein Abschnitt hat, steht davor. Steht dort etwas anderes, liest veraPDF keinen.
-                (Token::Word(section), Token::Object(Object::Integer(count))) if SECTIONS.contains(section) => {
+                // Ein leerer Abschnitt beginnt für veraPDF auch mit `begin` allein oder mit einem fremden Namen.
+                (Token::Word(section), Token::Object(Object::Integer(count)))
+                    if SECTIONS.contains(section) || section.starts_with(b"begin") && count as i32 <= 0 =>
+                {
+                    if numbers > 1 {
+                        return unclear("In einer CMap im PDF stehen vor einem Abschnitt mehrere Zahlen.");
+                    }
                     for left in (0..count as i32).rev() {
                         self.add_entry(section, lexer, left == 0, &mut entries)?;
                     }
@@ -196,6 +204,7 @@ impl CMap {
                 }
                 _ => {}
             }
+            numbers = if is_whole(&current) { numbers + 1 } else { 0 };
             previous = current;
         }
         self.cids = Ranges::new(entries.cids.into_iter());
@@ -362,10 +371,14 @@ fn token<'a>(lexer: &mut Lexer<'a>) -> Parsed<Token<'a>> {
     }
 }
 
+fn is_whole(token: &Token) -> bool {
+    matches!(token, Token::Object(Object::Integer(_)))
+}
+
 /// Kommt der Befehl in Tabellen an dieser Stelle vor, oder übergeht ihn veraPDF?
 fn is_usual(word: &[u8], previous: &Token) -> bool {
     match word {
-        b"dict" => matches!(previous, Token::Object(Object::Integer(_))),
+        b"dict" => is_whole(previous),
         b"dup" => matches!(previous, Token::Word(b"dict")),
         b"defineresource" => matches!(previous, Token::Object(_)),
         b"pop" => matches!(previous, Token::Word(b"defineresource")),
@@ -504,6 +517,24 @@ mod tests {
     }
 
     #[test]
+    fn leere_abschnitte() {
+        for (word, cid) in [
+            ("0 begin", 0),
+            ("-1 beginfoo", 0),
+            ("4294967295 begincmap", 0),
+            ("+ begin", 0),
+            ("1 begin", 1),
+            ("0 dict begin", 1),
+            // Das Vorzeichen allein ist die kleinste Zahl. Ihre unteren 32 Bit ergeben 1.
+            ("- begin", 1),
+        ] {
+            // Statt des Endes überspringt veraPDF die nächste Zahl.
+            let map = open(&format!("{word} 1 begincidchar <41> 1 endcidchar 1 begincidchar <42> 2 endcidchar"));
+            assert_eq!([0x41, 0x42].map(|code| map.cid(code)), [cid, 2], "{word}");
+        }
+    }
+
+    #[test]
     fn ein_falscher_eintrag_verwirft_alle() {
         for wrong in [
             "3 begincidchar <43> 3 endcidchar",
@@ -582,6 +613,9 @@ mod tests {
             "foo dup",
             "currentdict defineresource pop",
             "<41",
+            "1 0 begin",
+            "--1 beginbfchar",
+            "1 1 begincidchar <41> 1 endcidchar",
             &long,
             &many,
         ] {

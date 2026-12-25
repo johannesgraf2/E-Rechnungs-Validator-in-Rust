@@ -196,18 +196,19 @@ impl<'a> Lexer<'a> {
     }
 
     /// Zahl in der Schreibweise von PDF: ohne Exponent, auch `.5` und `5.`. Sie endet, wo weder eine Ziffer
-    /// noch ein Punkt steht: `1-2` sind zwei Zahlen. Was sich nicht lesen lässt, etwa `1.2.3`, hält veraPDF
-    /// für eine Zahl außerhalb der erlaubten Grenzen.
+    /// noch ein Punkt steht: `1-2` sind zwei Zahlen. Was sich nicht lesen lässt, etwa `1.2.3` oder ein Vorzeichen
+    /// allein, hält veraPDF für die größte Zahl, die es kennt; das Vorzeichen gilt auch für sie.
     fn number(&mut self) -> Object {
-        let start = self.pos;
         let negative = self.peek() == Some(b'-');
         self.pos += usize::from(matches!(self.peek(), Some(b'+' | b'-')));
-        let is_whole = !self.take(|b| b.is_ascii_digit() || b == b'.').contains(&b'.');
-        let text = str::from_utf8(&self.data[start..self.pos]).unwrap_or_default();
-        if is_whole {
-            Object::Integer(text.parse().unwrap_or(if negative { i64::MIN } else { i64::MAX }))
+        let digits = self.take(|b| b.is_ascii_digit() || b == b'.');
+        let text = str::from_utf8(digits).unwrap_or_default();
+        if digits.contains(&b'.') {
+            let value = text.parse().unwrap_or(f64::MAX);
+            Object::Real(if negative { -value } else { value })
         } else {
-            Object::Real(text.parse().unwrap_or(if negative { f64::MIN } else { f64::MAX }))
+            let value = text.parse().unwrap_or(i64::MAX);
+            Object::Integer(if negative { -value } else { value })
         }
     }
 
@@ -405,8 +406,9 @@ mod tests {
             ("0true", "0|Bool(true)"),
             ("7endobj", "7|<endobj>"),
             // Was keine Zahl ist, liegt außerhalb aller Grenzen.
-            ("+ -", "9223372036854775807|-9223372036854775808"),
+            ("+ -", "9223372036854775807|-9223372036854775807"),
             ("99999999999999999999", "9223372036854775807"),
+            ("-9223372036854775808", "-9223372036854775807"),
             (". -1.2.3", "1.7976931348623157e308|-1.7976931348623157e308"),
         ] {
             assert_eq!(read(text, Lexer::token), want, "{text}");

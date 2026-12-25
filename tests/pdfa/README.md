@@ -18,7 +18,7 @@ Norm oder sind beschädigt: Gerade dann zeigt sich, ob der Prüfkern dasselbe fi
 | `schriften-1.pdf` bis `schriften-5.pdf` | 278 Sonden zu TrueType, OpenType, CFF, Type 1, Type 3 und Zeichentabellen (CMaps), darunter neun zu Bildern in JPEG 2000 |
 
 Eine **Sonde** ist ein kleines PDF zu genau einer Frage, z. B. welche Breite ein Zeichen hat, das in der
-Schrift fehlt. Für den Abgleich mit veraPDF gab es rund 32.000 davon. Hier liegt eine Auswahl, die
+Schrift fehlt. Für den Abgleich mit veraPDF gab es rund 50.000 davon. Hier liegt eine Auswahl, die
 möglichst viele Fälle im Code abdeckt. Ein Skript hat ihre Seiten in wenige Dateien zusammengelegt. Jede
 Seite hängt an einem eigenen Knoten im Seitenbaum, und dort steht der Name der Sonde:
 `/Sonde (y20-matrix-nach-notice)`. In den Sollwerten steht er hinter der Seite:

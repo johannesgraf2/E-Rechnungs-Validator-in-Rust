@@ -19,12 +19,13 @@ Seite nennt die Ergebnisse, die Befehle zum Nachmachen und alle bekannten Unters
 - Die XML-Dateien sind öffentliche Testrechnungen, 128 echte Rechnungen und maschinell veränderte Fassungen davon.
   Die PDF-Dateien sind 34 Beispiele und 122 echte Rechnungen. Echte Rechnungen sind nur lokal verglichen, in
   diesem Repo liegt keine.
-- Dazu kommen rund 32.000 **Sonden**: kleine PDF-Dateien zu je einer Frage, z. B. welche Breite ein Zeichen hat, das
+- Dazu kommen rund 50.000 **Sonden**: kleine PDF-Dateien zu je einer Frage, z. B. welche Breite ein Zeichen hat, das
   in der Schrift fehlt. So ist ermittelt, was veraPDF und Mustang in Zweifelsfällen tun. Eine Auswahl liegt bei den
   [Tests](../tests/pdfa/README.md).
-- Außerdem haben veraPDF und Prüfkern 32.500 **zufällig veränderte** PDF-Dateien geprüft. Bei 22.757 gaben beide ein
-  Urteil ab, und es war immer dasselbe. Bei den übrigen fehlt es von mindestens einem der beiden.
-- In 1,9 Millionen Läufen mit zufällig beschädigten Dateien stürzte der Prüfkern kein einziges Mal ab.
+- Außerdem haben veraPDF und Prüfkern über 60.000 **zufällig veränderte** PDF-Dateien und 33.000 zufällig veränderte
+  Unterschriften geprüft. Fehler, die dabei auffielen, sind behoben. Seither ist das Urteil immer dasselbe, wenn beide
+  eines abgeben.
+- In über 2 Millionen Läufen mit zufällig beschädigten Dateien stürzte der Prüfkern kein einziges Mal ab.
 
 Ein [gesonderter Abgleich der Verarbeitungsempfehlung](entscheidung.md) untersucht an 1.851 Prüfungen,
 wann `report.decision()` eine Rechnung zur manuellen Prüfung gibt. Er erklärt auch die Unterschiede
@@ -363,7 +364,8 @@ Urteil kommen, hält sich der Prüfkern auch dann an veraPDF.
   zehnmal verschachtelt, gibt es keine Breite.
 - **Type 3:** Ein Zeichen nennt seine Breite nur dann, wenn `d0` als drittes oder `d1` als siebtes Wort dasteht.
 - **Zeichentabellen (CMaps):** Überschneiden sich zwei Bereiche, gilt der erste. Ist einer falsch aufgebaut, zählt keiner.
-  Ein Kommentar endet auch bei einem Seitenvorschub (`0C`).
+  Ein Kommentar endet auch bei einem Seitenvorschub (`0C`). Hinter einem leeren Abschnitt wie `0 beginbfchar`
+  übergeht veraPDF das nächste Wort, egal was dort steht. Als leerer Abschnitt zählt sogar `0 begin`.
 - **Kodierung:** In `/Differences` zählen nur ganze Zahlen als Code, `65.0` nicht.
 - **Zeichenliste (`/CharSet`):** Zwischen den Namen dürfen Leerraum und Kommentare stehen. Ein leerer Name oder etwas
   anderes als ein Name macht die Liste falsch (6.2.11.4.2-1).
@@ -445,9 +447,9 @@ nicht sicher lesen kann, könnte einen davon aufheben. Betroffen sind:
   Seiten.
 - **Dateianhang (Trailer):** Der neueste nennt kein `/Root` oder `/Encrypt`, ein älterer aber schon.
 - **Schriften:** CMaps, die beschädigt sind, zwei verschiedene andere ergänzen, über mehr als acht Stufen aufeinander
-  aufbauen oder deren gültige Codes mit einem unmöglichen Bereich beginnen; CFF-Schriften, deren Verzeichnisse (INDEX)
-  durcheinander sind oder deren Zeichenliste nicht aufgeht; Type-1-Schriften, denen der Schluss fehlt; Breiten (`/W`),
-  die keine Zahlen sind
+  aufbauen, deren gültige Codes mit einem unmöglichen Bereich beginnen oder in denen vor einem Abschnitt mehrere Zahlen
+  stehen; CFF-Schriften, deren Verzeichnisse (INDEX) durcheinander sind oder deren Zeichenliste nicht aufgeht;
+  Type-1-Schriften, denen der Schluss fehlt; Breiten (`/W`), die keine Zahlen sind
 - **Unterschriften,** die beschädigt oder ungewöhnlich aufgebaut sind: ohne feste Längen (BER statt DER), mit der Kennung
   des Schlüssels statt der Nummer des Zertifikats, mit eigenen Sperrlisten, unbekannten Angaben oder anderen Verfahren als
   RSA und ECDSA auf P-256, P-384 und P-521
