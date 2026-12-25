@@ -172,16 +172,25 @@ fn check_texts(file: &File, data: &[u8]) -> Load<()> {
         bytes.map_or(0, |bytes| u32::from_be_bytes(*bytes) as usize)
     };
     let entries = (132..data.len()).step_by(12).take(number(128));
-    for entry in entries.filter(|&entry| data[entry..].starts_with(b"desc") || data[entry..].starts_with(b"cprt")) {
-        let start = number(entry + 4);
-        let lengths = match data.get(start..start.saturating_add(4)) {
-            Some(b"desc") => start + 8..start + 9,
+    for entry in entries {
+        let is_copyright = data[entry..].starts_with(b"cprt");
+        if !is_copyright && !data[entry..].starts_with(b"desc") {
+            continue;
+        }
+        let (start, size) = (number(entry + 4), number(entry + 8));
+        let is_damaged = match data.get(start..start.saturating_add(4)) {
+            Some(b"desc") => number(start + 8) > data.len(),
             // Mehrere Sprachen, je mit Länge und Stelle des Texts
-            Some(b"mluc") => start + 20..start + 20 + 12 * number(start + 8).min(data.len() / 12),
-            _ => continue,
+            Some(b"mluc") => {
+                let count = number(start + 8).min(data.len() / 12);
+                file.spend(count)?;
+                (0..count).any(|index| number(start + 20 + 12 * index) > data.len())
+            }
+            // Ein einfacher Text. Vier Bytes davon nennen seine Art.
+            Some(_) if is_copyright => matches!(size, 1..4) || size > data.len(),
+            _ => false,
         };
-        file.spend(lengths.len() / 12)?;
-        if lengths.step_by(12).any(|at| number(at) > data.len()) {
+        if is_damaged {
             return Err(file.suspect("Ein Farbprofil im PDF ist beschädigt."));
         }
     }
@@ -539,10 +548,11 @@ mod tests {
     #[test]
     fn unmoegliche_texte_in_farbprofilen() {
         let file = empty();
-        let is_readable = |tag: &[u8; 4], content: &[u8]| {
-            let header = [&[0; 131][..], &[1], tag, &[0, 0, 0, 144, 0, 0, 0, 99], content].concat();
+        let is_read = |tag: &[u8; 4], size: [u8; 4], content: &[u8]| {
+            let header = [&[0; 131][..], &[1], tag, &[0, 0, 0, 144], &size, content].concat();
             IccProfile::read(&file, &header).is_ok()
         };
+        let is_readable = |tag: &[u8; 4], content: &[u8]| is_read(tag, [0, 0, 0, 99], content);
         // In Version 2 steht vor dem Text seine Länge, danach gibt es ihn in mehreren Sprachen.
         let old = |length: u32| [b"desc\0\0\0\0", &length.to_be_bytes()[..], b"sRGB\0"].concat();
         let new = |length: u32| {
@@ -556,5 +566,12 @@ mod tests {
             assert!(is_readable(b"dmnd", &old(length)));
         }
         assert!(is_readable(b"desc", b"") && is_readable(b"desc", b"text\0\0\0\0sRGB\0"));
+        // Nur hier kommt es auf die Länge an, die in der Liste der Marken steht.
+        for (size, is_clean) in
+            [(0, true), (1, false), (3, false), (4, true), (13, true), (1 << 24, false), (!0, false)]
+        {
+            let is_read = |tag| is_read(tag, u32::to_be_bytes(size), b"text\0\0\0\0sRGB\0");
+            assert_eq!((is_read(b"cprt"), is_read(b"desc")), (is_clean, true), "{size}");
+        }
     }
 }

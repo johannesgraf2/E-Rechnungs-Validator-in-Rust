@@ -45,6 +45,8 @@ pub struct CMap {
     base: Option<Arc<CMap>>,
     /// Welche Codes es gibt, auch nach der Tabelle darunter. Die kürzesten stehen vorn.
     spaces: Vec<Space>,
+    /// Beginnt diese Tabelle oder die darunter mit einem unmöglichen Bereich von Codes? Dann ist unklar, welche es gibt.
+    is_unclear: bool,
     /// Länge der kürzesten Codes, soweit diese Tabelle selbst welche nennt.
     shortest: Option<usize>,
     /// Abstand vom Code zur CID.
@@ -152,6 +154,7 @@ impl CMap {
             Err(Flaw::Unclear(error)) => return Err(error),
         }
         map.spaces.extend(base.iter().flat_map(|base| base.spaces.iter().cloned()));
+        map.is_unclear |= base.is_some_and(|base| base.is_unclear);
         if map.spaces.is_empty() {
             map.shortest = Some(1);
         }
@@ -207,6 +210,7 @@ impl CMap {
             return unclear("Eine CMap im PDF ergänzt zwei verschiedene andere.");
         }
         self.spaces.extend(base.spaces.iter().cloned());
+        self.is_unclear |= base.is_unclear;
         self.base = Some(base);
         Ok(())
     }
@@ -269,9 +273,15 @@ impl CMap {
             return unclear("Eine CMap im PDF nennt zu viele Bereiche von Codes.");
         }
         let space: Space = first.iter().copied().zip(last.iter().copied()).collect();
-        // Was sich mit einem früheren Bereich überschneidet, übergeht veraPDF.
+        // Sind die Grenzen eines Bereichs verkehrt oder verschieden lang, übergeht ihn veraPDF. Steht so einer aber ganz
+        // vorn, bringt er auch andere durcheinander.
+        if first.is_empty() || first.len() != last.len() || space.iter().any(|(low, high)| low > high) {
+            self.is_unclear |= self.spaces.is_empty();
+            return Ok(());
+        }
+        // Dasselbe gilt für einen, der sich mit einem früheren überschneidet.
         let overlaps = |known: &Space| known.iter().zip(&space).all(|(a, b)| a.0 <= b.1 && b.0 <= a.1);
-        if first.len() == last.len() && !self.spaces.iter().any(overlaps) {
+        if !self.spaces.iter().any(overlaps) {
             self.shortest = Some(self.shortest.map_or(space.len(), |length| length.min(space.len())));
             self.spaces.push(space);
         }
@@ -285,6 +295,9 @@ impl CMap {
 
     /// Nächster Code in einem Text: seine Länge und sein Wert. Codes, die es nicht gibt, zählen als 0.
     pub fn next(&self, text: &[u8]) -> Load<(usize, u32)> {
+        if self.is_unclear {
+            return bad("Eine CMap im PDF beginnt mit einem unmöglichen Bereich von Codes.");
+        }
         // Bricht der Text mitten im Code ab, gelten die fehlenden Bytes als FF.
         let bytes = || text.iter().copied().chain(repeat(0xFF));
         let fitting = |space: &&Space| {
@@ -442,6 +455,21 @@ mod tests {
         assert_eq!(next(&read(own, base).unwrap(), &[1, 2]), (1, 1));
         let map = open("2 begincodespacerange <0000> <FFFF> <41> <42> endcodespacerange");
         assert_eq!(next(&map, &[0x41, 0x42]), (2, 0x4142));
+    }
+
+    #[test]
+    fn unmoegliche_bereiche() {
+        for wrong in ["<4143> <4342>", "<41> <4142>", "<41> <>", "<> <41>", "<> <>"] {
+            let map = open(&format!("2 begincodespacerange <42> <45> {wrong} endcodespacerange"));
+            assert_eq!([next(&map, &[0x41, 0x42]), next(&map, b"B")], [(1, 0), (1, 0x42)], "{wrong}");
+            let data = format!(
+                "2 begincodespacerange {wrong} <42> <45> endcodespacerange 1 beginbfchar <41> <0061> endbfchar"
+            );
+            let map = open(&data);
+            assert!(map.next(b"B").is_err() && read("", Some(open(&data))).unwrap().next(b"B").is_err(), "{wrong}");
+            // Texte haben damit nichts zu tun.
+            assert_eq!(text(&map, 0x41).as_deref(), Some("a"));
+        }
     }
 
     #[test]

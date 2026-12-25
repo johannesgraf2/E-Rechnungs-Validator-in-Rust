@@ -405,7 +405,8 @@ Urteil kommen, hält sich der Prüfkern auch dann an veraPDF.
 
 - JPEG 2000: Den Kopf liest veraPDF nur, wenn das Bild mit dem Kasten `jP` beginnt; fehlende Angaben zählen als 0.
   Ohne brauchbaren `/ColorSpace` gilt die Farbangabe im Bild. `JPXDecode` zählt an jeder Stelle der Filterliste.
-- Farbprofile (ICC): Jede Angabe am Anfang des Profils zählt für sich, soweit die Daten reichen.
+- Farbprofile (ICC): Jede Angabe am Anfang des Profils zählt für sich, soweit die Daten reichen. Hat der Name oder der
+  Urheber (`desc`, `cprt`) eine unmögliche Länge, bricht veraPDF ab; der Prüfkern gibt dann auch kein Ergebnis.
 
 ### Wo der Prüfkern von veraPDF abweicht
 
@@ -439,9 +440,10 @@ nicht sicher lesen kann, könnte einen davon aufheben. Betroffen sind:
 - **Seitenbaum:** `/Count` ist zu klein, negativ oder keine Zahl. veraPDF prüft dann stillschweigend nur einen Teil der
   Seiten.
 - **Dateianhang (Trailer):** Der neueste nennt kein `/Root` oder `/Encrypt`, ein älterer aber schon.
-- **Schriften:** CMaps, die beschädigt sind, zwei verschiedene andere ergänzen oder über mehr als acht Stufen aufeinander
-  aufbauen; CFF-Schriften, deren Verzeichnisse (INDEX) durcheinander sind oder deren Zeichenliste nicht aufgeht;
-  Type-1-Schriften, denen der Schluss fehlt; Breiten (`/W`), die keine Zahlen sind
+- **Schriften:** CMaps, die beschädigt sind, zwei verschiedene andere ergänzen, über mehr als acht Stufen aufeinander
+  aufbauen oder deren gültige Codes mit einem unmöglichen Bereich beginnen; CFF-Schriften, deren Verzeichnisse (INDEX)
+  durcheinander sind oder deren Zeichenliste nicht aufgeht; Type-1-Schriften, denen der Schluss fehlt; Breiten (`/W`),
+  die keine Zahlen sind
 - **Unterschriften,** die beschädigt oder ungewöhnlich aufgebaut sind: ohne feste Längen (BER statt DER), mit der Kennung
   des Schlüssels statt der Nummer des Zertifikats, mit eigenen Sperrlisten, unbekannten Angaben oder anderen Verfahren als
   RSA und ECDSA auf P-256, P-384 und P-521
