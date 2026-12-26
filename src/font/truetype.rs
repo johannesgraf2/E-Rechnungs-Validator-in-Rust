@@ -17,7 +17,7 @@ pub struct TrueType<'a> {
     units_per_em: f64,
     /// Name jedes Zeichens, soweit er in der Schrift steht.
     names: Vec<&'a [u8]>,
-    /// So viele Schritte (siehe [`File::spend`]) kostet es höchstens, ein Zeichen zu suchen.
+    /// So viele Rechenschritte kostet es höchstens, ein Zeichen zu suchen.
     pub effort: usize,
 }
 

@@ -123,6 +123,56 @@ fn schreibt_die_rechnung_aus_einem_pdf() {
     let (code, error) = check(&["--extract"], ".", &both);
     assert!(code == Some(2) && error.contains("würde eine Rechnung ersetzen"), "{error}");
     assert_eq!(check(&[], ".", &both), (Some(0), String::new()));
+
+    // Ein anderer Name für dieselbe Datei schützt die Rechnung ebenso wenig vor dem Überschreiben.
+    std::fs::create_dir(path("links")).unwrap();
+    std::fs::hard_link(path("b.pdf"), path("links/b-invoice.xml")).unwrap();
+    let (code, error) = check(&["--extract"], "links", &["b.pdf"]);
+    assert!(code == Some(2) && error.contains("würde eine Rechnung ersetzen"), "{error}");
+    assert_eq!(files(&folder.join("links")), ["b-invoice.xml"]);
+    assert_eq!(std::fs::read(path("b.pdf")).unwrap(), zugferd::good().build());
+}
+
+#[test]
+fn kein_neuer_bericht_neben_einer_alten_rechnung() {
+    let (rules, target) = (mustang_rules("alt-regeln"), folder("alt"));
+    let pdf = target.join("a.pdf");
+    let xml = target.join("a.xml");
+    let invoice = target.join("a-invoice.xml");
+    let report = target.join("a-report.xml");
+    let check = |file: &Path| {
+        run(&[
+            "mustang",
+            "--rules",
+            rules.to_str().unwrap(),
+            "--extract",
+            "--output-dir",
+            target.to_str().unwrap(),
+            file.to_str().unwrap(),
+        ])
+    };
+    std::fs::write(&pdf, zugferd::good().build()).unwrap();
+    assert!(check(&pdf).status.success());
+    let previous = std::fs::read(&report).unwrap();
+    let content = std::fs::read("tests/mustang/gruppen.xml").unwrap();
+    std::fs::write(&xml, &content).unwrap();
+    std::fs::write(&pdf, zugferd::attach(zugferd::good(), 5, "anders.xml", &content).build()).unwrap();
+    for file in [&xml, &pdf] {
+        let output = check(file);
+        assert_eq!(output.status.code(), Some(2));
+        assert!(output.stdout.is_empty());
+        assert!(String::from_utf8(output.stderr).unwrap().contains("a-invoice.xml"));
+        assert_eq!(std::fs::read(&report).unwrap(), previous);
+        assert_eq!(std::fs::read(&invoice).unwrap(), content);
+    }
+
+    // Auch ein Schreibfehler beim Auszug darf keinen neuen Bericht hinterlassen.
+    std::fs::remove_file(&invoice).unwrap();
+    std::fs::create_dir(&invoice).unwrap();
+    std::fs::write(&pdf, zugferd::good().build()).unwrap();
+    std::fs::remove_file(&report).unwrap();
+    assert_eq!(check(&pdf).status.code(), Some(2));
+    assert_eq!(files(&target), ["a-invoice.xml", "a.pdf", "a.xml"]);
 }
 
 #[test]
@@ -189,6 +239,46 @@ fn berichte_ersetzen_nichts_anderes() {
     assert!(folder.join("b/x-report-report.xml").exists());
     let (code, error) = run("x.xml", &["x.xml"]);
     assert!(code == Some(2) && error.contains(&path("x.xml")), "{error}");
+}
+
+#[test]
+fn berichte_ueberschreiben_keine_hart_verlinkten_rechnungen() {
+    let target = folder("harte-links");
+    let first = target.join("a.xml");
+    let second = target.join("b.xml");
+    let content = std::fs::read("tests/kosit/gut.xml").unwrap();
+    std::fs::write(&first, &content).unwrap();
+    std::fs::write(&second, &content).unwrap();
+    let check = || {
+        run(&[
+            "kosit",
+            "--scenarios",
+            "tests/regeln/scenarios.xml",
+            "--html",
+            "--output-dir",
+            target.to_str().unwrap(),
+            first.to_str().unwrap(),
+            second.to_str().unwrap(),
+        ])
+    };
+    for name in ["a-report.xml", "a-report.html"] {
+        let link = target.join(name);
+        std::fs::hard_link(&second, &link).unwrap();
+        let output = check();
+        assert_eq!(output.status.code(), Some(2));
+        assert!(String::from_utf8(output.stderr).unwrap().contains("würde eine Rechnung ersetzen"));
+        assert_eq!(std::fs::read(&second).unwrap(), content);
+        std::fs::remove_file(link).unwrap();
+        assert_eq!(files(&target), ["a.xml", "b.xml"]);
+    }
+
+    // Andere Namen für einen alten Bericht behalten dessen bisherigen Inhalt.
+    let old = target.join("alt.xml");
+    std::fs::write(&old, "alt").unwrap();
+    std::fs::hard_link(&old, target.join("a-report.xml")).unwrap();
+    assert!(check().status.success());
+    assert_eq!(std::fs::read_to_string(old).unwrap(), "alt");
+    assert_ne!(std::fs::read_to_string(target.join("a-report.xml")).unwrap(), "alt");
 }
 
 /// Hört niemand mehr zu, zählt trotzdem das Ergebnis.

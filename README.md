@@ -179,17 +179,22 @@ pruefkern --version
 Zu `NAME.xml` oder `NAME.pdf` entsteht der Bericht `NAME-report.xml`, mit `--html` auch `NAME-report.html`. Ein
 älterer Bericht wird dabei ersetzt. Beide Prüfungen nennen ihn gleich und brauchen deshalb getrennte Ordner. Aus
 demselben Grund dürfen in einem Aufruf keine zwei Rechnungen gleich heißen, auch nicht `a.xml` und `A.pdf`.
+Verweist ein Ausgabename auf eine der Eingabedateien, auch über einen harten oder symbolischen Link, bricht
+der Prüfkern vor der ersten Ausgabe ab.
 
-Mit `--extract` steht die Rechnung aus `NAME.pdf` in `NAME-invoice.xml`. Findet der Prüfkern keine, entsteht diese
-Datei nicht; eine ältere bleibt dann liegen.
+Mit `--extract` schreibt der Prüfkern die Rechnung aus `NAME.pdf` als `NAME-invoice.xml`, bevor er den Bericht
+schreibt. Gibt es keine eingebettete Rechnung, etwa bei einer XML-Eingabe, entsteht nur der Bericht. Liegt in
+diesem Fall schon eine `NAME-invoice.xml` im Ausgabeordner, bleibt sie unverändert. Damit sie nicht mit der
+gerade geprüften Rechnung verwechselt wird, gibt es für diese Eingabe keinen neuen Bericht und der Aufruf
+endet mit Rückgabewert 2. Ein leerer Ordner hinter `--output-dir` vermeidet diesen Konflikt.
 
 | Rückgabewert | Bedeutung |
 |---|---|
 | 0 | alle Rechnungen in Ordnung |
 | 1 | mindestens eine nicht |
-| 2 | mindestens eine ließ sich nicht prüfen; der Grund steht auf der Fehlerausgabe |
+| 2 | mindestens eine Prüfung oder Ausgabe war nicht möglich. Der Grund steht auf der Fehlerausgabe. |
 
-Lässt sich eine Rechnung nicht prüfen, geht es mit der nächsten weiter.
+Scheitert die Prüfung oder Ausgabe einer einzelnen Rechnung, geht es mit der nächsten weiter.
 
 ### Die geprüfte Rechnung weiterverarbeiten
 

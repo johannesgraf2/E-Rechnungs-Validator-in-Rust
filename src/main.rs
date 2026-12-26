@@ -1,13 +1,18 @@
 //! Kommandozeile des Prüfkerns.
 
+#[cfg(any(unix, windows))]
+use file_id::get_file_id;
 use pruefkern::{kosit, mustang};
 use std::collections::HashSet;
 use std::error::Error;
 use std::ffi::OsString;
-use std::io::Write;
+#[cfg(not(any(unix, windows)))]
+use std::fs::canonicalize as get_file_id;
+use std::io::{self, Write};
 use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
+use tempfile::NamedTempFile;
 
 const USAGE: &str = "\
 Aufruf:
@@ -18,7 +23,8 @@ Aufruf:
       Prüft XRechnung und ZUGFeRD/Factur-X mit den Regeldateien aus dem Programmarchiv von Mustang
       (oder einem Ordner, in den es entpackt ist) und schreibt zu jeder den Prüfbericht
       RECHNUNG-report.xml. Rechnungen im PDF prüft er samt dem Format PDF/A-3; mit --extract
-      schreibt er die Rechnung aus dem PDF auch als RECHNUNG-invoice.xml.
+      schreibt er die Rechnung aus dem PDF auch als RECHNUNG-invoice.xml. Fehlt die eingebettete
+      Rechnung und gibt es diese Datei schon, schreibt er für diese Eingabe keinen neuen Bericht.
   pruefkern --version
 
 Die Dateien stehen im Ordner hinter --output-dir, sonst im aktuellen, und ersetzen dort ältere.
@@ -135,8 +141,8 @@ impl Job {
 
     /// Jede Rechnung braucht einen eigenen Bericht, und keine Ausgabe darf eine Rechnung ersetzen.
     fn check_reports(&self) -> Result<()> {
-        let invoices: HashSet<PathBuf> =
-            self.files.iter().filter_map(|file| std::fs::canonicalize(file).ok()).collect();
+        // Auch verschiedene absolute Pfade können über harte Links dieselbe Datei bezeichnen.
+        let invoices: HashSet<_> = self.files.iter().filter_map(|file| get_file_id(file).ok()).collect();
         let mut names = HashSet::new();
         for file in &self.files {
             let name = file.file_stem().unwrap_or_default().to_string_lossy();
@@ -145,7 +151,7 @@ impl Job {
                 return Err(format!("Zwei Rechnungen heißen {name}. Ihre Berichte hätten denselben Namen.").into());
             }
             for output in std::iter::once(REPORT).chain(self.extra).map(|ending| self.output(file, ending)) {
-                if std::fs::canonicalize(&output).is_ok_and(|output| invoices.contains(&output)) {
+                if get_file_id(&output).is_ok_and(|id| invoices.contains(&id)) {
                     let place = "Mit --output-dir lässt sich ein anderer Ordner angeben.";
                     return Err(
                         format!("Die Ausgabe {} würde eine Rechnung ersetzen. {place}", output.display()).into()
@@ -179,13 +185,41 @@ impl Job {
     fn one(&self, file: &Path, check: impl Fn(&str, &[u8]) -> Result<Checked>) -> Result<bool> {
         let name = file.file_name().unwrap_or_default().to_string_lossy();
         let checked = check(&name, &std::fs::read(file)?)?;
-        let outputs = std::iter::once((REPORT, checked.report.into_bytes())).chain(self.extra.zip(checked.extra));
-        for (ending, content) in outputs {
+        // Erst die zusätzliche Datei, damit ein neuer Bericht nie zu einem alten Auszug erscheint.
+        if let Some(ending) = self.extra {
             let output = self.output(file, ending);
-            std::fs::write(&output, content).map_err(|e| in_file(&output, &e))?;
+            if let Some(content) = checked.extra {
+                self.write(&output, &content)?;
+            } else {
+                check_no_invoice(&output)?;
+            }
         }
+        self.write(&self.output(file, REPORT), checked.report.as_bytes())?;
         say(std::io::stdout(), &format!("{name}: {}", checked.verdict));
         Ok(checked.good)
+    }
+
+    /// Ersetzt nur den Ausgabenamen. Direktes Schreiben änderte auch das Ziel eines Links,
+    /// selbst wenn der Link erst nach der Prüfung der Namen angelegt wurde.
+    fn write(&self, output: &Path, content: &[u8]) -> Result<()> {
+        let failed = |e: io::Error| in_file(output, &e);
+        let mut temp = NamedTempFile::new_in(&self.target).map_err(failed)?;
+        temp.write_all(content).map_err(failed)?;
+        temp.persist(output).map_err(|e| failed(e.error))?;
+        Ok(())
+    }
+}
+
+/// Ein alter Auszug darf nicht wie die gerade geprüfte Rechnung aussehen. Löschen kommt
+/// nicht infrage, denn unter diesem Namen könnte auch eine fremde Rechnung liegen.
+fn check_no_invoice(output: &Path) -> Result<()> {
+    match output.symlink_metadata() {
+        Err(e) if e.kind() == io::ErrorKind::NotFound => Ok(()),
+        Err(e) => Err(in_file(output, &e).into()),
+        Ok(_) => {
+            let place = "Mit --output-dir lässt sich ein anderer Ordner angeben.";
+            Err(format!("Keine eingebettete Rechnung, aber {} ist schon vorhanden. {place}", output.display()).into())
+        }
     }
 }
 
