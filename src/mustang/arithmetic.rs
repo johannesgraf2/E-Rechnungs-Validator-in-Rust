@@ -11,16 +11,20 @@ use crate::{Load, LoadError};
 use std::cell::OnceCell;
 use std::collections::{BTreeMap, HashMap};
 
+/// Kategorie der Steuer, z. B. `S`, und ihr Satz in Prozent. Mustang rundet die Steuer je Paar einmal.
+type Tax = (String, Decimal);
+
 /// Position der Rechnung.
 struct Line {
     id: Option<String>,
     parent: Option<String>,
     /// `DETAIL`, `GROUP` oder `INFORMATION`; nur bei Rechnungen mit Unterpositionen.
     status: Option<String>,
-    /// Betrag nach Menge, Preis, Zu- und Abschlägen.
+    /// Betrag nach Menge, Preis, Zu- und Abschlägen. Fehlen sie einer Gruppe, der angegebene.
     net: Decimal,
-    /// Steuersatz in Prozent.
-    rate: Option<Decimal>,
+    /// Mit so vielen Nachkommastellen nennt ihn Mustang.
+    digits: u32,
+    tax: Option<Tax>,
 }
 
 impl Line {
@@ -34,6 +38,11 @@ impl Line {
     }
 }
 
+/// Versandkosten.
+const LOGISTICS: &str = "SpecifiedLogisticsServiceCharge";
+/// Kategorie der Steuer, wenn keine angegeben ist.
+const STANDARD: &str = "S";
+
 /// Auffälligkeiten; keine, wenn eine nötige Zahl fehlt oder keine ist.
 pub fn check(doc: &Document) -> Load<Vec<String>> {
     let invoice = Invoice { doc, refused: OnceCell::new() };
@@ -45,9 +54,8 @@ fn cents(value: &Decimal) -> Decimal {
     value.round_half_up(2)
 }
 
-/// Mindestens zwei Nachkommastellen.
 fn amount(value: &Decimal) -> String {
-    value.to_fixed(value.scale().max(2))
+    value.to_fixed(2)
 }
 
 struct Invoice<'d> {
@@ -72,41 +80,48 @@ impl Invoice<'_> {
         let due = sum(&[SUMS[0], SUMS[2]], &["DuePayableAmount", "PayableAmount"]);
         let due = due.or_else(|| sum(&SUMS, &["GrandTotalAmount", "TaxInclusiveAmount"]))?;
         let due = cents(&self.number(due)?);
-        let rounding = sum(&[SUMS[0], SUMS[2]], &["RoundingAmount", "PayableRoundingAmount"]);
+        let rounding = match sum(&[SUMS[0], SUMS[2]], &["RoundingAmount", "PayableRoundingAmount"]) {
+            Some(id) => Some((self.number(id)?, self.digits(id))),
+            None => None,
+        };
         let prepaid = match self.all(&["TotalPrepaidAmount", "PrepaidAmount"]).next() {
             Some(id) => cents(&self.number(id)?),
             None => Decimal::ZERO,
         };
 
-        // Bemessungsgrundlage je Steuersatz.
-        let mut rates: BTreeMap<Decimal, Decimal> = BTreeMap::new();
+        let mut taxable: BTreeMap<Tax, Decimal> = BTreeMap::new();
         let mut total = Decimal::ZERO;
         for line in lines.iter().filter(|l| l.counts()) {
             total = total.add(&line.net);
-            if let Some(rate) = &line.rate {
-                let basis = rates.entry(rate.clone()).or_default();
+            if let Some(tax) = &line.tax {
+                let basis = taxable.entry(tax.clone()).or_default();
                 *basis = basis.add(&line.net);
             }
         }
         let (mut charges, mut allowances) = (Decimal::ZERO, Decimal::ZERO);
         for id in self.surcharges() {
             let Some(charge) = self.is_charge(id, false) else { continue };
-            let (value, rate) = self.surcharge(id)?;
+            let (value, tax) = self.surcharge(id)?;
+            // Nur Versandkosten rundet Mustang nicht einzeln.
+            let value = if self.doc.local_name(id) == LOGISTICS { value } else { cents(&value) };
             let side = if charge { &mut charges } else { &mut allowances };
             *side = side.add(&value);
-            if let Some(rate) = rate {
-                let basis = rates.entry(rate).or_default();
-                *basis = cents(&if charge { basis.add(&value) } else { basis.sub(&value) });
+            if let Some(tax) = tax {
+                let basis = taxable.entry(tax).or_default();
+                *basis = if charge { basis.add(&value) } else { basis.sub(&value) };
             }
         }
         let basis = cents(&total.add(&cents(&charges)).sub(&cents(&allowances)));
         let percent = Decimal::new(1, 2);
-        let tax = rates.iter().map(|(rate, basis)| cents(&basis.mul(rate).mul(&percent)));
+        let tax = taxable.iter().map(|((_, rate), basis)| cents(&basis.mul(rate).mul(&percent)));
         let mut calculated = tax.fold(basis.clone(), |sum, tax| sum.add(&tax)).sub(&prepaid);
-        if let Some(rounding) = rounding {
-            calculated = calculated.add(&self.number(rounding)?);
+        let mut digits = 2;
+        if let Some((rounding, written)) = &rounding {
+            calculated = calculated.add(rounding);
+            digits = digits.max(*written);
         }
-        if calculated == due {
+        // Mustang vergleicht die Texte. Mit `0.000` als Rundungsbetrag stimmt deshalb nie etwas.
+        if calculated == due && digits == 2 {
             return Some(groups(&lines));
         }
         // Mustang zählt hier auch Gruppen und reine Angaben auf. Dann stimmt die Gleichung nicht.
@@ -114,12 +129,12 @@ impl Invoice<'_> {
         if nets.is_empty() {
             nets.push(amount(&total));
         }
-        let rounding = rounding.map(|id| format!(" and rounding amount {}", self.text(id).trim_start_matches('+')));
+        let rounding = rounding.map(|(value, digits)| format!(" and rounding amount {}", value.to_fixed(digits)));
         Some(vec![format!(
             "Arithmetical issue:Payable total in XML is {}, but calculated total is {} with tax basis {} and with \
              positions {} = {}{}",
             amount(&due),
-            amount(&calculated),
+            calculated.to_fixed(digits),
             amount(&basis),
             amount(&total),
             nets.join(" + "),
@@ -156,26 +171,30 @@ impl Invoice<'_> {
             let (value, _) = self.surcharge(surcharge)?;
             deducted = if charge { deducted.sub(&value) } else { deducted.add(&value) };
         }
-        let mut net = cents(&quantity.mul(&price).div_half_up(&per, 18)?.sub(&cents(&deducted)));
+        let (mut net, mut digits) = (cents(&quantity.mul(&price).div_half_up(&per, 18)?.sub(&cents(&deducted))), 2);
 
         let status = document("LineStatusReasonCode");
-        if status.as_deref() == Some("GROUP") && net.is_zero() {
-            net = number(
-                &[settlement, &["SpecifiedTradeSettlementLineMonetarySummation"], &["LineTotalAmount"]],
-                net.clone(),
-            )?;
+        let given = find(&[settlement, &["SpecifiedTradeSettlementLineMonetarySummation"], &["LineTotalAmount"]]);
+        if let Some(id) = given.filter(|_| status.as_deref() == Some("GROUP") && net.is_zero()) {
+            net = self.number(id)?;
+            digits = digits.max(self.digits(id));
         }
         let rate = find(&[settlement, &["ApplicableTradeTax"], &["RateApplicablePercent", "ApplicablePercent"]]);
         let rate = rate.or_else(|| find(&[&["Item"], &["ClassifiedTaxCategory"], &["Percent"]]));
-        let rate = rate.map(|id| self.number(id)).map_or(Some(None), |rate| rate.map(Some))?;
-        Some(Line { id: document("LineID"), parent: document("ParentLineID"), status, net, rate })
+        let tax = match rate {
+            // In UBL übergeht Mustang die Kategorie.
+            Some(rate) => Some((find(&[settlement, &["ApplicableTradeTax"], &["CategoryCode"]]), self.number(rate)?)),
+            None => None,
+        };
+        let tax = tax.map(|(category, rate)| (category.map_or_else(|| STANDARD.into(), |id| self.raw(id)), rate));
+        Some(Line { id: document("LineID"), parent: document("ParentLineID"), status, net, digits, tax })
     }
 
     /// Zu- und Abschläge auf die ganze Rechnung.
     fn surcharges(&self) -> impl Iterator<Item = NodeId> {
         let cii = self.all(&["ApplicableHeaderTradeSettlement"]);
         let ubl = self.doc.child_elements(Document::ROOT);
-        let names = &["SpecifiedTradeAllowanceCharge", "SpecifiedLogisticsServiceCharge", "AllowanceCharge"];
+        let names = &["SpecifiedTradeAllowanceCharge", LOGISTICS, "AllowanceCharge"];
         cii.chain(ubl).flat_map(|id| self.children(id, names))
     }
 
@@ -195,24 +214,25 @@ impl Invoice<'_> {
             return None;
         }
         let text = inner.or(outer).map_or_else(String::new, |id| self.raw(id));
-        Some(match (line, cii) {
-            (true, _) => !text.eq_ignore_ascii_case("false"),
-            (false, true) => matches!(text.trim(), "true" | ""),
-            (false, false) => text.trim() != "false",
+        let text = if line { &*text } else { text.trim() };
+        Some(if line || !cii {
+            !text.eq_ignore_ascii_case("false")
+        } else {
+            text.is_empty() || text.eq_ignore_ascii_case("true")
         })
     }
 
-    /// Betrag und Steuersatz eines Zu- oder Abschlags.
-    fn surcharge(&self, id: NodeId) -> Option<(Decimal, Option<Decimal>)> {
-        let logistics = self.doc.local_name(id) == "SpecifiedLogisticsServiceCharge";
+    /// Betrag und Steuer eines Zu- oder Abschlags.
+    fn surcharge(&self, id: NodeId) -> Option<(Decimal, Option<Tax>)> {
+        let logistics = self.doc.local_name(id) == LOGISTICS;
         let value = self.number(self.child(id, &["ActualAmount", "Amount", "AppliedAmount"])?)?;
         let tax = self.child(id, &["CategoryTradeTax", "TaxCategory", "AppliedTradeTax"]);
         let rate = tax.and_then(|tax| self.child(tax, &["RateApplicablePercent", "ApplicablePercent", "Percent"]));
-        let rate = match rate {
-            Some(rate) => Some(self.number(rate)?),
-            None => (!logistics).then_some(Decimal::ZERO),
-        };
-        Some((value, rate))
+        // Ohne Satz fällt keine Steuer an.
+        let Some(rate) = rate else { return Some((value, None)) };
+        let category = tax.and_then(|tax| self.child(tax, &["CategoryCode", "ID"])).filter(|_| !logistics);
+        let category = category.map_or_else(|| STANDARD.into(), |id| self.text(id));
+        Some((value, Some((category, self.number(rate)?))))
     }
 
     /// Alle Elemente mit einem dieser Namen, gleich in welchem Namensraum.
@@ -237,6 +257,11 @@ impl Invoice<'_> {
         self.doc.string_value(id).trim().into()
     }
 
+    /// Nachkommastellen, wie sie dastehen, auch Nullen.
+    fn digits(&self, id: NodeId) -> u32 {
+        self.text(id).split_once('.').map_or(0, |(_, digits)| digits.len() as u32)
+    }
+
     fn number(&self, id: NodeId) -> Option<Decimal> {
         Decimal::parse(self.doc.string_value(id).trim()).unwrap_or_else(|e| {
             self.refused.get_or_init(|| e);
@@ -247,28 +272,30 @@ impl Invoice<'_> {
 
 /// Gruppen, deren Betrag nicht die Summe ihrer Unterpositionen ist.
 fn groups(lines: &[Line]) -> Vec<String> {
-    let mut sums: HashMap<&str, Decimal> = HashMap::new();
+    let mut sums: HashMap<&str, (Decimal, u32)> = HashMap::new();
     for part in lines.iter().filter(|l| l.is("DETAIL") || l.is("GROUP")) {
         if let Some(parent) = &part.parent {
-            let sum = sums.entry(parent).or_default();
+            let (sum, digits) = sums.entry(parent).or_default();
             *sum = sum.add(&part.net);
+            *digits = part.digits.max(*digits);
         }
     }
     let (mut out, mut quota, mut omitted) = (Vec::new(), Quota::default(), 0);
     for group in lines.iter().filter(|l| l.is("GROUP")) {
         let Some(id) = &group.id else { continue };
-        let sum = sums.get(&**id);
-        if *sum.unwrap_or(&Decimal::ZERO) == group.net {
+        // Ohne Unterpositionen ist die Summe `0`.
+        let (sum, digits) = sums.get(&**id).unwrap_or(&(Decimal::ZERO, 0));
+        if *sum == group.net {
             continue;
         }
         if quota.is_full() {
             omitted += 1;
             continue;
         }
-        let sum = sum.map_or("0".into(), amount);
         out.push(format!(
-            "Sub invoice line hierarchy mismatch: GROUP line {id} has total {} but sum of child lines is {sum}",
-            amount(&group.net)
+            "Sub invoice line hierarchy mismatch: GROUP line {id} has total {} but sum of child lines is {}",
+            group.net.to_fixed(group.digits),
+            sum.to_fixed(*digits)
         ));
         quota.add(&[&out[out.len() - 1]]);
     }
@@ -334,7 +361,7 @@ mod tests {
         }
     }
 
-    /// Zuschlag (11) oder Abschlag (9)? Die Sollwerte stammen von Mustang 2.26.0.
+    /// Zuschlag (11) oder Abschlag (9)? Die Sollwerte stammen von Mustang 2.27.0.
     #[test]
     fn schreibweisen_fuer_zuschlag_und_abschlag() {
         let entry = |value: Option<&str>| {
@@ -366,6 +393,47 @@ mod tests {
         assert_eq!([cii("10", &twice, ""), cii("10", "", &twice)].map(calculated), ["9.00", "11.00"]);
     }
 
+    /// Die Steuer wird je Kategorie und Satz einmal gerundet. Die Sollwerte stammen von Mustang 2.27.0.
+    #[test]
+    fn rundet_die_steuer_je_kategorie_und_satz() {
+        let charge = |category: &str, rate: &str| {
+            format!(
+                "<SpecifiedTradeAllowanceCharge><ChargeIndicator>true</ChargeIndicator>\
+                 <ActualAmount>0.04</ActualAmount><CategoryTradeTax><CategoryCode>{category}</CategoryCode>\
+                 <RateApplicablePercent>{rate}</RateApplicablePercent></CategoryTradeTax>\
+                 </SpecifiedTradeAllowanceCharge>"
+            )
+        };
+        // Zu 10,12 kommen 0,0228 Steuer oder, getrennt, 0,0152 und 0,0076.
+        for (category, rate, want) in [("S", "19", "10.14"), ("S", "19.00", "10.14"), ("K", "19", "10.15")] {
+            let header = charge("S", "19").repeat(2) + &charge(category, rate);
+            assert_eq!(calculated(cii("10", "", &header)), want, "{category} {rate}");
+        }
+    }
+
+    /// Mustang übernimmt die Nachkommastellen des Rundungsbetrags und vergleicht den Zahlbetrag als Text.
+    #[test]
+    fn rundungsbetrag() {
+        for (rounding, due, want) in [
+            ("+0.5", "10.50", None),
+            ("-0.02", "9.98", None),
+            ("-0", "11", Some(("11.00", "10.00", "0"))),
+            ("0.004", "10", Some(("10.00", "10.004", "0.004"))),
+            ("0.000", "10", Some(("10.00", "10.000", "0.000"))),
+        ] {
+            let sums = format!("<RoundingAmount>{rounding}</RoundingAmount><DuePayableAmount>{due}</DuePayableAmount>");
+            let xml = cii("10", "", "").replace("<DuePayableAmount>0</DuePayableAmount>", &sums);
+            let found = check(&Document::parse_str(xml).unwrap()).unwrap();
+            let want = want.map(|(due, calculated, rounding)| {
+                format!(
+                    "Arithmetical issue:Payable total in XML is {due}, but calculated total is {calculated} with tax basis \
+                     10.00 and with positions 10.00 = 10.00 and rounding amount {rounding}"
+                )
+            });
+            assert_eq!(found, want.into_iter().collect::<Vec<_>>(), "{rounding}");
+        }
+    }
+
     /// Zählt keine Position zur Summe, steht hinter dem Gleichheitszeichen trotzdem ein Betrag.
     #[test]
     fn nur_gruppen_und_angaben() {
@@ -389,7 +457,8 @@ mod tests {
             parent: parent.map(|parent| parent.to_string()),
             status: Some(status.into()),
             net: Decimal::ONE,
-            rate: None,
+            digits: 2,
+            tax: None,
         };
         let count = 50_000;
         let good = (0..count).flat_map(|i| [line("GROUP", i, None), line("DETAIL", count + i, Some(i))]);

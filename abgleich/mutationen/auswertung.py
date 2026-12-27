@@ -10,6 +10,8 @@ from xml.etree import ElementTree as ET
 
 PAIRS = (("kosit", "rust-k"), ("mustang", "rust-m"))
 CATEGORIES = ("gleich", "FP", "FN", "Meldungen", "kein Ergebnis")
+# Nummern der Meldungen von Mustang in der Reihenfolge der Schritte: drei Regeldateien, dann das Nachrechnen
+STEPS = ("4", "24", "27", "10")
 
 
 def reports(run, binary, name):
@@ -74,11 +76,13 @@ def known(tool, path, kind, missing, extra):
             error = ET.parse(path).findtext(".//exception[@type='22']", "")
             if "java.lang.NullPointerException" in error or "java.lang.NumberFormatException" in error:
                 return "Mustang-Ausnahme"
-    if kind in ("FP", "Meldungen") and not missing and "exception type=22" in extra:
-        # Steht 'fired' im Java-Bericht, ist die Auswertung dort durchgelaufen.
-        # Insbesondere darf ein einseitiger Fehler in xs:date nicht untergehen.
-        if all(m == "exception type=22" or " type=27 " in m or m.startswith("warning type=10 ") for m in extra):
-            if ET.parse(path).find(".//fired") is None:
+        if not missing:
+            # Bricht eine Regeldatei ab, melden das beide. Danach hört Mustang auf, der Prüfkern macht weiter:
+            # Nur er meldet dann etwas zu den Schritten, die noch folgen.
+            aborted = [e.get("type") for e in ET.parse(path).iter("exception") if e.get("type") in STEPS]
+            later = STEPS[STEPS.index(aborted[0]) + 1:] if aborted else ()
+            numbers = [re.search(r" type=(\d+)", m) for m in extra]
+            if all(number and number[1] in later for number in numbers):
                 return "Mustang-Regelabbruch"
     return ""
 
@@ -92,7 +96,9 @@ def identify(row, kind, missing, extra):
         m.startswith("warning type=10 ") for m in missing + extra
     ):
         return "Stückpreis"
-    if row["art"] == "Datum" and row["neu"].endswith("+14:01") and "exception type=22" in extra:
+    if row["art"] == "Datum" and row["neu"].endswith("+14:01") and any(
+        m.startswith("exception ") for m in extra
+    ):
         return "Zeitzone"
     return "offen"
 

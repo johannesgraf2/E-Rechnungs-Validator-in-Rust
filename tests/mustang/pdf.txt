@@ -1,6 +1,6 @@
 == in Ordnung
 validation
-pdf flavour=3b, totalAssertions=53, isCompliant=true
+pdf profileName=PDF/A-3b validation profile isCompliant=true statement=PDF file is compliant with Validation Profile requirements. passedRules=4 failedRules=0 passedChecks=53 failedChecks=0
 info
 summary status=valid
 xml
@@ -8,6 +8,7 @@ info
 version 2
 profile urn:cen.eu:en16931:2017#conformant#urn:factur-x.eu:1p0:extended
 rules
+fired 5
 failed 0
 messages
 warning type=10 Sub invoice line hierarchy mismatch: GROUP line 1 has total 99.00 but sum of child lines is 96.50
@@ -15,10 +16,10 @@ summary status=valid
 messages
 == Verstöße gegen PDF-A
 validation
-pdf flavour=3b, totalAssertions=54, isCompliant=false
-assertion [ruleId=RuleId [specification=ISO 19005-3:2012, clause=1.1, testNumber=2], status=failed, message=Auf jede eingebettete Datei verweist ein Eintrag AF, location=Location [level=CosDocument, context=root/EmbeddedFiles], locationContext=null, errorMessage=Kein Eintrag AF]
-assertion [ruleId=RuleId [specification=ISO 19005-3:2012, clause=1.1, testNumber=2], status=failed, message=Auf jede eingebettete Datei verweist ein Eintrag AF, location=Location [level=CosDocument, context=root/indirectObjects(5 0)/directObject[0]], locationContext=null, errorMessage=Kein Eintrag AF]
-assertion [ruleId=RuleId [specification=ISO 19005-3:2012, clause=1.2, testNumber=2], status=failed, message=Namen sind höchstens 14 Zeichen lang; das gilt auch für besondere Namen wie die von Farben, location=Location [level=CosDocument, context=root/indirectObjects(1 0)/directObject[0]/keys[3]], locationContext=null, errorMessage=Der Name Verstossgegenregeln ist zu lang]
+pdf profileName=PDF/A-3b validation profile isCompliant=false statement=PDF file is not compliant with Validation Profile requirements. passedRules=2 failedRules=2 passedChecks=51 failedChecks=3
+assertion specification=ISO 19005-3:2012 clause=1.1 testNumber=2 failedChecks=2 CosFileSpecification (isAssociatedFile == true) root/EmbeddedFiles: Kein Eintrag AF [Auf jede eingebettete Datei verweist ein Eintrag AF]
+assertion specification=ISO 19005-3:2012 clause=1.1 testNumber=2 failedChecks=2 CosFileSpecification (isAssociatedFile == true) root/indirectObjects(5 0)/directObject[0]: Kein Eintrag AF [Auf jede eingebettete Datei verweist ein Eintrag AF]
+assertion specification=ISO 19005-3:2012 clause=1.2 testNumber=2 failedChecks=1 CosName (internalRepresentation.length() <= 14) root/indirectObjects(1 0)/directObject[0]/keys[3]: Der Name Verstossgegenregeln ist zu lang [Namen sind höchstens 14 Zeichen lang; das gilt auch für besondere Namen wie die von Farben]
 info
 summary status=invalid
 xml
@@ -26,6 +27,7 @@ info
 version 2
 profile urn:cen.eu:en16931:2017#conformant#urn:factur-x.eu:1p0:extended
 rules
+fired 5
 failed 0
 messages
 warning type=10 Sub invoice line hierarchy mismatch: GROUP line 1 has total 99.00 but sum of child lines is 96.50
@@ -33,7 +35,7 @@ summary status=valid
 messages
 == andere Stufe
 validation
-pdf flavour=2b
+pdf profileName=PDF/A-2b validation profile
 info
 messages
 error type=23 Not a PDF/A-3
@@ -43,6 +45,7 @@ info
 version 2
 profile urn:cen.eu:en16931:2017#conformant#urn:factur-x.eu:1p0:extended
 rules
+fired 5
 failed 0
 messages
 warning type=10 Sub invoice line hierarchy mismatch: GROUP line 1 has total 99.00 but sum of child lines is 96.50
@@ -50,17 +53,7 @@ summary status=valid
 messages
 == Metadaten fehlen
 validation
-pdf flavour=1b
-info
-messages
-error type=17 Invalid XMP Metadata not found
-error type=23 Not a PDF/A-3
-summary status=invalid
-messages
-exception type=17
-== Metadaten leer
-validation
-pdf flavour=1b
+pdf profileName=PDF/A-1b validation profile
 info
 messages
 error type=17 Invalid XMP Metadata not found
@@ -71,6 +64,26 @@ info
 version 2
 profile urn:cen.eu:en16931:2017#conformant#urn:factur-x.eu:1p0:extended
 rules
+fired 5
+failed 0
+messages
+warning type=10 Sub invoice line hierarchy mismatch: GROUP line 1 has total 99.00 but sum of child lines is 96.50
+summary status=valid
+messages
+== Metadaten leer
+validation
+pdf profileName=PDF/A-1b validation profile
+info
+messages
+error type=17 Invalid XMP Metadata not found
+error type=23 Not a PDF/A-3
+summary status=invalid
+xml
+info
+version 2
+profile urn:cen.eu:en16931:2017#conformant#urn:factur-x.eu:1p0:extended
+rules
+fired 5
 failed 0
 messages
 warning type=10 Sub invoice line hierarchy mismatch: GROUP line 1 has total 99.00 but sum of child lines is 96.50
@@ -78,7 +91,7 @@ summary status=valid
 messages
 == Metadaten kaputt
 validation
-pdf flavour=1b
+pdf profileName=PDF/A-1b validation profile
 info
 messages
 error type=28 XMP Metadata: Could not parse XMP metadata (XML invalid)
@@ -89,6 +102,7 @@ info
 version 2
 profile urn:cen.eu:en16931:2017#conformant#urn:factur-x.eu:1p0:extended
 rules
+fired 5
 failed 0
 messages
 warning type=10 Sub invoice line hierarchy mismatch: GROUP line 1 has total 99.00 but sum of child lines is 96.50
@@ -96,7 +110,7 @@ summary status=valid
 messages
 == Angaben fehlen
 validation
-pdf flavour=3b, totalAssertions=53, isCompliant=true
+pdf profileName=PDF/A-3b validation profile isCompliant=true statement=PDF file is compliant with Validation Profile requirements. passedRules=4 failedRules=0 passedChecks=53 failedChecks=0
 info
 messages
 error type=11 XMP Metadata: ConformanceLevel not found
@@ -114,6 +128,7 @@ info
 version 2
 profile urn:cen.eu:en16931:2017#conformant#urn:factur-x.eu:1p0:extended
 rules
+fired 5
 failed 0
 messages
 warning type=10 Sub invoice line hierarchy mismatch: GROUP line 1 has total 99.00 but sum of child lines is 96.50
@@ -121,7 +136,7 @@ summary status=valid
 messages
 == Angaben falsch
 validation
-pdf flavour=3b, totalAssertions=53, isCompliant=true
+pdf profileName=PDF/A-3b validation profile isCompliant=true statement=PDF file is compliant with Validation Profile requirements. passedRules=4 failedRules=0 passedChecks=53 failedChecks=0
 info
 messages
 error type=12 XMP Metadata: ConformanceLevel contains invalid value
@@ -135,6 +150,7 @@ info
 version 2
 profile urn:cen.eu:en16931:2017#conformant#urn:factur-x.eu:1p0:extended
 rules
+fired 5
 failed 0
 messages
 warning type=10 Sub invoice line hierarchy mismatch: GROUP line 1 has total 99.00 but sum of child lines is 96.50
@@ -142,7 +158,7 @@ summary status=valid
 messages
 == Angaben aus mehreren Stücken
 validation
-pdf flavour=1b
+pdf profileName=PDF/A-1b validation profile
 info
 messages
 error type=14 XMP Metadata: DocumentType invalid
@@ -153,6 +169,7 @@ info
 version 2
 profile urn:cen.eu:en16931:2017#conformant#urn:factur-x.eu:1p0:extended
 rules
+fired 5
 failed 0
 messages
 warning type=10 Sub invoice line hierarchy mismatch: GROUP line 1 has total 99.00 but sum of child lines is 96.50
@@ -160,21 +177,21 @@ summary status=valid
 messages
 == Rechnung heißt anders
 validation
-pdf flavour=3b, totalAssertions=53, isCompliant=true
+pdf profileName=PDF/A-3b validation profile isCompliant=true statement=PDF file is compliant with Validation Profile requirements. passedRules=4 failedRules=0 passedChecks=53 failedChecks=0
 info
 summary status=valid
 messages
 exception type=17
 == Rechnung ist keine Datei
 validation
-pdf flavour=3b, totalAssertions=48, isCompliant=true
+pdf profileName=PDF/A-3b validation profile isCompliant=true statement=PDF file is compliant with Validation Profile requirements. passedRules=4 failedRules=0 passedChecks=48 failedChecks=0
 info
 summary status=valid
 messages
 exception type=17
 == Rechnung leer
 validation
-pdf flavour=3b, totalAssertions=53, isCompliant=true
+pdf profileName=PDF/A-3b validation profile isCompliant=true statement=PDF file is compliant with Validation Profile requirements. passedRules=4 failedRules=0 passedChecks=53 failedChecks=0
 info
 summary status=valid
 xml
@@ -184,7 +201,7 @@ summary status=invalid
 messages
 == Rechnung kaputt
 validation
-pdf flavour=3b, totalAssertions=53, isCompliant=true
+pdf profileName=PDF/A-3b validation profile isCompliant=true statement=PDF file is compliant with Validation Profile requirements. passedRules=4 failedRules=0 passedChecks=53 failedChecks=0
 info
 summary status=valid
 xml
@@ -194,7 +211,7 @@ summary status=invalid
 messages
 == Rechnung mit Fehlern
 validation
-pdf flavour=3b, totalAssertions=53, isCompliant=true
+pdf profileName=PDF/A-3b validation profile isCompliant=true statement=PDF file is compliant with Validation Profile requirements. passedRules=4 failedRules=0 passedChecks=53 failedChecks=0
 info
 summary status=valid
 xml
@@ -202,18 +219,24 @@ info
 version 2
 profile urn:cen.eu:en16931:2017
 rules
-failed 3
+fired 8
+failed 8
 messages
 error type=18 schema validation fails:org.xml.sax.SAXParseException; lineNumber: 9; columnNumber: 31; cvc-datatype-valid.1.2.1: '380 a' is not a valid value for 'integer'.
-error criterion=normalize-space(.) != '' location=/*:CrossIndustryInvoice[namespace-uri()='urn:beispiel:rechnung'][1]/*:SupplyChainTradeTransaction[namespace-uri()='urn:beispiel:rechnung'][1]/*:ApplicableHeaderTradeAgreement[namespace-uri()='urn:beispiel:rechnung'][1]/*:SellerTradeParty[namespace-uri()='urn:beispiel:rechnung'][1]/*:Name[namespace-uri()='urn:beispiel:rechnung'][1] type=4 [R-1] Ein Name darf nicht leer sein. [ID R-1] from /xslt/ZF_250/FACTUR-X_EN16931.xslt)
-notice criterion=matches(., '^\w') location=/*:CrossIndustryInvoice[namespace-uri()='urn:beispiel:rechnung'][1]/*:SupplyChainTradeTransaction[namespace-uri()='urn:beispiel:rechnung'][1]/*:ApplicableHeaderTradeAgreement[namespace-uri()='urn:beispiel:rechnung'][1]/*:SellerTradeParty[namespace-uri()='urn:beispiel:rechnung'][1]/*:Name[namespace-uri()='urn:beispiel:rechnung'][1] type=4 [R-3] Der Name beginnt mit einem Sonderzeichen. [ID R-3] from /xslt/ZF_250/FACTUR-X_EN16931.xslt)
-warning criterion=string-length(.) < 10 location=/*:CrossIndustryInvoice[namespace-uri()='urn:beispiel:rechnung'][1]/*:SupplyChainTradeTransaction[namespace-uri()='urn:beispiel:rechnung'][1]/*:ApplicableHeaderTradeAgreement[namespace-uri()='urn:beispiel:rechnung'][1]/*:BuyerTradeParty[namespace-uri()='urn:beispiel:rechnung'][1]/*:Name[namespace-uri()='urn:beispiel:rechnung'][1] type=4 [R-2] Der Name <<Holz & Leim GmbH>> ist lang. [ID R-2] from /xslt/ZF_250/FACTUR-X_EN16931.xslt)
+error criterion=normalize-space(.) != '' location=/*:CrossIndustryInvoice[namespace-uri()='urn:beispiel:rechnung'][1]/*:SupplyChainTradeTransaction[namespace-uri()='urn:beispiel:rechnung'][1]/*:ApplicableHeaderTradeAgreement[namespace-uri()='urn:beispiel:rechnung'][1]/*:SellerTradeParty[namespace-uri()='urn:beispiel:rechnung'][1]/*:Name[namespace-uri()='urn:beispiel:rechnung'][1] type=4 [R-1] Ein Name darf nicht leer sein. ([ID R-1] from /xslt/ZF_260/FACTUR-X_EN16931.xslt)
+notice criterion=matches(., '^\w') location=/*:CrossIndustryInvoice[namespace-uri()='urn:beispiel:rechnung'][1]/*:SupplyChainTradeTransaction[namespace-uri()='urn:beispiel:rechnung'][1]/*:ApplicableHeaderTradeAgreement[namespace-uri()='urn:beispiel:rechnung'][1]/*:SellerTradeParty[namespace-uri()='urn:beispiel:rechnung'][1]/*:Name[namespace-uri()='urn:beispiel:rechnung'][1] type=4 [R-3] Der Name beginnt mit einem Sonderzeichen. ([ID R-3] from /xslt/ZF_260/FACTUR-X_EN16931.xslt)
+warning criterion=string-length(.) < 10 location=/*:CrossIndustryInvoice[namespace-uri()='urn:beispiel:rechnung'][1]/*:SupplyChainTradeTransaction[namespace-uri()='urn:beispiel:rechnung'][1]/*:ApplicableHeaderTradeAgreement[namespace-uri()='urn:beispiel:rechnung'][1]/*:BuyerTradeParty[namespace-uri()='urn:beispiel:rechnung'][1]/*:Name[namespace-uri()='urn:beispiel:rechnung'][1] type=4 [R-2] Der Name <<Holz & Leim GmbH>> ist lang. ([ID R-2] from /xslt/ZF_260/FACTUR-X_EN16931.xslt)
+warning criterion=contains(., '&') location=/*:CrossIndustryInvoice[namespace-uri()='urn:beispiel:rechnung'][1]/*:SupplyChainTradeTransaction[namespace-uri()='urn:beispiel:rechnung'][1]/*:ApplicableHeaderTradeAgreement[namespace-uri()='urn:beispiel:rechnung'][1]/*:BuyerTradeParty[namespace-uri()='urn:beispiel:rechnung'][1]/*:Name[namespace-uri()='urn:beispiel:rechnung'][1] type=4 [R-5] Der Name enthält ein &. ([ID R-5] from /xslt/ZF_260/FACTUR-X_EN16931.xslt)
+error criterion=normalize-space(.) != '' location=/*:CrossIndustryInvoice[namespace-uri()='urn:beispiel:rechnung'][1]/*:SupplyChainTradeTransaction[namespace-uri()='urn:beispiel:rechnung'][1]/*:ApplicableHeaderTradeAgreement[namespace-uri()='urn:beispiel:rechnung'][1]/*:SellerTradeParty[namespace-uri()='urn:beispiel:rechnung'][1]/*:Name[namespace-uri()='urn:beispiel:rechnung'][1] type=24 [R-1] Ein Name darf nicht leer sein. ([ID R-1] from /xslt/en16931schematron/EN16931-CII-validation.xslt)
+notice criterion=matches(., '^\w') location=/*:CrossIndustryInvoice[namespace-uri()='urn:beispiel:rechnung'][1]/*:SupplyChainTradeTransaction[namespace-uri()='urn:beispiel:rechnung'][1]/*:ApplicableHeaderTradeAgreement[namespace-uri()='urn:beispiel:rechnung'][1]/*:SellerTradeParty[namespace-uri()='urn:beispiel:rechnung'][1]/*:Name[namespace-uri()='urn:beispiel:rechnung'][1] type=24 [R-3] Der Name beginnt mit einem Sonderzeichen. ([ID R-3] from /xslt/en16931schematron/EN16931-CII-validation.xslt)
+warning criterion=string-length(.) < 10 location=/*:CrossIndustryInvoice[namespace-uri()='urn:beispiel:rechnung'][1]/*:SupplyChainTradeTransaction[namespace-uri()='urn:beispiel:rechnung'][1]/*:ApplicableHeaderTradeAgreement[namespace-uri()='urn:beispiel:rechnung'][1]/*:BuyerTradeParty[namespace-uri()='urn:beispiel:rechnung'][1]/*:Name[namespace-uri()='urn:beispiel:rechnung'][1] type=24 [R-2] Der Name <<Holz & Leim GmbH>> ist lang. ([ID R-2] from /xslt/en16931schematron/EN16931-CII-validation.xslt)
+warning criterion=contains(., '&') location=/*:CrossIndustryInvoice[namespace-uri()='urn:beispiel:rechnung'][1]/*:SupplyChainTradeTransaction[namespace-uri()='urn:beispiel:rechnung'][1]/*:ApplicableHeaderTradeAgreement[namespace-uri()='urn:beispiel:rechnung'][1]/*:BuyerTradeParty[namespace-uri()='urn:beispiel:rechnung'][1]/*:Name[namespace-uri()='urn:beispiel:rechnung'][1] type=24 [R-5] Der Name enthält ein &. ([ID R-5] from /xslt/en16931schematron/EN16931-CII-validation.xslt)
 warning type=10 Arithmetical issue:Payable total in XML is 35.70, but calculated total is 35.72 with tax basis 30.02 and with positions 30.02 = 30.02
 summary status=invalid
 messages
 == Rechnung in UBL
 validation
-pdf flavour=3b, totalAssertions=53, isCompliant=true
+pdf profileName=PDF/A-3b validation profile isCompliant=true statement=PDF file is compliant with Validation Profile requirements. passedRules=4 failedRules=0 passedChecks=53 failedChecks=0
 info
 summary status=valid
 xml
@@ -221,18 +244,19 @@ info
 version 2
 profile urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0
 rules
+fired 8
 failed 4
 messages
-error criterion=//r:TypeCode location=/*:Invoice[namespace-uri()='urn:beispiel:rechnung'][1] type=24 Die Art der Rechnung fehlt. from /xslt/en16931schematron/EN16931-UBL-validation.xslt)
-warning criterion=string-length(.) < 10 location=/*:Invoice[namespace-uri()='urn:beispiel:rechnung'][1]/*:AccountingCustomerParty[namespace-uri()='urn:beispiel:rechnung'][1]/*:Party[namespace-uri()='urn:beispiel:rechnung'][1]/*:PartyName[namespace-uri()='urn:beispiel:rechnung'][1]/*:Name[namespace-uri()='urn:beispiel:rechnung'][1] type=24 [R-2] Der Name <Leim und Lack GmbH> ist lang. [ID R-2] from /xslt/en16931schematron/EN16931-UBL-validation.xslt)
+error criterion=//r:TypeCode location=/*:Invoice[namespace-uri()='urn:beispiel:rechnung'][1] type=24 Die Art der Rechnung fehlt. (from /xslt/en16931schematron/EN16931-UBL-validation.xslt)
+warning criterion=string-length(.) < 10 location=/*:Invoice[namespace-uri()='urn:beispiel:rechnung'][1]/*:AccountingCustomerParty[namespace-uri()='urn:beispiel:rechnung'][1]/*:Party[namespace-uri()='urn:beispiel:rechnung'][1]/*:PartyName[namespace-uri()='urn:beispiel:rechnung'][1]/*:Name[namespace-uri()='urn:beispiel:rechnung'][1] type=24 [R-2] Der Name <Leim und Lack GmbH> ist lang. ([ID R-2] from /xslt/en16931schematron/EN16931-UBL-validation.xslt)
 error type=17 Factur-X/ZUGFeRD and Order-X are always strictly CII only, no UBL allowed.
-error criterion=//r:TypeCode location=/*:Invoice[namespace-uri()='urn:beispiel:rechnung'][1] type=27 Die Art der Rechnung fehlt. from /xslt/XR_30/XRechnung-UBL-validation.xslt)
-warning criterion=string-length(.) < 10 location=/*:Invoice[namespace-uri()='urn:beispiel:rechnung'][1]/*:AccountingCustomerParty[namespace-uri()='urn:beispiel:rechnung'][1]/*:Party[namespace-uri()='urn:beispiel:rechnung'][1]/*:PartyName[namespace-uri()='urn:beispiel:rechnung'][1]/*:Name[namespace-uri()='urn:beispiel:rechnung'][1] type=27 [R-2] Der Name <Leim und Lack GmbH> ist lang. [ID R-2] from /xslt/XR_30/XRechnung-UBL-validation.xslt)
+error criterion=//r:TypeCode location=/*:Invoice[namespace-uri()='urn:beispiel:rechnung'][1] type=27 Die Art der Rechnung fehlt. (from /xslt/XR_30/XRechnung-UBL-validation.xsl)
+warning criterion=string-length(.) < 10 location=/*:Invoice[namespace-uri()='urn:beispiel:rechnung'][1]/*:AccountingCustomerParty[namespace-uri()='urn:beispiel:rechnung'][1]/*:Party[namespace-uri()='urn:beispiel:rechnung'][1]/*:PartyName[namespace-uri()='urn:beispiel:rechnung'][1]/*:Name[namespace-uri()='urn:beispiel:rechnung'][1] type=27 [R-2] Der Name <Leim und Lack GmbH> ist lang. ([ID R-2] from /xslt/XR_30/XRechnung-UBL-validation.xsl)
 summary status=invalid
 messages
 == Rechnung in UBL mit Rechenfehler
 validation
-pdf flavour=3b, totalAssertions=53, isCompliant=true
+pdf profileName=PDF/A-3b validation profile isCompliant=true statement=PDF file is compliant with Validation Profile requirements. passedRules=4 failedRules=0 passedChecks=53 failedChecks=0
 info
 summary status=valid
 xml
@@ -240,19 +264,20 @@ info
 version 2
 profile urn:cen.eu:en16931:2017
 rules
+fired 4
 failed 2
 messages
 error type=17 Factur-X/ZUGFeRD and Order-X are always strictly CII only, no UBL allowed.
-error criterion=//r:TypeCode location=/*:Invoice[namespace-uri()='urn:beispiel:rechnung'][1] type=24 Die Art der Rechnung fehlt. from /xslt/en16931schematron/EN16931-UBL-validation.xslt)
-warning criterion=string-length(.) < 10 location=/*:Invoice[namespace-uri()='urn:beispiel:rechnung'][1]/*:AccountingCustomerParty[namespace-uri()='urn:beispiel:rechnung'][1]/*:Party[namespace-uri()='urn:beispiel:rechnung'][1]/*:PartyName[namespace-uri()='urn:beispiel:rechnung'][1]/*:Name[namespace-uri()='urn:beispiel:rechnung'][1] type=24 [R-2] Der Name <Leim und Lack GmbH> ist lang. [ID R-2] from /xslt/en16931schematron/EN16931-UBL-validation.xslt)
+error criterion=//r:TypeCode location=/*:Invoice[namespace-uri()='urn:beispiel:rechnung'][1] type=24 Die Art der Rechnung fehlt. (from /xslt/en16931schematron/EN16931-UBL-validation.xslt)
+warning criterion=string-length(.) < 10 location=/*:Invoice[namespace-uri()='urn:beispiel:rechnung'][1]/*:AccountingCustomerParty[namespace-uri()='urn:beispiel:rechnung'][1]/*:Party[namespace-uri()='urn:beispiel:rechnung'][1]/*:PartyName[namespace-uri()='urn:beispiel:rechnung'][1]/*:Name[namespace-uri()='urn:beispiel:rechnung'][1] type=24 [R-2] Der Name <Leim und Lack GmbH> ist lang. ([ID R-2] from /xslt/en16931schematron/EN16931-UBL-validation.xslt)
 warning type=10 Arithmetical issue:Payable total in XML is 75.02, but calculated total is 75.01 with tax basis 71.65 and with positions 66.66 = 66.67 + -0.01 and rounding amount 0.34
 summary status=invalid
 messages
 == letzte von zwei Rechnungen zählt
 validation
-pdf flavour=3b, totalAssertions=76, isCompliant=false
-assertion [ruleId=RuleId [specification=ISO 19005-3:2012, clause=1.1, testNumber=2], status=failed, message=Auf jede eingebettete Datei verweist ein Eintrag AF, location=Location [level=CosDocument, context=root/EmbeddedFiles], locationContext=null, errorMessage=Kein Eintrag AF]
-assertion [ruleId=RuleId [specification=ISO 19005-3:2012, clause=1.1, testNumber=2], status=failed, message=Auf jede eingebettete Datei verweist ein Eintrag AF, location=Location [level=CosDocument, context=root/indirectObjects(7 0)/directObject[0]], locationContext=null, errorMessage=Kein Eintrag AF]
+pdf profileName=PDF/A-3b validation profile isCompliant=false statement=PDF file is not compliant with Validation Profile requirements. passedRules=3 failedRules=1 passedChecks=74 failedChecks=2
+assertion specification=ISO 19005-3:2012 clause=1.1 testNumber=2 failedChecks=2 CosFileSpecification (isAssociatedFile == true) root/EmbeddedFiles: Kein Eintrag AF [Auf jede eingebettete Datei verweist ein Eintrag AF]
+assertion specification=ISO 19005-3:2012 clause=1.1 testNumber=2 failedChecks=2 CosFileSpecification (isAssociatedFile == true) root/indirectObjects(7 0)/directObject[0]: Kein Eintrag AF [Auf jede eingebettete Datei verweist ein Eintrag AF]
 info
 summary status=invalid
 xml
@@ -262,9 +287,9 @@ summary status=invalid
 messages
 == andere Datei daneben
 validation
-pdf flavour=3b, totalAssertions=76, isCompliant=false
-assertion [ruleId=RuleId [specification=ISO 19005-3:2012, clause=1.1, testNumber=2], status=failed, message=Auf jede eingebettete Datei verweist ein Eintrag AF, location=Location [level=CosDocument, context=root/EmbeddedFiles], locationContext=null, errorMessage=Kein Eintrag AF]
-assertion [ruleId=RuleId [specification=ISO 19005-3:2012, clause=1.1, testNumber=2], status=failed, message=Auf jede eingebettete Datei verweist ein Eintrag AF, location=Location [level=CosDocument, context=root/indirectObjects(7 0)/directObject[0]], locationContext=null, errorMessage=Kein Eintrag AF]
+pdf profileName=PDF/A-3b validation profile isCompliant=false statement=PDF file is not compliant with Validation Profile requirements. passedRules=3 failedRules=1 passedChecks=74 failedChecks=2
+assertion specification=ISO 19005-3:2012 clause=1.1 testNumber=2 failedChecks=2 CosFileSpecification (isAssociatedFile == true) root/EmbeddedFiles: Kein Eintrag AF [Auf jede eingebettete Datei verweist ein Eintrag AF]
+assertion specification=ISO 19005-3:2012 clause=1.1 testNumber=2 failedChecks=2 CosFileSpecification (isAssociatedFile == true) root/indirectObjects(7 0)/directObject[0]: Kein Eintrag AF [Auf jede eingebettete Datei verweist ein Eintrag AF]
 info
 summary status=invalid
 xml
@@ -272,6 +297,7 @@ info
 version 2
 profile urn:cen.eu:en16931:2017#conformant#urn:factur-x.eu:1p0:extended
 rules
+fired 5
 failed 0
 messages
 warning type=10 Sub invoice line hierarchy mismatch: GROUP line 1 has total 99.00 but sum of child lines is 96.50
@@ -279,9 +305,9 @@ summary status=valid
 messages
 == Ergänzung mit Fehler
 validation
-pdf flavour=3b, totalAssertions=76, isCompliant=false
-assertion [ruleId=RuleId [specification=ISO 19005-3:2012, clause=1.1, testNumber=2], status=failed, message=Auf jede eingebettete Datei verweist ein Eintrag AF, location=Location [level=CosDocument, context=root/EmbeddedFiles], locationContext=null, errorMessage=Kein Eintrag AF]
-assertion [ruleId=RuleId [specification=ISO 19005-3:2012, clause=1.1, testNumber=2], status=failed, message=Auf jede eingebettete Datei verweist ein Eintrag AF, location=Location [level=CosDocument, context=root/indirectObjects(7 0)/directObject[0]], locationContext=null, errorMessage=Kein Eintrag AF]
+pdf profileName=PDF/A-3b validation profile isCompliant=false statement=PDF file is not compliant with Validation Profile requirements. passedRules=3 failedRules=1 passedChecks=74 failedChecks=2
+assertion specification=ISO 19005-3:2012 clause=1.1 testNumber=2 failedChecks=2 CosFileSpecification (isAssociatedFile == true) root/EmbeddedFiles: Kein Eintrag AF [Auf jede eingebettete Datei verweist ein Eintrag AF]
+assertion specification=ISO 19005-3:2012 clause=1.1 testNumber=2 failedChecks=2 CosFileSpecification (isAssociatedFile == true) root/indirectObjects(7 0)/directObject[0]: Kein Eintrag AF [Auf jede eingebettete Datei verweist ein Eintrag AF]
 info
 messages
 error type=2 schema validation fails:org.xml.sax.SAXParseException; lineNumber: 1; columnNumber: 8; cvc-elt.1.a: Cannot find the declaration of element 'Name'.
@@ -291,6 +317,7 @@ info
 version 2
 profile urn:cen.eu:en16931:2017#conformant#urn:factur-x.eu:1p0:extended
 rules
+fired 5
 failed 0
 messages
 warning type=10 Sub invoice line hierarchy mismatch: GROUP line 1 has total 99.00 but sum of child lines is 96.50

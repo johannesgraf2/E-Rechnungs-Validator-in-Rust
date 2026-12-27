@@ -3,7 +3,7 @@
 
 mod gemeinsam;
 
-use gemeinsam::{Pdf, append};
+use gemeinsam::{Pdf, append, start};
 use pruefkern::pdf::{Dict, File, Hex, Key, NULL, Object, Text, latin1, text};
 use std::collections::BTreeMap;
 
@@ -33,12 +33,6 @@ fn patched(file: &[u8], from: &str, to: &str) -> Vec<u8> {
     assert_eq!(from.len(), to.len(), "{from}");
     let at = file.windows(from.len()).position(|part| part == from.as_bytes()).expect(from);
     [&file[..at], to.as_bytes(), &file[at + from.len()..]].concat()
-}
-
-/// Stelle, an der laut Datei die Querverweise beginnen.
-fn start(file: &[u8]) -> usize {
-    let text = String::from_utf8_lossy(file);
-    text.rsplit("startxref\n").next().unwrap().lines().next().unwrap().parse().unwrap()
 }
 
 /// Stelle des letzten `startxref`.

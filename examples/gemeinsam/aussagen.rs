@@ -25,8 +25,6 @@ fn collect(doc: &Document, id: NodeId, out: &mut Vec<String>, keep_aborts: bool)
         // Wer wann geprüft hat, unterscheidet sich zwangsläufig, ebenso die Darstellung in HTML.
         "engine" | "timestamp" | "documentReference" | "explanation" | "validator" | "duration" => return,
         "validation" => {}
-        // Mustang zählt nur die Regeln der letzten Regeldatei, der Prüfkern die aus allen.
-        "fired" => return,
         // Hier nennt Mustang das Programm, das die Datei erzeugt hat. Der Prüfkern ermittelt es nicht.
         "signature" => return,
         // Bei einem PDF meint Mustang damit nur die Rechnung darin, der Prüfkern alles.
@@ -34,9 +32,14 @@ fn collect(doc: &Document, id: NodeId, out: &mut Vec<String>, keep_aborts: bool)
             return;
         }
         "pdf" => {
-            let text = doc.children(id).find(|&c| !doc.is_element(c)).map_or("", |c| doc.value(c));
-            out.extend(pdf_statements(text));
-            return doc.child_elements(id).for_each(|c| collect(doc, c, out, keep_aborts));
+            for c in doc.child_elements(id) {
+                if doc.local_name(c) == "report" {
+                    out.extend(format_statements(doc, c));
+                } else {
+                    collect(doc, c, out, keep_aborts);
+                }
+            }
+            return;
         }
         // Stürzt eine Prüfung ab, nennt Mustang die Java-Ausnahme, der Prüfkern Regel und Grund.
         "exception" => return out.push(format!("{line} type={}", doc.attr(id, "type").unwrap_or(""))),
@@ -70,21 +73,38 @@ fn collect(doc: &Document, id: NodeId, out: &mut Vec<String>, keep_aborts: bool)
     }
 }
 
-/// Ergebnis zu PDF/A: die Stufe und jeder Verstoß als eigene Zeile. Bei veraPDF ergeben sich die Reihenfolge
-/// der Verstöße und die Nummer eines Objekts in manchen Listen aus einer Streutabelle; beides zählt hier nicht.
-fn pdf_statements(text: &str) -> Vec<String> {
-    let numbers = Regex::new(r"\b(indirectObjects|values|EmbeddedFiles)\[\d+\]").unwrap();
-    let text = numbers.replace_all(text.trim(), "$1");
-    let result =
-        r"(?s)^ValidationResult \[(flavour=(\w+), totalAssertions=\d+), assertions=\[(.*)\], (isCompliant=\w+)\]$";
-    let Some(result) = Regex::new(result).unwrap().captures(&text) else { return vec![format!("pdf {text}")] };
-    if !result[2].starts_with('3') {
+/// Ergebnis zu PDF/A im Bericht von veraPDF: das Prüfprofil mit den Summen und jeder Verstoß als eigene Zeile.
+/// Ihre Reihenfolge und die Nummer eines Objekts in manchen Listen ergeben sich dort aus einer Streutabelle;
+/// beides zählt hier nicht.
+fn format_statements(doc: &Document, report: NodeId) -> Vec<String> {
+    let inside = |id: NodeId, name: &'static str| {
+        (id + 1..doc.end(id)).filter(move |&n| doc.is_element(n) && doc.local_name(n) == name)
+    };
+    let text = |id: NodeId, name| inside(id, name).next().map_or("".into(), |n| doc.string_value(n));
+    let Some(result) = inside(report, "validationReport").next() else { return vec!["pdf".into()] };
+    let named = |id: NodeId, names: &[&str]| -> String {
+        names.iter().map(|name| format!(" {name}={}", doc.attr(id, name).unwrap_or(""))).collect()
+    };
+    let profile = named(result, &["profileName"]);
+    if !profile.contains("PDF/A-3") {
         // Andere Stufen als PDF/A-3 sind nie richtig; der Prüfkern nennt dazu keine Verstöße.
-        return vec![format!("pdf flavour={}", &result[2])];
+        return vec![format!("pdf{profile}")];
     }
-    let failures = result[3].split("TestAssertion ").skip(1).map(|failure| failure.trim_end_matches([',', ' ']));
-    let mut lines = vec![format!("pdf {}, {}", &result[1], &result[4])];
-    lines.extend(failures.map(|failure| format!("assertion {}", collapse(failure))));
+    let sums = inside(result, "details").next();
+    let sums = sums.map(|id| named(id, &["passedRules", "failedRules", "passedChecks", "failedChecks"]));
+    let compliant = named(result, &["isCompliant", "statement"]);
+    let mut lines = vec![format!("pdf{profile}{compliant}{}", sums.unwrap_or_default())];
+    let numbers = Regex::new(r"\b(indirectObjects|values|EmbeddedFiles)\[\d+\]").unwrap();
+    for rule in inside(result, "rule") {
+        let attributes = named(rule, &["specification", "clause", "testNumber", "failedChecks"]);
+        let [description, object, test] = ["description", "object", "test"].map(|name| text(rule, name));
+        for check in inside(rule, "check") {
+            let place = format!("{}: {}", text(check, "context"), text(check, "errorMessage"));
+            let place = numbers.replace_all(&place, "$1");
+            let line = format!("assertion{attributes} {object} ({test}) {place} [{description}]");
+            lines.push(collapse(&line).into());
+        }
+    }
     lines[1..].sort_unstable();
     lines
 }

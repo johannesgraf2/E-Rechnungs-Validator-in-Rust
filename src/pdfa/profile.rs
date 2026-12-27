@@ -23,6 +23,8 @@ pub struct Rule {
     /// Nummer der Prüfung zu diesem Abschnitt.
     pub number: u32,
     pub description: String,
+    /// Die Bedingung, wie sie im Profil steht.
+    pub condition: String,
     pub(super) kind: Kind,
     pub(super) test: Expr,
     /// Lässt sich die Bedingung erst beurteilen, wenn alles gelesen ist?
@@ -91,6 +93,11 @@ impl Profile {
 }
 
 impl Rule {
+    /// Art der Objekte, für die die Regel gilt, z. B. `PDPage`.
+    pub fn object(&self) -> &'static str {
+        self.kind.name()
+    }
+
     /// Meldung mit den Werten eines Objekts.
     pub(super) fn text<'v>(&'v self, get: &dyn Fn(&str) -> Value<'v>) -> Load<String> {
         // Steht auch in einem Wert `%1`, ist das kein Platzhalter.
@@ -140,7 +147,7 @@ impl<'d> Reader<'d> {
         let kind = self.kind(id)?;
         let deferred = self.0.attr(id, "deferred") == Some("true");
         let (mut clause, mut number, mut test) = (String::new(), 0, None);
-        let (mut description, mut message) = (String::new(), String::new());
+        let (mut description, mut condition, mut message) = (String::new(), String::new(), String::new());
         let mut arguments = Vec::new();
         for (name, id) in self.children(id)? {
             match name {
@@ -153,7 +160,10 @@ impl<'d> Reader<'d> {
                     number = self.attribute(id, "testNumber")?.parse().unwrap_or(0);
                 }
                 "description" => description = self.text(id),
-                "test" => test = Some(Expr::parse(&self.text(id))?),
+                "test" => {
+                    condition = self.text(id);
+                    test = Some(Expr::parse(&condition)?);
+                }
                 "error" => {
                     for (name, id) in self.children(id)? {
                         match name {
@@ -173,7 +183,7 @@ impl<'d> Reader<'d> {
         }
         match test {
             Some(test) if !clause.is_empty() => {
-                Ok(Rule { clause, number, description, kind, test, deferred, message, arguments })
+                Ok(Rule { clause, number, description, condition, kind, test, deferred, message, arguments })
             }
             _ => bad("Im Prüfprofil ist eine Regel unvollständig."),
         }

@@ -126,10 +126,8 @@ impl Settings {
         file.spend(place.len())?;
         while reader.pos < place.end {
             match reader.u8()? {
-                12 => match reader.u8().map(|byte| 0x0C00 | u16::from(byte)) {
-                    // Für veraPDF gehören diese Zahlen auch noch zur nächsten Angabe.
-                    Ok(ROS) => entries.push((ROS, Vec::new())),
-                    Ok(key) => entries.push((key, take(&mut numbers))),
+                12 => match reader.u8() {
+                    Ok(byte) => entries.push((0x0C00 | u16::from(byte), take(&mut numbers))),
                     Err(_) => return unclear("Eine Schrift im PDF bricht mitten in einer Angabe ab."),
                 },
                 key @ 0..=21 => entries.push((key.into(), take(&mut numbers))),
@@ -604,8 +602,7 @@ mod tests {
         };
         assert_eq!(read(&[140, 141, 18, 28, 0xFF, 0xFE, 12, 7]), "12 [1.0, 2.0], C07 [-2.0]");
         assert_eq!(read(&[30, 0xE1, 0xA5, 0xC3, 0xFF, 15]), "F [-0.0015]");
-        // Zahlen vor ROS gehören auch zur nächsten Angabe.
-        assert_eq!(read(&[140, 12, 30, 141, 17]), "C1E [], 11 [1.0, 2.0]");
+        assert_eq!(read(&[140, 12, 30, 141, 17]), "C1E [1.0], 11 [2.0]");
         assert_eq!(read(&[28, 0]), "verworfen");
         assert_eq!(read(&[12]), "kein Urteil: Eine Schrift im PDF bricht mitten in einer Angabe ab.");
         assert_eq!(read(&[139; 0x10000]), "kein Urteil: In einer Schrift im PDF sind die Angaben zu lang.");

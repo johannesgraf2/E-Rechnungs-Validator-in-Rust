@@ -15,7 +15,7 @@ Es gibt zwei Prüfungen. Jede entspricht einem der Werkzeuge, und sie ergänzen 
 
 | | `pruefkern kosit` | `pruefkern mustang` |
 |---|---|---|
-| **Vorbild (Java)** | [KoSIT-Validator](https://github.com/itplr-kosit/validator) 1.6.3 | [Mustang](https://github.com/ZUGFeRD/mustangproject) 2.26.0 mit [veraPDF](https://verapdf.org/) |
+| **Vorbild (Java)** | [KoSIT-Validator](https://github.com/itplr-kosit/validator) 1.6.3 | [Mustang](https://github.com/ZUGFeRD/mustangproject) 2.27.0 mit [veraPDF](https://verapdf.org/) |
 | **Rechnungen** | XRechnung und EN 16931, als XML | XRechnung und alle Profile von ZUGFeRD und Factur-X, als XML oder im PDF |
 | **Geprüft wird** | Aufbau (XML Schema) und Regeln (Schematron) | Aufbau, Regeln und Beträge; beim PDF auch das Format PDF/A-3, die Metadaten und die eingebettete Rechnung |
 | **Ergebnis** | Empfehlung nach den Vorgaben der KoSIT: annehmen oder zurückweisen | gültig oder ungültig |
@@ -42,7 +42,7 @@ Herausgebern:
 ```bash
 curl -LO https://github.com/itplr-kosit/validator-configuration-xrechnung/releases/download/v2026-08-31/xrechnung-3.0.2-validator-configuration-2026-08-31.zip
 unzip xrechnung-3.0.2-validator-configuration-2026-08-31.zip -d xrechnung
-curl -LO https://github.com/ZUGFeRD/mustangproject/releases/download/core-2.26.0/Mustang-CLI-2.26.0.jar
+curl -LO https://github.com/ZUGFeRD/mustangproject/releases/download/core-2.27.0/Mustang-CLI-2.27.0.jar
 ```
 
 Das JAR ist das Programm von Mustang (59 MB). Der Prüfkern führt es nicht aus, er liest nur die Regeldateien
@@ -59,7 +59,7 @@ curl -Lo zugferd.pdf https://raw.githubusercontent.com/ZUGFeRD/corpus/031269e9c4
 
 ```bash
 pruefkern kosit --scenarios xrechnung/scenarios.xml --html --output-dir berichte/kosit rechnung.xml
-pruefkern mustang --rules Mustang-CLI-2.26.0.jar --output-dir berichte/mustang rechnung.xml zugferd.pdf
+pruefkern mustang --rules Mustang-CLI-2.27.0.jar --output-dir berichte/mustang rechnung.xml zugferd.pdf
 ```
 
 Auf dem Bildschirm steht nur das Ergebnis. Die Einzelheiten stehen in den Berichten:
@@ -72,28 +72,28 @@ zugferd.pdf: gültig
 
 ## Tempo
 
-Eine einzelne Rechnung prüft der Prüfkern rund 30- bis 80-mal so schnell wie die Java-Werkzeuge. So lange dauert ein
+Eine einzelne Rechnung prüft der Prüfkern rund 35- bis 95-mal so schnell wie die Java-Werkzeuge. So lange dauert ein
 Aufruf, vom Start des Programms bis zum fertigen Bericht. **Fett** stehen die Zeiten des Prüfkerns, links daneben die
 des Java-Werkzeugs, dem die Prüfung entspricht:
 
 | Rechnung als XML | KoSIT-Validator<br>(Java) | Prüfkern (Rust)<br>`pruefkern kosit` | Mustang<br>(Java) | Prüfkern (Rust)<br>`pruefkern mustang` |
 |---|--:|--:|--:|--:|
-| Factur-X, Profil EN 16931 | 5,8 s | **0,08 s** | 2,7 s | **0,07 s** |
-| XRechnung (CII) | 6,0 s | **0,08 s** | 2,7 s | **0,09 s** |
-| XRechnung (UBL) | 6,0 s | **0,08 s** | 3,0 s | **0,07 s** |
-| XRechnung (UBL) mit Fehlern | 6,3 s | **0,08 s** | 2,9 s | **0,08 s** |
+| Factur-X, Profil EN 16931 | 4,7 s | **0,05 s** | 1,9 s | **0,05 s** |
+| XRechnung (CII) | 4,7 s | **0,05 s** | 1,7 s | **0,05 s** |
+| XRechnung (UBL) | 4,7 s | **0,06 s** | 2,0 s | **0,05 s** |
+| XRechnung (UBL) mit Fehlern | 4,7 s | **0,06 s** | 2,0 s | **0,05 s** |
 
 | Rechnung im PDF | Mustang<br>(Java) | Prüfkern (Rust)<br>`pruefkern mustang` |
 |---|--:|--:|
-| Beispieldateien, rund 24 KB | 4,4 bis 5,0 s | **0,07 bis 0,10 s** |
-| 122 echte Rechnungen | nicht gemessen | **0,09 s**; die langsamste 0,36 s |
+| Beispieldateien, rund 24 KB | 2,9 bis 3,4 s | **0,05 bis 0,07 s** |
+| 263 öffentliche Beispiele | nicht gemessen | **0,05 s**; das langsamste 0,14 s |
 
 Gemessen auf einem Notebook mit 8 Kernen unter Windows, mit Java 21. Jeder Aufruf ist ein eigener Prozess.
 Angegeben ist der Median aus 21 Aufrufen, bei Java aus 3.
 
 Der KoSIT-Validator braucht die meiste Zeit für den Start und das Übersetzen der Regeln. Beides fällt je Aufruf
 nur einmal an: Acht kleine Rechnungen zusammen dauern kaum länger als eine. Auch der Prüfkern liest die
-Regeldateien je Aufruf nur einmal; für alle 122 PDF-Dateien zusammen braucht er 2 s.
+Regeldateien je Aufruf nur einmal; für alle 263 PDF-Dateien zusammen braucht er 3 s.
 
 ## Grundsätze
 
@@ -106,7 +106,7 @@ Regeldateien je Aufruf nur einmal; für alle 122 PDF-Dateien zusammen braucht er
 - **Im Zweifel kein Urteil.** Enthält eine Regeldatei etwas, das der Prüfkern nicht kennt, oder kann er einen Teil
   der Rechnung nicht sicher lesen, lässt er das nicht stillschweigend aus. Statt eines Berichts gibt es dann eine
   Fehlermeldung mit dem Grund.
-- **Abgleich mit den Vorbildern.** Verglichen sind rund 40.000 Prüfberichte zu XML-Rechnungen und, für das
+- **Abgleich mit den Vorbildern.** Verglichen sind rund 30.000 Prüfberichte zu XML-Rechnungen und, für das
   Format PDF/A-3, die ganze Testsammlung von veraPDF. Die Zahlen und alle bekannten Unterschiede stehen in
   [abgleich/README.md](abgleich/README.md).
 - **Vorsichtig bei fremden Dateien.** Kein `unsafe` im eigenen Code, keine Netzzugriffe, keine DTD. Größe, Tiefe und
@@ -117,10 +117,10 @@ Regeldateien je Aufruf nur einmal; für alle 122 PDF-Dateien zusammen braucht er
 | Regeldateien | Getestete Fassung |
 |---|---|
 | [Prüfkonfiguration XRechnung](https://github.com/itplr-kosit/validator-configuration-xrechnung/releases) der KoSIT | XRechnung 3.0.2, Ausgabe `v2026-08-31` |
-| [Mustang-CLI](https://github.com/ZUGFeRD/mustangproject/releases) mit den Regeln für ZUGFeRD/Factur-X, XRechnung und PDF/A | 2.26.0 |
+| [Mustang-CLI](https://github.com/ZUGFeRD/mustangproject/releases) mit den Regeln für ZUGFeRD/Factur-X, XRechnung und PDF/A | 2.27.0 mit den Regeln für ZUGFeRD 2.6 (Factur-X 1.10) |
 
 Nicht jede andere Fassung passt: Ältere Prüfkonfigurationen (getestet: `v2026-01-31` und `release-2025-07-10`)
-enthalten eine andere Vorlage für den Prüfbericht, und in Mustang 2.27.0 heißen viele Regeldateien anders. Der
+enthalten eine andere Vorlage für den Prüfbericht, und in Mustang bis 2.26.0 heißen viele Regeldateien anders. Der
 Prüfkern nennt dann den Grund und gibt kein Ergebnis aus.
 
 - **Kein amtliches Prüfwerkzeug.** Der Prüfkern stammt nicht von den Herausgebern der Regeln. Im Zweifel gilt,
@@ -133,6 +133,11 @@ Prüfkern nennt dann den Grund und gibt kein Ergebnis aus.
   gibt es kein Ergebnis, auch wenn schon Verstöße gefunden sind: Das Fehlende könnte sie aufheben.
 - **Elektronische Unterschriften** prüft er nicht auf Echtheit, sondern nur auf die Form, die PDF/A verlangt. Ist
   eine Unterschrift beschädigt oder ungewöhnlich aufgebaut, gibt es kein Ergebnis.
+- **Griechische USt-IdNr.:** Die Regeln der EN 16931 in Mustang 2.27.0 bemängeln Nummern mit dem Kürzel „EL“
+  (BR-CO-09), weil es in ihrer Länderliste fehlt. Der Fehler ist
+  [beim Herausgeber bekannt](https://github.com/ConnectingEurope/eInvoicing-EN16931/issues/532). Bis dessen nächste
+  Fassung in Mustang steckt, nennt `pruefkern mustang` solche Rechnungen ungültig, genau wie Mustang.
+  `pruefkern kosit` ist nicht betroffen.
 - **Bestellungen (Order-X)** kennt er nicht.
 
 Kommt der Prüfkern zu einem anderen Ergebnis als sein Vorbild und steht das nicht bei den
@@ -220,7 +225,7 @@ use pruefkern::mustang::Validator;
 use std::path::Path;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let validator = Validator::open(Path::new("Mustang-CLI-2.26.0.jar"))?;
+    let validator = Validator::open(Path::new("Mustang-CLI-2.27.0.jar"))?;
     let report = validator.check("zugferd.pdf", &std::fs::read("zugferd.pdf")?)?;
     println!("{}", if report.valid() { "gültig" } else { "ungültig" });
     if let Some(invoice) = &report.xml {

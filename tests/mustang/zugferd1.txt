@@ -4,6 +4,7 @@ info
 version 1
 profile urn:ferd:CrossIndustryDocument:invoice:1p0:comfort
 rules
+fired 0
 failed 0
 messages
 error type=26 No rules matched, XML too minimal?

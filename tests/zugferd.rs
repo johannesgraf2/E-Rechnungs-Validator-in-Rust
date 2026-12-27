@@ -1,5 +1,5 @@
 //! Prüft Rechnungen im PDF wie mit Mustang, aber nach kleinen eigenen Regeldateien. Die Sollwerte
-//! (`mustang/pdf.txt`) stammen von Mustang 2.26.0 mit denselben Dateien, siehe `abgleich/README.md`.
+//! (`mustang/pdf.txt`) stammen von Mustang 2.27.0 mit denselben Dateien, siehe `abgleich/README.md`.
 
 #[path = "../examples/gemeinsam/aussagen.rs"]
 mod aussagen;
@@ -7,9 +7,10 @@ mod gemeinsam;
 
 use aussagen::statements;
 use gemeinsam::zugferd::{CATALOG, METADATA, attach, good, metadata};
-use gemeinsam::{compare, keep, rule_file};
+use gemeinsam::{append, compare, keep, rule_file, start};
 use pruefkern::Decision;
 use pruefkern::mustang::{Report, Severity, Validator};
+use std::collections::BTreeMap;
 
 fn check(name: &str, data: &[u8]) -> Report {
     keep(name, data);
@@ -117,5 +118,25 @@ fn pdf_das_sich_nicht_oeffnen_laesst() {
         assert_eq!((part.level.as_str(), part.valid(), report.valid()), ("0", false, false));
         assert!(report.xml.is_none());
         assert_eq!((report.messages[0].severity, report.messages[0].kind), (Severity::Exception, 17));
+    }
+}
+
+/// Mustang sucht in den letzten 2.048 Bytes nach `%%EOF` und liest die Fassung davor, veraPDF immer die neueste.
+#[test]
+fn kein_urteil_ohne_schluss_der_neuesten_fassung() {
+    let check = |data: &[u8]| Validator::new(rule_file).check("test.pdf", data).map(|report| report.valid());
+    let cut = |data: &[u8]| check(data.strip_suffix(b"%%EOF\n").unwrap());
+    let first = good().build();
+    let with_newer = |text: &str| {
+        let mut data = first.clone();
+        append(&mut data, &BTreeMap::from([(7, format!("({text})").into())]), &format!("/Prev {}", start(&first)));
+        data
+    };
+    assert!(check(&with_newer("neu")).unwrap());
+    let error = cut(&with_newer("neu")).unwrap_err();
+    assert_eq!(error.to_string(), "Der neuesten Fassung im PDF fehlt \"%%EOF\" am Ende.");
+    // Hier lesen alle dieselbe Fassung. Dass der Schluss fehlt, ist nur ein Verstoß gegen PDF/A.
+    for data in [with_newer(&"-".repeat(2048)), first.clone()] {
+        assert!(cut(&data).is_ok());
     }
 }

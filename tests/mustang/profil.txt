@@ -4,6 +4,7 @@ info
 version 2
 profile urn:beispiel:profil
 rules
+fired 0
 failed 0
 messages
 error type=25 Unsupported profile type urn:beispiel:profil

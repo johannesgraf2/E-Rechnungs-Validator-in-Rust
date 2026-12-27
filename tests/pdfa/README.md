@@ -69,8 +69,8 @@ Das Kennwort des Eigentümers, das Änderungen erlaubt, ist bei allen `Eigentüm
 Jedes Objekt steht eingerückt unter dem, zu dem es gehört. `+` heißt ja, `-` heißt nein. Was fehlt, steht
 nicht da. Namen und Bedeutung stammen aus dem Modell, auf das sich die Prüfprofile von veraPDF beziehen.
 
-Geschrieben hat die Sollwerte der Prüfkern selbst; verglichen sind sie mit veraPDF 1.30.2, das in
-Mustang 2.26.0 steckt. Nennt die Umgebungsvariable `PRUEFKERN_SOLLWERTE` einen Ordner, schreibt
+Geschrieben hat die Sollwerte der Prüfkern selbst; verglichen sind sie mit veraPDF 1.30.4, das in
+Mustang 2.27.0 steckt. Nennt die Umgebungsvariable `PRUEFKERN_SOLLWERTE` einen Ordner, schreibt
 `cargo test` sie neu und legt dort die geprüften PDF-Dateien ab. Wie man sie danach wieder vergleicht,
 steht unter [Sollwerte erneuern](../../abgleich/README.md#sollwerte-erneuern).
 

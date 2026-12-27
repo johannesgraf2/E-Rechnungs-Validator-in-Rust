@@ -181,11 +181,6 @@ impl<'a> Resources<'a> {
         }
     }
 
-    /// Fehlen einer Seite die Hilfsmittel ganz? Dann gibt es dort für veraPDF auch keine Farbräume.
-    fn is_missing(self) -> bool {
-        self.is_page && self.entry.is_none()
-    }
-
     /// Dieselben Hilfsmittel für einen Inhalt, der nur durchgesehen wird.
     pub fn passing(self) -> Resources<'a> {
         Resources { passing: true, ..self }
@@ -224,8 +219,7 @@ pub(super) fn is_font(file: &File, object: &Object) -> bool {
 impl<'a> State<'a> {
     /// Zustand am Anfang einer Seite oder der Darstellung einer Anmerkung.
     pub fn new(file: &'a File<'a>, resources: Resources<'a>) -> State<'a> {
-        let gray = Color::Gray.or_default(file, Scope::new(resources.own));
-        let color = if resources.is_missing() { Color::Unset } else { gray };
+        let color = Color::Gray.or_default(file, Scope::new(resources.own));
         State {
             fill: color,
             stroke: color,
@@ -391,7 +385,6 @@ impl<'a> Content<'a> {
         let name = operands.last().and_then(Object::name);
         let scope = Scope::new(self.resources.own);
         match (operator.to_ascii_lowercase().as_slice(), name) {
-            (b"cs", _) if self.resources.is_missing() => Color::Unset,
             (b"cs", name) => self.color_space(file, name.unwrap_or_default()).unwrap_or(Color::Unset),
             (b"scn", name) if matches!(current, Color::Patterns(_) | Color::Pattern(_)) => {
                 let pattern = name.and_then(|name| self.find(file, "Pattern", name));

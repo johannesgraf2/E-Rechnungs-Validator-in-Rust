@@ -49,7 +49,7 @@
       <svrl:successful-report test="//r:TypeCode">
         <xsl:attribute name="id">R-0</xsl:attribute>
         <xsl:attribute name="location"><xsl:apply-templates select="." mode="schematron-select-full-path"/></xsl:attribute>
-        <svrl:text>Solche Meldungen übergeht Mustang.</svrl:text>
+        <svrl:text>Ohne Einstufung übergeht Mustang solche Meldungen.</svrl:text>
       </svrl:successful-report>
     </xsl:if>
     <xsl:apply-templates select="*" mode="M1"/>
@@ -90,6 +90,14 @@
         </svrl:failed-assert>
       </xsl:otherwise>
     </xsl:choose>
+    <xsl:if test="contains(., '&amp;')">
+      <svrl:successful-report test="contains(., '&amp;')">
+        <xsl:attribute name="id">R-5</xsl:attribute>
+        <xsl:attribute name="flag">warning</xsl:attribute>
+        <xsl:attribute name="location"><xsl:apply-templates select="." mode="schematron-select-full-path"/></xsl:attribute>
+        <svrl:text>[R-5] Der Name enthält ein &amp;.</svrl:text>
+      </svrl:successful-report>
+    </xsl:if>
     <xsl:apply-templates select="*" mode="M1"/>
   </xsl:template>
   <!-- Bricht ab, wenn der Wert keine Zahl ist. -->

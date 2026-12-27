@@ -12,28 +12,28 @@ Seite nennt die Ergebnisse, die Befehle zum Nachmachen und alle bekannten Unters
 | Vergleich mit | Umfang | Unterschiede |
 |---|---|---|
 | KoSIT-Validator 1.6.3 | 19.979 Berichte | 3 Berichte, nur in der Schreibweise des Dateinamens |
-| Mustang 2.26.0, Rechnung als XML | 20.143 Berichte | 20 andere Urteile, [alle geklärt](#mustang-rechnung-als-xml); zu 7 Dateien gibt der Prüfkern keines ab |
-| Mustang 2.26.0, Rechnung im PDF | 156 Berichte | kein anderes Urteil |
-| veraPDF 1.30.2 | [Testsammlung von veraPDF](https://github.com/veraPDF/veraPDF-corpus): 2.940 Dateien, je drei Profile | kein anderes Urteil; zu 5 Dateien gibt der Prüfkern keines ab |
+| Mustang 2.27.0, Rechnung als XML | 10.362 Berichte | 1 anderes Urteil, [geklärt](#mustang-rechnung-als-xml); zu einer Datei gibt der Prüfkern keines ab |
+| Mustang 2.27.0, Rechnung im PDF | 263 Berichte | kein anderes Urteil; zu 10 Dateien gibt der Prüfkern keines ab |
+| veraPDF 1.30.4 | [Testsammlung von veraPDF](https://github.com/veraPDF/veraPDF-corpus): 2.907 Dateien, je drei Profile | kein anderes Urteil; zu 5 Dateien gibt der Prüfkern keines ab |
 
-- Die XML-Dateien sind öffentliche Testrechnungen, 128 echte Rechnungen und maschinell veränderte Fassungen davon.
-  Die PDF-Dateien sind 34 Beispiele und 122 echte Rechnungen. Echte Rechnungen sind nur lokal verglichen, in
+- Die XML-Dateien sind öffentliche Testrechnungen, erfundene Beispiele und maschinell veränderte Fassungen davon, die
+  PDF-Dateien öffentliche und erfundene Beispiele. Echte Rechnungen sind zusätzlich verglichen, aber nur lokal: In
   diesem Repo liegt keine.
 - Dazu kommen rund 50.000 **Sonden**: kleine PDF-Dateien zu je einer Frage, z. B. welche Breite ein Zeichen hat, das
-  in der Schrift fehlt. So ist ermittelt, was veraPDF und Mustang in Zweifelsfällen tun. Eine Auswahl liegt bei den
-  [Tests](../tests/pdfa/README.md).
-- Außerdem haben veraPDF und Prüfkern über 60.000 **zufällig veränderte** PDF-Dateien und 33.000 zufällig veränderte
-  Unterschriften geprüft. Fehler, die dabei auffielen, sind behoben. Seither ist das Urteil immer dasselbe, wenn beide
-  eines abgeben.
+  in der Schrift fehlt. So ist ermittelt, was veraPDF und Mustang in Zweifelsfällen tun. Verglichen sind sie mit
+  veraPDF 1.30.2; die Auswahl bei den [Tests](../tests/pdfa/README.md) ist es auch mit 1.30.4.
+- Außerdem haben veraPDF 1.30.2 und der Prüfkern über 60.000 **zufällig veränderte** PDF-Dateien und 33.000 zufällig
+  veränderte Unterschriften geprüft. Fehler, die dabei auffielen, sind behoben. Seither war das Urteil immer dasselbe,
+  wenn beide eines abgaben.
 - In über 2 Millionen Läufen mit zufällig beschädigten Dateien stürzte der Prüfkern kein einziges Mal ab.
 
 Ein [gesonderter Abgleich der Verarbeitungsempfehlung](entscheidung.md) untersucht an 1.851 Prüfungen,
 wann `report.decision()` eine Rechnung zur manuellen Prüfung gibt. Er erklärt auch Unterschiede bei
 Base64-Anhängen und zwei, die seither behoben sind: bei XML-Verarbeitungsanweisungen und Profilkennungen mit CDATA.
 
-Der [Mutationstest](mutationen/README.md) prüft 10.668 weitere Varianten öffentlicher Rechnungen, in denen je eine
-Angabe verändert ist. Der erste Lauf zeigte drei Fehler, die seither behoben sind. Übrig sind nur Unterschiede, die
-auf dieser Seite stehen. Ein einziger Befehl erzeugt die Varianten und vergleicht den Prüfkern mit beiden Java-Werkzeugen.
+Der [Mutationstest](mutationen/README.md) prüft 10.668 Varianten öffentlicher Rechnungen, in denen je eine Angabe
+verändert ist. Der erste Lauf zeigte drei Fehler, die seither behoben sind. Übrig sind nur Unterschiede, die auf dieser
+Seite stehen. Ein einziger Befehl erzeugt die Varianten und vergleicht den Prüfkern mit beiden Java-Werkzeugen.
 
 ## Vorbereitung
 
@@ -45,7 +45,7 @@ Git Bash.
 cargo install --path . --locked
 mkdir -p target/abgleich && cd target/abgleich
 curl -Lo validator-standalone.jar https://github.com/itplr-kosit/validator/releases/download/v1.6.3/validator-1.6.3-standalone.jar
-curl -Lo Mustang-CLI.jar https://github.com/ZUGFeRD/mustangproject/releases/download/core-2.26.0/Mustang-CLI-2.26.0.jar
+curl -Lo Mustang-CLI.jar https://github.com/ZUGFeRD/mustangproject/releases/download/core-2.27.0/Mustang-CLI-2.27.0.jar
 ```
 
 Die Java-Programme muss man nicht eigens übersetzen, das tut `java` beim Aufruf. Viele Befehle brauchen eine Liste
@@ -166,29 +166,27 @@ pruefkern mustang --rules Mustang-CLI.jar --output-dir pruefkern-mustang RECHNUN
 cargo run --release --example berichte -- mustang pruefkern-mustang
 ```
 
-Von den 20.143 Berichten sind 14.886 völlig gleich. 20 Urteile weichen ab: Achtmal stürzt Mustang ab, zehnmal hält es
-eine Rechnung nach einer abgebrochenen Regel für gültig, zweimal liest es UTF-16 nicht. Eine Datei ist eine Bestellung,
-in sechs teilt ein Kommentar die Profilkennung; zu ihnen gibt der Prüfkern kein Ergebnis. Alle Unterschiede gehen auf
-diese Punkte zurück:
+Von den 10.362 Berichten sind 9.162 völlig gleich. Ein Urteil weicht ab, denn Mustang liest UTF-16 nicht. Eine Datei
+ist eine Bestellung, dazu gibt der Prüfkern kein Ergebnis. Alle Unterschiede gehen auf diese Punkte zurück:
 
-- **Abgebrochene Regeln:** Lässt sich eine Regel nicht auswerten, beendet Mustang die Prüfung ohne Hinweis; gab es bis
-  dahin keinen Fehler, lautet das Ergebnis „valid“. Der Prüfkern nennt Regel und Grund (Meldung 22), wertet die
-  übrigen Regeldateien noch aus und weist die Rechnung zurück.
-- **Abstürze:** Einige Angaben lassen Mustang beim Nachrechnen abstürzen, z. B. ein Verweis auf ein Dokument ohne Art,
-  ein fehlendes Profil oder Leerraum in Base64-Daten. Der Prüfkern liefert dann ein Ergebnis.
-- **Nachrechnen:** Eine unlesbare Zahl nimmt Mustang als 0. Der Prüfkern rechnet dann nicht nach; die Regeln melden
-  den Fehler ohnehin. Die Summe der Positionen in Meldung 10 geht bei Mustang nicht auf, wenn eine Rechnung Gruppen oder
-  reine Angaben enthält, denn es zählt sie mit auf. Der Prüfkern nennt nur Positionen, die zur Summe gehören.
-- **Fundstellen:** Stehen in einer Rechnung zwei Präfixe für denselben Namensraum, nennt Mustang bei manchen Regeln die
-  falsche Position. Der Prüfkern zählt gleiche Elemente unabhängig vom Präfix.
+- **Abgebrochene Regeln:** Lässt sich eine Regel nicht auswerten, etwa weil ein Betrag keine Zahl ist, weisen beide die
+  Rechnung zurück und nennen den Grund, jeder mit eigenen Worten (`exception` mit der Nummer der Regeldatei: 4, 24 oder
+  27). Mustang hört danach auf zu prüfen. Der Prüfkern wertet die übrigen Regeldateien noch aus und rechnet nach; er
+  meldet dann manchmal mehr, und nur er nennt Profil und Zahl der Regeln (`info`).
+- **Abstürze:** Fehlen das Profil, die Summen oder in UBL der Artikel einer Position, stürzt Mustang ab (Meldung 22).
+  Der Prüfkern liefert dann ein Ergebnis.
+- **Nachrechnen:** Eine unlesbare Zahl nimmt Mustang als 0, beim Zahlbetrag auch eine mit Leerraum davor oder dahinter.
+  Der Prüfkern rechnet bei unlesbaren Zahlen nicht nach; die Regeln melden den Fehler ohnehin. Die Summe der Positionen
+  in Meldung 10 geht bei Mustang nicht auf, wenn eine Rechnung Gruppen oder reine Angaben enthält, denn es zählt sie mit
+  auf. Der Prüfkern nennt nur Positionen, die zur Summe gehören.
 - **Geteilte Profilkennung:** Unterbricht ein CDATA-Abschnitt oder ein Kommentar die Kennung (BT-24), liest Mustang nur
   einen Teil davon und wählt danach die Regeln. Der Prüfkern gibt kein Ergebnis.
 - **Unlesbares XML:** Mustang meldet dann, die Datei enthalte weder `%PDF` noch `<?xml`, auch wenn das nicht stimmt. Der
   Prüfkern nennt Zeile und Spalte des Fehlers (Meldung 8).
 - **Bedingung im Bericht (`criterion`):** Geschweifte Klammern in einem Muster wie `[0-9]{2}` verliert Mustang. Der
   Prüfkern zeigt die Bedingung so, wie sie in der Regeldatei steht.
-- **Zähler `fired`:** Mustang nennt nur die Zahl der letzten Regeldatei, der Prüfkern die Summe.
-- **Leeres Profil:** Meldung 25 endet bei Mustang mit nichts, beim Prüfkern mit „(none given)“.
+- **Falsches Profil (Meldung 25):** Besteht es nur aus Leerraum, endet die Meldung bei Mustang mit nichts, beim Prüfkern
+  mit „(none given)“. Bei ZUGFeRD 1.0 bringt Mustang sie zweimal.
 - **Kodierung:** Mustang liest jede Datei als UTF-8, der Prüfkern beachtet die Angabe in der Datei. Nur er kann deshalb
   Rechnungen in UTF-16 prüfen. Bytes, die kein UTF-8 sind, übergeht Mustang; der Prüfkern weist die Rechnung zurück, wie
   der KoSIT-Validator.
@@ -196,8 +194,10 @@ diese Punkte zurück:
 
 ### Mustang: Rechnung im PDF
 
-Die Befehle sind dieselben. Von den 34 Berichten zu Beispielen sind 27 völlig gleich, von den 122 zu echten Rechnungen
-113. Alle anderen nennen dasselbe Urteil.
+Die Befehle sind dieselben. In 243 der 263 Berichte stimmen das Urteil und alle Meldungen überein, zehn nennen bei
+gleichem Urteil andere Meldungen. Zu den übrigen zehn Dateien gibt der Prüfkern kein Ergebnis: Eine ist eine
+Bestellung, in neun haben die Zeichentabellen (CMaps) der Schriften einen Schreibfehler, den veraPDF hinnimmt
+(`define resource` statt `defineresource`).
 
 So geht Mustang mit einem PDF um, und der Prüfkern ebenso:
 
@@ -209,13 +209,12 @@ So geht Mustang mit einem PDF um, und der Prüfkern ebenso:
 - **Angaben zur Rechnung in den Metadaten:** Die Werte müssen genau stimmen, auch in Groß- und Kleinschreibung. Es
   zählt nur der Name der Angabe, nicht ihr Namensraum oder ihre Stelle. Steht eine Angabe mehrfach da, genügt eine
   richtige.
-- **Eingebettete Rechnung:** Mustang sucht sie nur, wenn das PDF Metadaten hat, und nur in den oberen beiden Ebenen
-  von `/EmbeddedFiles`. Von mehreren gilt die letzte. Ein fehlerhafter Eintrag beendet die Suche; was davor steht,
-  zählt.
+- **Eingebettete Rechnung:** Mustang sucht sie nur in den oberen beiden Ebenen von `/EmbeddedFiles`. Von mehreren gilt
+  die letzte. Ein fehlerhafter Eintrag beendet die Suche; was davor steht, zählt.
 - **Name der Rechnung:** `factur-x.xml`, `zugferd-invoice.xml`, `ZUGFeRD-invoice.xml`, `xrechnung.xml`, `order-x.xml`
   oder `cida.xml`. Er steht in `/UF`, sonst in `/F`, `/DOS`, `/Mac` oder `/Unix`.
 - **UBL:** Eine Rechnung in UBL ist im PDF ein Fehler (Meldung 17), auch wenn sie sonst stimmt.
-- **Verstöße gegen PDF/A:** Der Bericht zeigt höchstens 100 je Regel. `totalAssertions` zählt alle Prüfungen.
+- **Verstöße gegen PDF/A:** Der Bericht zeigt höchstens 100 Stellen je Regel; `failedChecks` nennt, wie viele es sind.
 
 Bekannte Unterschiede:
 
@@ -223,7 +222,12 @@ Bekannte Unterschiede:
   steht dort nur das Urteil zur Rechnung.
 - **Beschädigtes PDF:** Lässt sich eine Datei nicht öffnen, nennt der Prüfkern den Grund (Meldung 7) und sucht keine
   Rechnung darin. Mustang repariert die Datei dafür und prüft die Rechnung noch. Ungültig ist die Datei bei beiden.
+- **Abgeschnittenes PDF:** Endet die neueste Fassung vor ihrem `%%EOF`, liest Mustang die davor, veraPDF aber die
+  neueste. Der Prüfkern gibt dann kein Ergebnis. Mustang sucht nur in den letzten 2.048 Bytes; steht das `%%EOF` der
+  vorigen Fassung weiter vorn, lesen alle die neueste.
 - **Programm, das die Datei erzeugt hat (`signature`):** Mustang rät es aus dem PDF, der Prüfkern lässt es weg.
+- **Zahl der bestandenen Prüfungen (`passedChecks`):** Sie weicht in den meisten Berichten etwas ab. Woran das liegt,
+  steht unter [PDF/A](#pdfa).
 - **Metadaten:** Sind sie kein richtiges XML, z. B. weil ein Präfix nicht erklärt ist, meldet der Prüfkern immer 28.
   Mustang meldet stattdessen manchmal, dass einzelne Angaben fehlen.
 - **Eingebettete Rechnung:** Der Prüfkern liest auch UTF-16, Mustang bricht dabei ab (Meldung 22). Bei fehlerhaftem
@@ -253,7 +257,7 @@ diff verapdf.tsv pruefkern.tsv
 Jede Zeile nennt Datei, Profil (`3a`, `3b` oder `3u`), Urteil und je Regel zwei Zahlen: eingehalten/verletzt. Bricht
 eine Prüfung ab oder dauert sie bei veraPDF länger als 60 Sekunden, steht dort `FEHLER`.
 
-In der Testsammlung von veraPDF stimmt jedes Urteil überein. In 6.522 der 8.820 Vergleiche sind auch alle Zahlen
+In der Testsammlung von veraPDF stimmt jedes Urteil überein. In 6.528 der 8.721 Vergleiche sind auch alle Zahlen
 gleich. Wo nur die Zahlen abweichen, liegt es fast immer hieran:
 
 - **Angaben zum Dokument (`/Info`)** zählt veraPDF doppelt: beim Dateianhang (Trailer) und als eigenes Objekt
@@ -262,6 +266,7 @@ gleich. Wo nur die Zahlen abweichen, liegt es fast immer hieran:
   nur einmal (6.1.13-1, 6.1.13-4).
 - **Widersprüchliche Sonderfarben:** veraPDF bemängelt alle Stellen mit dieser Farbe, der Prüfkern nur die
   abweichenden (6.2.4.4-2).
+- **Verweise auf Objekte, die es nicht gibt,** zählt veraPDF einmal mehr (6.1.9-1).
 
 ### Was der Prüfkern von veraPDF übernimmt
 
@@ -315,8 +320,6 @@ Urteil kommen, hält sich der Prüfkern auch dann an veraPDF.
 - Geerbte Hilfsmittel (6.2.2-2): Nicht als geerbt zählen Farbräume, die eine Gerätefarbe bedeuten oder die es nicht
   gibt, und Namen, die nur ein Bild direkt im Inhalt benutzt. `/Pattern` zählt als geerbt, wenn die Seite ihre
   Hilfsmittel von oben hat.
-- Hat eine Seite gar keine, auch nicht von oben, gibt es dort keine Farbräume, nicht einmal `/DeviceRGB`. Die
-  Anweisungen `g`, `rg` und `k` wirken trotzdem.
 
 **Farben**
 
@@ -365,7 +368,7 @@ Urteil kommen, hält sich der Prüfkern auch dann an veraPDF.
 - **TrueType, andere Schriften:** Der Name des Zeichens führt über (3,1), sonst (1,0), sonst `post` zum Zeichen.
 - **CFF, Aufbau:** Eine abgeschnittene Zahl, ein Verzeichnis (INDEX), das über das Ende reicht, oder eine Strichstärke
   (`Weight`), deren Text es nicht gibt, macht die ganze Schrift unbrauchbar. Steht eine Angabe mehrfach da, gilt die
-  letzte. Zahlen vor `ROS` zählen auch noch zur nächsten Angabe. Allgemeine Breiten kürzt veraPDF auf ganze Zahlen.
+  letzte. Allgemeine Breiten kürzt veraPDF auf ganze Zahlen.
 - **CFF, Zeichenprogramme:** Aufrufe von Unterprogrammen, die es nicht gibt, und ein `return` ohne Aufruf bewirken
   nichts. Hat eine Gruppe keine Unterprogramme, gelten die der Gruppe davor. Bei `CharstringType 1` steht die Breite
   in `hsbw` oder `sbw`, bei unbekannten Typen ist sie um 1 kleiner als die allgemeine.

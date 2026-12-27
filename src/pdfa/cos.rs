@@ -151,9 +151,9 @@ impl<'a> Walk<'a> {
         // Nur unter diesen Namen steht eine Datei (ISO 32000-1, Tabelle 45).
         let entries = embedded.dict().into_iter().flat_map(Dict::iter);
         let entries = entries.filter(|(key, _)| matches!(*key, b"F" | b"UF" | b"DOS" | b"Mac" | b"Unix"));
-        let streams = entries.filter_map(|(_, value)| file.resolve(value).stream());
-        for (i, stream) in streams.enumerate() {
-            self.at("EF", i, Label::None, |walk| {
+        let streams = entries.filter_map(|(_, value)| Some((value, file.resolve(value).stream()?)));
+        for (i, (value, stream)) in streams.enumerate() {
+            self.once("EF", i, value, "EmbeddedFile", |walk| {
                 walk.check(Kind::EmbeddedFile, &|_| file.get(&stream.dict, "Subtype").name().map(latin1).into())
             })?;
         }

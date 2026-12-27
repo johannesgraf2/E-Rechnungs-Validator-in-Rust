@@ -1,12 +1,11 @@
 root CosDocument nrIndirects=105 headerOffset=0 header="%PDF-1.7" headerByte1=226 headerByte2=227 headerByte3=207 headerByte4=211 lastID="\0\u{11}\"3DUfw\u{88}\u{99}ª»ÌÝîÿ\0\u{11}\"3DUfw\u{88}\u{99}ª»ÌÝîÿ" postEOFDataSize=0 -NeedsRendering +Marked MarkInfo="vorhanden"
  EmbeddedFiles[0] CosFileSpecification +containsEF F="117.txt"
-  EF[0] EmbeddedFile Subtype="text/plain"
+  EF[0](150 0 obj EmbeddedFile) EmbeddedFile Subtype="text/plain"
  EmbeddedFiles[1] CosFileSpecification +containsEF F="116.txt" UF="116.txt"
-  EF[0] EmbeddedFile Subtype="kein-Typ"
+  EF[0](152 0 obj EmbeddedFile) EmbeddedFile Subtype="kein-Typ"
  EmbeddedFiles[2] CosFileSpecification +containsEF F="118.txt" UF="118.txt"
-  EF[0] EmbeddedFile
+  EF[0](151 0 obj EmbeddedFile) EmbeddedFile
  EmbeddedFiles[3] CosFileSpecification +containsEF F="direkt.txt"
-  EF[0] EmbeddedFile Subtype="text/plain"
  xref[0] CosXRef +xrefEOLMarkersComplyPDFA
  trailer[0] CosTrailer -isEncrypted
  document[0] PDDocument +containsAA -containsMetadata +containsStructTreeRoot +containsAlternatePresentations

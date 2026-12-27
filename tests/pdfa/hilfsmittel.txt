@@ -451,6 +451,7 @@ root CosDocument nrIndirects=609 headerOffset=0 header="%PDF-1.7" headerByte1=22
    contentStream[0](1350 0 obj PDContentStream)
     operators[2]
      inlineImage[0] PDXImage -containsAlternates -containsOPI -Interpolate -isMask
+      imageCS[0] PDDeviceGray
    MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
   pages[56](1374 0 obj PDPage) aus a-fehlt-nichts-bild PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
    contentStream[0](1375 0 obj PDContentStream)
@@ -461,11 +462,12 @@ root CosDocument nrIndirects=609 headerOffset=0 header="%PDF-1.7" headerByte1=22
   pages[57](1399 0 obj PDPage) aus a-fehlt-rgb-cs-im-f PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
    contentStream[0](1400 0 obj PDContentStream)
     operators[0]
-     colorSpace[0] PDDeviceGray
+     colorSpace[0] PDDeviceRGB
     operators[3]
      inlineImage[0] PDXImage -containsAlternates -containsOPI -Interpolate -isMask
+      imageCS[0] PDDeviceRGB
     operators[5]
-     fillCS[0] PDDeviceGray
+     fillCS[0] PDDeviceRGB
    MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
   pages[58](1424 0 obj PDPage) aus a-fehlt-g-im PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
    contentStream[0](1425 0 obj PDContentStream)
@@ -482,11 +484,10 @@ root CosDocument nrIndirects=609 headerOffset=0 header="%PDF-1.7" headerByte1=22
      colorSpace[0] PDDeviceGray
     operators[5]
      inlineImage[0] PDXImage -containsAlternates -containsOPI -Interpolate -isMask
+      imageCS[0] PDDeviceGray
    MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
   pages[60](1474 0 obj PDPage) aus a-fehlt-pat-scn-B PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
    contentStream[0](1475 0 obj PDContentStream)
-    operators[0]
-     colorSpace[0] PDDeviceGray
     operators[1]
      colorSpace[0] PDDeviceGray
     operators[3]
@@ -561,8 +562,6 @@ root CosDocument nrIndirects=609 headerOffset=0 header="%PDF-1.7" headerByte1=22
    MediaBox[0] CosBBox top=200 bottom=0 left=0 right=200
   pages[72](1795 0 obj PDPage) aus b-fehlt-fehlt-pat PDPage -containsAA -containsPresSteps -containsTransparency -containsGroupCS
    contentStream[0](1796 0 obj PDContentStream)
-    operators[0]
-     colorSpace[0] PDDeviceGray
     operators[1]
      colorSpace[0] PDDeviceGray
     operators[3]

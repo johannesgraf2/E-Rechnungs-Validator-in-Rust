@@ -4,7 +4,7 @@ use crate::decision::{Decision, Finding};
 use crate::pdfa;
 use crate::stamp::Timestamp;
 use crate::write::{Writer, XML_DECLARATION};
-use crate::xml::{collapse, escape_text};
+use crate::xml::collapse;
 use std::time::Duration;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
@@ -60,11 +60,11 @@ impl Message {
         let Some(rule) = &self.rule else {
             return w.text(self.severity.name(), &[("type", &kind)], &self.text);
         };
-        let id = rule.id.as_ref().map_or(String::new(), |id| format!(" [ID {id}]"));
+        let id = rule.id.as_ref().map_or(String::new(), |id| format!("[ID {id}] "));
         w.text(
             self.severity.name(),
             &[("type", &kind), ("location", &rule.location), ("criterion", &rule.test)],
-            &format!("{}{id} from /{})", self.text, rule.file),
+            &format!("{} ({id}from /{})", self.text, rule.file),
         );
     }
 }
@@ -74,15 +74,19 @@ impl Message {
 pub struct PdfPart {
     /// Stufe von PDF/A, die das PDF für sich angibt, z. B. `3b`; `0`, wenn es sich nicht öffnen lässt.
     pub level: String,
-    /// So oft wurde eine Regel für PDF/A angewandt.
-    pub(super) checks: usize,
-    /// Verstöße gegen PDF/A-3, höchstens 100 je Regel.
+    /// Größe der Datei in Bytes.
+    pub(super) size: usize,
+    /// So viele Regeln hat das Prüfprofil.
+    pub(super) rules: usize,
+    /// So oft war eine davon eingehalten.
+    pub(super) passed: usize,
+    /// Regeln für PDF/A-3, die das PDF verletzt.
     pub violations: Vec<Violation>,
     pub messages: Vec<Message>,
     pub(super) duration: Duration,
 }
 
-/// Verstoß gegen eine Regel für PDF/A.
+/// Regel für PDF/A, die das PDF verletzt.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Violation {
     /// Abschnitt der Norm, z. B. `6.2.11.4.1`.
@@ -91,8 +95,21 @@ pub struct Violation {
     pub number: u32,
     /// Was die Norm verlangt.
     pub rule: String,
-    /// Weg zum Objekt im PDF.
-    pub place: String,
+    /// Art der Objekte, für die das gilt, z. B. `PDPage`.
+    pub object: String,
+    /// Bedingung, die diese Objekte erfüllen müssen.
+    pub test: String,
+    /// So oft ist sie verletzt.
+    pub count: usize,
+    /// Die ersten 100 Stellen dazu.
+    pub places: Vec<Place>,
+}
+
+/// Stelle im PDF, die eine Regel verletzt.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Place {
+    /// Weg zum Objekt.
+    pub path: String,
     pub message: String,
 }
 
@@ -101,9 +118,12 @@ impl PdfPart {
         self.violations.is_empty() && valid(&self.messages)
     }
 
-    fn write(&self, w: &mut Writer) {
+    /// `name` ist der Name der Datei.
+    fn write(&self, w: &mut Writer, name: &str) {
         w.open("pdf", &[]);
-        w.insert(&escape_text(&self.outcome()));
+        if self.level != "0" {
+            self.format(w, name);
+        }
         w.open("info", &[]);
         w.text("duration", &[("unit", "ms")], &self.duration.as_millis().to_string());
         w.close();
@@ -115,22 +135,74 @@ impl PdfPart {
     }
 
     /// Ergebnis zu PDF/A, geschrieben wie bei veraPDF.
-    fn outcome(&self) -> String {
-        let assertion = |v: &Violation| {
-            let Violation { clause, number, rule, place, message } = v;
-            let id = format!("RuleId [specification={}, clause={clause}, testNumber={number}]", pdfa::STANDARD);
-            let location = format!("Location [level=CosDocument, context={place}]");
-            format!(
-                "TestAssertion [ruleId={id}, status=failed, message={rule}, location={location}, \
-                 locationContext=null, errorMessage={message}]"
-            )
-        };
-        let assertions = self.violations.iter().map(assertion).collect::<Vec<_>>().join(", ");
-        let compliant = self.violations.is_empty() && self.level.starts_with('3');
-        format!(
-            "ValidationResult [flavour={}, totalAssertions={}, assertions=[{assertions}], isCompliant={compliant}]",
-            self.level, self.checks
-        )
+    fn format(&self, w: &mut Writer, name: &str) {
+        w.open("report", &[]);
+        w.open("jobs", &[]);
+        w.open("job", &[]);
+        w.open("item", &[("size", &self.size.to_string())]);
+        w.text("name", &[], name);
+        w.close();
+        let profile = format!("{} validation profile", standard(&self.level));
+        if self.level.starts_with('3') {
+            let compliant = self.violations.is_empty();
+            let not = if compliant { "" } else { "not " };
+            let attributes = [
+                ("jobEndStatus", "normal"),
+                ("profileName", &profile),
+                ("statement", &format!("PDF file is {not}compliant with Validation Profile requirements.")),
+                ("isCompliant", if compliant { "true" } else { "false" }),
+            ];
+            w.open("validationReport", &attributes);
+            self.details(w);
+            w.close();
+        } else {
+            let statement = "Nicht geprüft, denn ein PDF mit einer Rechnung muss PDF/A-3 sein.";
+            w.empty("validationReport", &[("profileName", &profile), ("statement", statement)]);
+        }
+        w.close();
+        w.close();
+        w.close();
+    }
+
+    fn details(&self, w: &mut Writer) {
+        let (violated, count) = (self.violations.len(), self.violations.iter().map(|v| v.count).sum::<usize>());
+        let numbers = [self.rules - violated, violated, self.passed, count].map(|number| number.to_string());
+        let names = ["passedRules", "failedRules", "passedChecks", "failedChecks"];
+        let attributes: Vec<_> = names.into_iter().zip(numbers.iter().map(String::as_str)).collect();
+        if self.violations.is_empty() {
+            return w.empty("details", &attributes);
+        }
+        w.open("details", &attributes);
+        for Violation { clause, number, rule, object, test, count, places } in &self.violations {
+            let attributes = [
+                ("specification", pdfa::STANDARD),
+                ("clause", clause),
+                ("testNumber", &number.to_string()),
+                ("status", "failed"),
+                ("failedChecks", &count.to_string()),
+            ];
+            w.open("rule", &attributes);
+            w.text("description", &[], rule);
+            w.text("object", &[], object);
+            w.text("test", &[], test);
+            for Place { path, message } in places {
+                w.open("check", &[("status", "failed")]);
+                w.text("context", &[], path);
+                w.text("errorMessage", &[], message);
+                w.close();
+            }
+            w.close();
+        }
+        w.close();
+    }
+}
+
+/// Norm zu einer Stufe, die ein PDF für sich angibt.
+fn standard(level: &str) -> String {
+    match level {
+        "ua1" => "PDF/UA-1".into(),
+        "ua2" => "PDF/UA-2 + Tagged PDF".into(),
+        _ => format!("PDF/A-{level}"),
     }
 }
 
@@ -232,7 +304,7 @@ impl Report {
         let mut w = Writer::new(XML_DECLARATION);
         w.open("validation", &[("filename", &self.name), ("datetime", &self.time.iso())]);
         if let Some(part) = &self.pdf {
-            part.write(&mut w);
+            part.write(&mut w, &self.name);
         }
         if let Some(part) = &self.xml {
             part.write(&mut w);

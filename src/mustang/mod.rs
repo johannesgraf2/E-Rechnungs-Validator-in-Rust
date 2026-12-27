@@ -3,11 +3,11 @@
 //! Mustang bringt die Regeldateien der Herausgeber in seinem Programmarchiv mit; von dort liest sie
 //! auch der Prüfkern. Welche davon für eine Rechnung gelten, entscheidet ihr Profil (BT-24). Steckt sie in
 //! einem PDF, muss auch das den Vorgaben entsprechen: Format PDF/A-3, Metadaten, Name der eingebetteten
-//! Datei. Ablauf, Meldungen und Prüfbericht entsprechen Mustang 2.26 mit der Angabe `--no-notices`.
+//! Datei. Ablauf, Meldungen und Prüfbericht entsprechen Mustang 2.27 mit der Angabe `--no-notices`.
 //!
 //! ```no_run
 //! # fn main() -> Result<(), Box<dyn std::error::Error>> {
-//! let validator = pruefkern::mustang::Validator::open("Mustang-CLI-2.26.0.jar".as_ref())?;
+//! let validator = pruefkern::mustang::Validator::open("Mustang-CLI-2.27.0.jar".as_ref())?;
 //! let report = validator.check("rechnung.xml", &std::fs::read("rechnung.xml")?)?;
 //! println!("{}", if report.valid() { "gültig" } else { "ungültig" });
 //! std::fs::write("rechnung-report.xml", report.xml())?;
@@ -19,7 +19,7 @@ mod arithmetic;
 mod pdf;
 mod report;
 
-pub use report::{Message, PdfPart, Report, Rule, Severity, Violation, XmlPart};
+pub use report::{Message, PdfPart, Place, Report, Rule, Severity, Violation, XmlPart};
 
 use crate::font::Tables;
 use crate::library::{Library, Shelf};
@@ -36,9 +36,10 @@ use std::time::Instant;
 /// Ordner im Programmarchiv, in denen Regeldateien liegen: Schemas, Schematron-Regeln, Prüfprofile für PDF/A
 /// und Tabellen zu Schriften.
 const FOLDERS: [&str; 4] = ["schema/", "xslt/", "org/verapdf/pdfa/validation/", "font/"];
-/// Regeldateien von Factur-X 1.08 (ZUGFeRD 2.4).
-const FACTUR_X: &str = "ZF_250";
-const FRANCE: &str = "xslt/XP_Z12_012/20260216_BR-FR-Flux2-Schematron-CII_V1.3.0.xsl";
+/// Regeldateien von Factur-X 1.10 (ZUGFeRD 2.6).
+const FACTUR_X: &str = "ZF_260";
+/// Regeldateien zum französischen Profil EXTENDED-CTC-FR.
+const FRANCE: &str = "xslt/XP_Z12_014";
 const EN16931: &str = "urn:cen.eu:en16931:2017";
 
 /// Kürzere Dateien können keine Rechnung sein.
@@ -122,7 +123,7 @@ impl<'r> Validator<'r> {
                         messages.push(Message::new(Severity::Error, 26, "No rules matched, XML too minimal?"));
                     }
                 }
-                Err(e) => messages.push(Message::new(Severity::Exception, 22, format!("Die Prüfung brach ab: {e}"))),
+                Err(e) => messages.push(Message::new(Severity::Exception, *kind, format!("Die Prüfung brach ab: {e}"))),
             }
         }
         messages.extend(arithmetic::check(doc)?.iter().map(|text| Message::new(Severity::Warning, 10, text)));
@@ -213,36 +214,46 @@ impl Plan {
             "urn:zugferd.de:2p0:basicwl",
         ];
         let mut plan = Plan { generation: Some(2), ..Plan::default() };
-        let xrechnung = profile.contains("xrechnung");
-        let extended = profile.contains("extended");
-        // Die Reihenfolge zählt: „basicwl“ enthält auch „basic“, und alle nennen EN 16931.
-        let level = if profile.contains("minimum") {
+        let has = |word| profile.contains(word);
+        let (xrechnung, extended, french) = (has("xrechnung"), has("extended"), has("extended-ctc-fr"));
+        let basic = has("basic") && !has("basicwl");
+        // Mustang nimmt auch die zweite Kennung, meldet sie aber als unbekannt.
+        let comfort = [EN16931, "urn:cen.eu:en16931:2017:compliant:factur-x.eu:1p0:en16931"];
+        let comfort = comfort.iter().any(|uri| conforms(profile, uri)) && !extended && !xrechnung;
+        let level = if has("minimum") {
             "MINIMUM"
-        } else if profile.contains("basicwl") {
+        } else if has("basicwl") {
             "BASIC-WL"
-        } else if profile.contains("basic") {
+        } else if basic {
             "BASIC"
-        } else if xrechnung || conforms(profile, EN16931) && !extended {
+        } else if comfort || xrechnung {
             "EN16931"
         } else if extended {
             "EXTENDED"
         } else {
             ""
         };
+        // Nennt das Profil auch eine andere Stufe, geht diese vor.
+        let xrechnung_only = xrechnung && level == "EN16931";
         if !level.is_empty() {
             let file = level.replace('-', "");
-            plan.schema = Some(format!("schema/{FACTUR_X}/{level}/FACTUR-X_{file}.xsd"));
-            if !(xrechnung && level == "EN16931") {
-                plan.rules.push((format!("xslt/{FACTUR_X}/FACTUR-X_{level}.xslt"), 4));
-                if is_french(doc) {
-                    plan.rules.push((FRANCE.into(), 4));
+            plan.schema = Some(format!("schema/{FACTUR_X}/{level}/Factur-X_{file}.xsd"));
+            if !xrechnung_only {
+                let own = french && level == "EXTENDED";
+                let own = own.then(|| format!("{FRANCE}/EXTENDED-CTC-FR-CII_V1.4.04.xslt"));
+                plan.rules.push((own.unwrap_or(format!("xslt/{FACTUR_X}/FACTUR-X_{level}.xslt")), 4));
+                if french && is_french(doc) {
+                    plan.rules.push((format!("{FRANCE}/BR-FR-Flux2-Schematron-CII_V1.4.04.xslt"), 4));
                 }
             }
         }
         if !SUPPORTED.iter().any(|uri| conforms(profile, uri)) {
             plan.unsupported(profile);
         }
-        if xrechnung {
+        if xrechnung || basic || comfort {
+            plan.rules.push(("xslt/en16931schematron/EN16931-CII-validation.xslt".into(), 24));
+        }
+        if xrechnung_only {
             // Mustang sucht die Version irgendwo in der Datei, nicht nur im Profil.
             const VERSIONS: [(&str, &str); 5] = [
                 (":xrechnung_1.", "12"),
@@ -252,8 +263,7 @@ impl Plan {
                 (":xrechnung_2.3", "23"),
             ];
             let version = VERSIONS.iter().find(|v| doc.source().contains(v.0)).map_or("30", |v| v.1);
-            plan.rules.push(("xslt/en16931schematron/EN16931-CII-validation.xslt".into(), 24));
-            plan.rules.push((format!("xslt/XR_{version}/XRechnung-CII-validation.xslt"), 27));
+            plan.rules.push((xrechnung_rules("CII", version), 27));
         }
         plan
     }
@@ -268,9 +278,7 @@ impl Plan {
         if profile.contains("xrechnung") {
             let version = ["1.2", "2.0", "2.1", "2.2", "2.3", "3.0"].iter().find(|v| profile.ends_with(**v));
             match version {
-                Some(v) => {
-                    plan.rules.push((format!("xslt/XR_{}/XRechnung-UBL-validation.xslt", v.replace('.', "")), 27));
-                }
+                Some(v) => plan.rules.push((xrechnung_rules("UBL", &v.replace('.', "")), 27)),
                 None => plan.report(Severity::Exception, 22, "Unsupported XR version"),
             }
         }
@@ -292,7 +300,13 @@ impl Plan {
     }
 }
 
-/// Sitzen Verkäufer und Käufer in Frankreich? Dann gelten zusätzlich französische Regeln.
+/// Regeldatei zu XRechnung. Bis 2.3 hat Mustang sie selbst übersetzt, seitdem nimmt es die veröffentlichte.
+fn xrechnung_rules(syntax: &str, version: &str) -> String {
+    let ending = if version == "30" { "xsl" } else { "xslt" };
+    format!("xslt/XR_{version}/XRechnung-{syntax}-validation.{ending}")
+}
+
+/// Sitzen Verkäufer und Käufer in Frankreich?
 fn is_french(doc: &Document) -> bool {
     ["SellerTradeParty", "BuyerTradeParty"].iter().all(|party| {
         // Bis hierhin reichen die Vereinbarung und der Beteiligte darin.

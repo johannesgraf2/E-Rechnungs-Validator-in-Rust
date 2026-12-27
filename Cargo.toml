@@ -1,6 +1,6 @@
 [package]
 name = "erechnung-pruefkern"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.88"
 description = "Prüft E-Rechnungen (XRechnung, ZUGFeRD/Factur-X, auch im PDF) mit den offiziellen Regeldateien, ohne Java"
