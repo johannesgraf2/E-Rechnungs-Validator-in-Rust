@@ -57,6 +57,12 @@ pub fn append(file: &mut Vec<u8>, objects: &BTreeMap<u32, Vec<u8>>, trailer: &st
     file.extend(format!("<</Size {size} /Root 1 0 R /ID {id} {trailer}>>\nstartxref\n{start}\n%%EOF\n").bytes());
 }
 
+/// Stelle, an der laut Datei die Querverweise beginnen.
+pub fn start(file: &[u8]) -> usize {
+    let text = String::from_utf8_lossy(file);
+    text.rsplit("startxref\n").next().unwrap().lines().next().unwrap().parse().unwrap()
+}
+
 /// Regeldatei, wie sie Mustang unter diesem Namen mitbringt, nur kleiner: Hinter jedem Schema, jeder Regeldatei
 /// und jedem Prüfprofil steht dieselbe Datei; die Tabellen zu Schriften sind kurze Auszüge.
 pub fn rule_file(name: &str) -> io::Result<Vec<u8>> {
