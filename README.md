@@ -133,6 +133,11 @@ Prüfkern nennt dann den Grund und gibt kein Ergebnis aus.
   gibt es kein Ergebnis, auch wenn schon Verstöße gefunden sind: Das Fehlende könnte sie aufheben.
 - **Elektronische Unterschriften** prüft er nicht auf Echtheit, sondern nur auf die Form, die PDF/A verlangt. Ist
   eine Unterschrift beschädigt oder ungewöhnlich aufgebaut, gibt es kein Ergebnis.
+- **Griechische USt-IdNr.:** Die Regeln der EN 16931 in Mustang 2.27.0 bemängeln Nummern mit dem Kürzel „EL“
+  (BR-CO-09), weil es in ihrer Länderliste fehlt. Der Fehler ist
+  [beim Herausgeber bekannt](https://github.com/ConnectingEurope/eInvoicing-EN16931/issues/532). Bis dessen nächste
+  Fassung in Mustang steckt, nennt `pruefkern mustang` solche Rechnungen ungültig, genau wie Mustang.
+  `pruefkern kosit` ist nicht betroffen.
 - **Bestellungen (Order-X)** kennt er nicht.
 
 Kommt der Prüfkern zu einem anderen Ergebnis als sein Vorbild und steht das nicht bei den
