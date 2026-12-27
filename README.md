@@ -72,28 +72,28 @@ zugferd.pdf: gültig
 
 ## Tempo
 
-Eine einzelne Rechnung prüft der Prüfkern rund 30- bis 80-mal so schnell wie die Java-Werkzeuge. So lange dauert ein
+Eine einzelne Rechnung prüft der Prüfkern rund 35- bis 95-mal so schnell wie die Java-Werkzeuge. So lange dauert ein
 Aufruf, vom Start des Programms bis zum fertigen Bericht. **Fett** stehen die Zeiten des Prüfkerns, links daneben die
 des Java-Werkzeugs, dem die Prüfung entspricht:
 
 | Rechnung als XML | KoSIT-Validator<br>(Java) | Prüfkern (Rust)<br>`pruefkern kosit` | Mustang<br>(Java) | Prüfkern (Rust)<br>`pruefkern mustang` |
 |---|--:|--:|--:|--:|
-| Factur-X, Profil EN 16931 | 5,8 s | **0,08 s** | 2,7 s | **0,07 s** |
-| XRechnung (CII) | 6,0 s | **0,08 s** | 2,7 s | **0,09 s** |
-| XRechnung (UBL) | 6,0 s | **0,08 s** | 3,0 s | **0,07 s** |
-| XRechnung (UBL) mit Fehlern | 6,3 s | **0,08 s** | 2,9 s | **0,08 s** |
+| Factur-X, Profil EN 16931 | 4,7 s | **0,05 s** | 1,9 s | **0,05 s** |
+| XRechnung (CII) | 4,7 s | **0,05 s** | 1,7 s | **0,05 s** |
+| XRechnung (UBL) | 4,7 s | **0,06 s** | 2,0 s | **0,05 s** |
+| XRechnung (UBL) mit Fehlern | 4,7 s | **0,06 s** | 2,0 s | **0,05 s** |
 
 | Rechnung im PDF | Mustang<br>(Java) | Prüfkern (Rust)<br>`pruefkern mustang` |
 |---|--:|--:|
-| Beispieldateien, rund 24 KB | 4,4 bis 5,0 s | **0,07 bis 0,10 s** |
-| 122 echte Rechnungen | nicht gemessen | **0,09 s**; die langsamste 0,36 s |
+| Beispieldateien, rund 24 KB | 2,9 bis 3,4 s | **0,05 bis 0,07 s** |
+| 263 öffentliche Beispiele | nicht gemessen | **0,05 s**; das langsamste 0,14 s |
 
 Gemessen auf einem Notebook mit 8 Kernen unter Windows, mit Java 21. Jeder Aufruf ist ein eigener Prozess.
 Angegeben ist der Median aus 21 Aufrufen, bei Java aus 3.
 
 Der KoSIT-Validator braucht die meiste Zeit für den Start und das Übersetzen der Regeln. Beides fällt je Aufruf
 nur einmal an: Acht kleine Rechnungen zusammen dauern kaum länger als eine. Auch der Prüfkern liest die
-Regeldateien je Aufruf nur einmal; für alle 122 PDF-Dateien zusammen braucht er 2 s.
+Regeldateien je Aufruf nur einmal; für alle 263 PDF-Dateien zusammen braucht er 3 s.
 
 ## Grundsätze
 
@@ -106,7 +106,7 @@ Regeldateien je Aufruf nur einmal; für alle 122 PDF-Dateien zusammen braucht er
 - **Im Zweifel kein Urteil.** Enthält eine Regeldatei etwas, das der Prüfkern nicht kennt, oder kann er einen Teil
   der Rechnung nicht sicher lesen, lässt er das nicht stillschweigend aus. Statt eines Berichts gibt es dann eine
   Fehlermeldung mit dem Grund.
-- **Abgleich mit den Vorbildern.** Verglichen sind rund 40.000 Prüfberichte zu XML-Rechnungen und, für das
+- **Abgleich mit den Vorbildern.** Verglichen sind rund 30.000 Prüfberichte zu XML-Rechnungen und, für das
   Format PDF/A-3, die ganze Testsammlung von veraPDF. Die Zahlen und alle bekannten Unterschiede stehen in
   [abgleich/README.md](abgleich/README.md).
 - **Vorsichtig bei fremden Dateien.** Kein `unsafe` im eigenen Code, keine Netzzugriffe, keine DTD. Größe, Tiefe und

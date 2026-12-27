@@ -1,8 +1,8 @@
 # Mutationstest mit KoSIT und Mustang
 
-**In allen 10.668 Varianten urteilt der Prüfkern wie der KoSIT-Validator. Von Mustang weicht er in 13
-Fällen ab: Dort bricht Mustang eine Regel ab und hält die Rechnung trotzdem für gültig.** Auch bei den
-Meldungen bleiben nur die [bereits beschriebenen Unterschiede](../README.md#prüfberichte).
+**In allen 9.944 Varianten einer Rechnung als XML urteilt der Prüfkern wie der KoSIT-Validator und wie Mustang
+2.27.0.** Bei den Meldungen bleiben nur die [bereits beschriebenen Unterschiede](../README.md#prüfberichte). Die 724
+Varianten im PDF sind zuletzt mit Mustang 2.26.0 verglichen, auch sie ohne ungeklärten Unterschied.
 
 Der erste Lauf zeigte drei Fehler im Prüfkern. [Sie sind behoben.](#was-der-erste-lauf-zeigte)
 Die Stichprobe enthält absichtlich viele Grenzfälle. Aus ihr lässt sich keine Fehlerquote für den
@@ -26,7 +26,7 @@ Alle Rechnungen sind öffentliche Testdateien oder erfundene Beispiele.
 - KoSIT-Validator 1.6.3 und `pruefkern kosit` verwenden XRechnung 3.0.2 vom 31.08.2026.
   KoSIT verarbeitet beide XML-Ordner in einer JVM. Bei einem PDF erhalten beide Prüfer die
   identischen Bytes der eingebetteten Rechnung.
-- Mustang 2.26.0 und `pruefkern mustang` verwenden dasselbe CLI-JAR. [Mustang.java](../Mustang.java)
+- Mustang 2.27.0 und `pruefkern mustang` verwenden dasselbe CLI-JAR. [Mustang.java](../Mustang.java)
   ruft wie `validate --no-notices` den Validator für jede Datei neu auf. Eine JVM verarbeitet
   die XML-Rechnungen, eine zweite die vollständigen PDFs einschließlich PDF/A und Metadaten.
 - Die 25 unveränderten Vorlagen müssen alle vier Prüfungen bestehen und paarweise dieselben
@@ -34,18 +34,18 @@ Alle Rechnungen sind öffentliche Testdateien oder erfundene Beispiele.
   Bei fehlendem Java-Bericht bricht der Vergleich ab. Ein fehlender Rust-Bericht zählt
   als „kein Ergebnis“.
 
-## Ergebnis vom 25. Dezember 2026
+## Ergebnis vom 27. Dezember 2026
 
-Jede Zeile zählt alle 10.668 Varianten. FP bedeutet, dass nur der Prüfkern ablehnt,
+Jede Zeile zählt die 9.944 Varianten in XML. FP bedeutet, dass nur der Prüfkern ablehnt,
 FN, dass nur Java ablehnt. „Meldungen“ zählt ausschließlich abweichende Befunde bei gleichem Urteil.
 Aussortiert sind die bereits beschriebenen Unterschiede.
 
 | Vergleich | Gleich | FP | FN | Meldungen | Kein Ergebnis | Aussortiert |
 |---|---:|---:|---:|---:|---:|---:|
-| KoSIT gesamt | 10.591 | 0 | 0 | 77 | 0 | 0 |
-| KoSIT bereinigt | 10.591 | 0 | 0 | 0 | 0 | 77 |
-| Mustang gesamt | 9.414 | 13 | 0 | 1.241 | 0 | 0 |
-| Mustang bereinigt | 9.414 | 0 | 0 | 0 | 0 | 1.254 |
+| KoSIT gesamt | 9.876 | 0 | 0 | 68 | 0 | 0 |
+| KoSIT bereinigt | 9.876 | 0 | 0 | 0 | 0 | 68 |
+| Mustang gesamt | 9.053 | 0 | 0 | 891 | 0 | 0 |
+| Mustang bereinigt | 9.053 | 0 | 0 | 0 | 0 | 891 |
 
 Die [Berichtsauswertung](../../examples/berichte.rs) vergleicht die KoSIT-Empfehlung
 (`accept` oder `reject`) und bei Mustang die `summary`-Urteile. Bei PDF müssen beide Teile gültig sein.
@@ -53,10 +53,10 @@ Sie übernimmt die [Normalisierung des Abgleichs](../../examples/gemeinsam/aussa
 die Rohzählung aber auch `PROCESSING_ERROR`. Kennung, Einstufung, Stelle, Text und Häufigkeit der
 Meldungen zählen. Reihenfolge, Laufzeit und Darstellung bleiben außen vor.
 
-Die [Filter](auswertung.py) erkennen 77 KoSIT-Regelabbrüche. Bei Mustang entfallen 890 Fälle auf
-abgebrochene Regeln, darunter sämtliche 13 FP. Weitere 75 betreffen Java-Ausnahmen, 285 die
-Klammern im Attribut `criterion` und vier den Wortlaut bei leerem Profil. Eine Ausnahme 22 allein
-genügt nicht zum Aussortieren. So fällt auf, wenn der Prüfkern eine Regel abbricht, die Java auswertet.
+Die [Filter](auswertung.py) erkennen 68 KoSIT-Regelabbrüche. Bei Mustang entfallen 611 Fälle auf
+abgebrochene Regeln, 52 auf Abstürze, 224 auf die Klammern im Attribut `criterion` und vier auf den Wortlaut
+bei leerem Profil. Ein Regelabbruch gilt nur dann als bekannt, wenn ihn beide melden und der Prüfkern
+allein die Schritte danach prüft. So fällt auf, wenn er eine Regel abbricht, die Java auswertet.
 
 ## Was der erste Lauf zeigte
 

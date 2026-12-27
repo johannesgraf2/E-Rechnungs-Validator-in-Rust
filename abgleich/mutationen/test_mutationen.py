@@ -50,15 +50,24 @@ class Mutationen(unittest.TestCase):
         self.assertEqual(compare(good, good)[0], "gleich")
         self.assertEqual(compare(good, (True, Counter(["Hinweis"] * 2))), ("Meldungen", [], ["Hinweis"]))
 
-    def test_keine_pauschale_ausnahme_fuer_meldung_22(self):
+    def test_keine_pauschale_ausnahme_fuer_abgebrochene_regeln(self):
         with TemporaryDirectory() as tmp:
             report = Path(tmp) / "bericht.xml"
-            extra = ["exception type=22"]
-            report.write_text("<validation><xml/></validation>")
-            self.assertEqual(known("mustang", report, "FP", [], extra), "Mustang-Regelabbruch")
-            self.assertFalse(known("mustang", report, "Meldungen", ["BR-29"], extra))
-            report.write_text("<validation><xml><info><rules><fired>1</fired></rules></info></xml></validation>")
-            self.assertFalse(known("mustang", report, "Meldungen", [], extra))
+            text = '<validation><xml><messages><exception type="24">Grund</exception></messages></xml></validation>'
+            report.write_text(text)
+            later = ["error location=/a type=27 [ID BR-DE-1]", "exception type=27", "warning type=10 Summe"]
+            self.assertEqual(known("mustang", report, "Meldungen", [], later), "Mustang-Regelabbruch")
+            # Vor dem Abbruch und über ihn selbst müssen sich beide einig sein.
+            for missing, extra in (
+                ([], ["error type=4 [ID X]"]),
+                ([], ["exception type=24"]),
+                (["exception type=24"], later),
+            ):
+                self.assertFalse(known("mustang", report, "Meldungen", missing, extra))
+            self.assertFalse(known("mustang", report, "FN", [], later))
+            # Den Abbruch einer Regel, die Java auswertet, darf niemand übersehen.
+            report.write_text(text.replace("exception", "error"))
+            self.assertFalse(known("mustang", report, "Meldungen", [], later))
 
     def test_nur_bekannte_differenz_ausblenden(self):
         rust = ["error criterion=[0-9]{2} location=/a type=24 [ID A]"]

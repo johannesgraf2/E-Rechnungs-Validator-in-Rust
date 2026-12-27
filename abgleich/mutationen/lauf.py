@@ -25,8 +25,8 @@ FILES = {
         "https://github.com/itplr-kosit/validator/releases/download/v1.6.3/validator-1.6.3-standalone.jar",
         "799e64befca97d4080e03608c80b85dd5a5ecc5f4ae4f35d1116ec2855b9a7c9"),
     MUSTANG.name: (
-        "https://github.com/ZUGFeRD/mustangproject/releases/download/core-2.26.0/Mustang-CLI-2.26.0.jar",
-        "42d7868cb68264874a7b8cab4c3587b03b23ccc7cd72373da917f66758bb9736"),
+        "https://repo1.maven.org/maven2/org/mustangproject/Mustang-CLI/2.27.0/Mustang-CLI-2.27.0.jar",
+        "b1e6b4acc5ff0ea9458d3c57f21291f2614560a10e9ac9bb47df826b5b7641b0"),
     "xrechnung.zip": (
         "https://github.com/itplr-kosit/validator-configuration-xrechnung/releases/download/"
         "v2026-08-31/xrechnung-3.0.2-validator-configuration-2026-08-31.zip",
