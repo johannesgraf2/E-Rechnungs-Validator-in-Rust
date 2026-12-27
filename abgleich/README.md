@@ -223,6 +223,9 @@ Bekannte Unterschiede:
   steht dort nur das Urteil zur Rechnung.
 - **Beschädigtes PDF:** Lässt sich eine Datei nicht öffnen, nennt der Prüfkern den Grund (Meldung 7) und sucht keine
   Rechnung darin. Mustang repariert die Datei dafür und prüft die Rechnung noch. Ungültig ist die Datei bei beiden.
+- **Abgeschnittenes PDF:** Endet die neueste Fassung vor ihrem `%%EOF`, liest Mustang die davor, veraPDF aber die
+  neueste. Der Prüfkern gibt dann kein Ergebnis. Mustang sucht nur in den letzten 2.048 Bytes; steht das `%%EOF` der
+  vorigen Fassung weiter vorn, lesen alle die neueste.
 - **Programm, das die Datei erzeugt hat (`signature`):** Mustang rät es aus dem PDF, der Prüfkern lässt es weg.
 - **Metadaten:** Sind sie kein richtiges XML, z. B. weil ein Präfix nicht erklärt ist, meldet der Prüfkern immer 28.
   Mustang meldet stattdessen manchmal, dass einzelne Angaben fehlen.

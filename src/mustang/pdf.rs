@@ -6,6 +6,7 @@ use crate::pdf::{File, Object, Stream, latin1};
 use crate::pdfa::{self, Failure, Profile};
 use crate::xml::{Document, Kind};
 use crate::{Load, LoadError};
+use memchr::memmem::rfind;
 use std::borrow::Cow;
 use std::collections::HashMap;
 use std::time::Instant;
@@ -54,6 +55,9 @@ const ENTRIES: [Entry; 4] = [
 /// Mehr Bytes hat keine Rechnung in einem PDF.
 const MAX_INVOICE: usize = 16 << 20;
 
+/// So weit vom Ende der Datei sucht Mustang nach `%%EOF`.
+const TAIL: usize = 2048;
+
 const ADDITIONAL_DATA: &str = "schema/ad/basic/additional_data_base_schema.xsd";
 
 const NO_INVOICE: &str = "XML data not found in : did you specify a pdf or xml file and does the xml file contain an \
@@ -63,6 +67,9 @@ impl Validator<'_> {
     /// Prüft ein PDF und gleichzeitig die Rechnung darin.
     pub(super) fn check_pdf(&self, data: &[u8], report: &mut Report) -> Load<()> {
         let start = Instant::now();
+        if lacks_end(data) {
+            return Err(LoadError("Der neuesten Fassung im PDF fehlt \"%%EOF\" am Ende.".into()));
+        }
         match File::open(data) {
             Ok(file) => {
                 let attachments = Attachments::find(&file);
@@ -151,6 +158,12 @@ impl Validator<'_> {
             Err(e) => Err(LoadError(e.message)),
         }
     }
+}
+
+/// Endet die neueste Fassung vor ihrem `%%EOF`? Mustang liest dann die davor, also vielleicht eine andere Rechnung.
+fn lacks_end(data: &[u8]) -> bool {
+    let tail = &data[data.len().saturating_sub(TAIL)..];
+    rfind(tail, b"%%EOF").is_some_and(|end| rfind(tail, b"startxref") > Some(end))
 }
 
 fn error(kind: u8, text: impl AsRef<str>) -> Message {
