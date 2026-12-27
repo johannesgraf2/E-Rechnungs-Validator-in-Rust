@@ -2268,10 +2268,10 @@ root CosDocument nrIndirects=616 headerOffset=0 header="%PDF-1.7" headerByte1=22
        BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
       Encoding[0] PDCMap CMapName="Identity-H" -containsEmbeddedFile
       BaseFont[0] CosUnicodeName +isValidUtf8 unicodeValue="AAAAAA+Sonde" internalRepresentation="AAAAAA+Sonde"
-     usedGlyphs[0] Glyph name=".notdef" widthFromDictionary=777 widthFromFontProgram=0 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
-     usedGlyphs[1] Glyph widthFromDictionary=777 widthFromFontProgram=0 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
-     usedGlyphs[2] Glyph widthFromDictionary=777 widthFromFontProgram=0 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
-     usedGlyphs[3] Glyph widthFromDictionary=777 widthFromFontProgram=0 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[0] Glyph name=".notdef" widthFromDictionary=777 widthFromFontProgram=100 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[1] Glyph widthFromDictionary=777 widthFromFontProgram=1000 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[2] Glyph widthFromDictionary=777 widthFromFontProgram=610 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
+     usedGlyphs[3] Glyph widthFromDictionary=777 widthFromFontProgram=650 +isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
      usedGlyphs[4] Glyph name=".notdef" widthFromDictionary=777 widthFromFontProgram=777 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
      usedGlyphs[5] Glyph name=".notdef" widthFromDictionary=777 widthFromFontProgram=777 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent
      usedGlyphs[6] Glyph name=".notdef" widthFromDictionary=777 widthFromFontProgram=777 -isGlyphPresent renderingMode=0 -unicodePUA -actualTextPresent

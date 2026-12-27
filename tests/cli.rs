@@ -45,11 +45,11 @@ fn schreibt_berichte_und_meldet_das_ergebnis() {
 fn mustang_rules(name: &str) -> PathBuf {
     let rules = folder(name);
     for name in [
-        "schema/ZF_250/EXTENDED/FACTUR-X_EXTENDED.xsd",
+        "schema/ZF_260/EXTENDED/Factur-X_EXTENDED.xsd",
         "schema/UBL_21/maindoc/UBL-Invoice-2.1.xsd",
-        "xslt/ZF_250/FACTUR-X_EXTENDED.xslt",
+        "xslt/ZF_260/FACTUR-X_EXTENDED.xslt",
         "xslt/en16931schematron/EN16931-UBL-validation.xslt",
-        "xslt/XR_30/XRechnung-UBL-validation.xslt",
+        "xslt/XR_30/XRechnung-UBL-validation.xsl",
         "org/verapdf/pdfa/validation/PDFA-3B.xml",
     ] {
         let target = rules.join(name);
@@ -73,7 +73,7 @@ fn prueft_mit_den_regeln_von_mustang() {
     assert_eq!(all.status.code(), Some(2));
     assert_eq!(String::from_utf8(all.stdout).unwrap(), "gruppen.xml: gültig\nubl.xml: ungültig\n");
     let error = String::from_utf8(all.stderr).unwrap();
-    assert!(error.contains("meldungen.xml: ") && error.contains("FACTUR-X_EN16931"), "{error}");
+    assert!(error.contains("meldungen.xml: ") && error.contains("Factur-X_EN16931"), "{error}");
     assert_eq!(files(&target), ["gruppen-report.xml", "ubl-report.xml"]);
 }
 
@@ -91,7 +91,7 @@ fn nimmt_aus_einem_ordner_alle_rechnungen() {
     assert_eq!(output.status.code(), Some(0));
     assert_eq!(files(Path::new(target)), ["A-report.xml", "b-report.xml"]);
     let report = std::fs::read_to_string(Path::new(target).join("b-report.xml")).unwrap();
-    assert!(report.contains("flavour=3b"), "{report}");
+    assert!(report.contains("PDF/A-3b"), "{report}");
 }
 
 /// Die Rechnung aus einem PDF gibt es auf Wunsch als eigene Datei.

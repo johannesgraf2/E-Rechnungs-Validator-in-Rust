@@ -15,7 +15,7 @@ Es gibt zwei Prüfungen. Jede entspricht einem der Werkzeuge, und sie ergänzen 
 
 | | `pruefkern kosit` | `pruefkern mustang` |
 |---|---|---|
-| **Vorbild (Java)** | [KoSIT-Validator](https://github.com/itplr-kosit/validator) 1.6.3 | [Mustang](https://github.com/ZUGFeRD/mustangproject) 2.26.0 mit [veraPDF](https://verapdf.org/) |
+| **Vorbild (Java)** | [KoSIT-Validator](https://github.com/itplr-kosit/validator) 1.6.3 | [Mustang](https://github.com/ZUGFeRD/mustangproject) 2.27.0 mit [veraPDF](https://verapdf.org/) |
 | **Rechnungen** | XRechnung und EN 16931, als XML | XRechnung und alle Profile von ZUGFeRD und Factur-X, als XML oder im PDF |
 | **Geprüft wird** | Aufbau (XML Schema) und Regeln (Schematron) | Aufbau, Regeln und Beträge; beim PDF auch das Format PDF/A-3, die Metadaten und die eingebettete Rechnung |
 | **Ergebnis** | Empfehlung nach den Vorgaben der KoSIT: annehmen oder zurückweisen | gültig oder ungültig |
@@ -42,7 +42,7 @@ Herausgebern:
 ```bash
 curl -LO https://github.com/itplr-kosit/validator-configuration-xrechnung/releases/download/v2026-08-31/xrechnung-3.0.2-validator-configuration-2026-08-31.zip
 unzip xrechnung-3.0.2-validator-configuration-2026-08-31.zip -d xrechnung
-curl -LO https://github.com/ZUGFeRD/mustangproject/releases/download/core-2.26.0/Mustang-CLI-2.26.0.jar
+curl -LO https://github.com/ZUGFeRD/mustangproject/releases/download/core-2.27.0/Mustang-CLI-2.27.0.jar
 ```
 
 Das JAR ist das Programm von Mustang (59 MB). Der Prüfkern führt es nicht aus, er liest nur die Regeldateien
@@ -59,7 +59,7 @@ curl -Lo zugferd.pdf https://raw.githubusercontent.com/ZUGFeRD/corpus/031269e9c4
 
 ```bash
 pruefkern kosit --scenarios xrechnung/scenarios.xml --html --output-dir berichte/kosit rechnung.xml
-pruefkern mustang --rules Mustang-CLI-2.26.0.jar --output-dir berichte/mustang rechnung.xml zugferd.pdf
+pruefkern mustang --rules Mustang-CLI-2.27.0.jar --output-dir berichte/mustang rechnung.xml zugferd.pdf
 ```
 
 Auf dem Bildschirm steht nur das Ergebnis. Die Einzelheiten stehen in den Berichten:
@@ -117,10 +117,10 @@ Regeldateien je Aufruf nur einmal; für alle 122 PDF-Dateien zusammen braucht er
 | Regeldateien | Getestete Fassung |
 |---|---|
 | [Prüfkonfiguration XRechnung](https://github.com/itplr-kosit/validator-configuration-xrechnung/releases) der KoSIT | XRechnung 3.0.2, Ausgabe `v2026-08-31` |
-| [Mustang-CLI](https://github.com/ZUGFeRD/mustangproject/releases) mit den Regeln für ZUGFeRD/Factur-X, XRechnung und PDF/A | 2.26.0 |
+| [Mustang-CLI](https://github.com/ZUGFeRD/mustangproject/releases) mit den Regeln für ZUGFeRD/Factur-X, XRechnung und PDF/A | 2.27.0 mit den Regeln für ZUGFeRD 2.6 (Factur-X 1.10) |
 
 Nicht jede andere Fassung passt: Ältere Prüfkonfigurationen (getestet: `v2026-01-31` und `release-2025-07-10`)
-enthalten eine andere Vorlage für den Prüfbericht, und in Mustang 2.27.0 heißen viele Regeldateien anders. Der
+enthalten eine andere Vorlage für den Prüfbericht, und in Mustang bis 2.26.0 heißen viele Regeldateien anders. Der
 Prüfkern nennt dann den Grund und gibt kein Ergebnis aus.
 
 - **Kein amtliches Prüfwerkzeug.** Der Prüfkern stammt nicht von den Herausgebern der Regeln. Im Zweifel gilt,
@@ -220,7 +220,7 @@ use pruefkern::mustang::Validator;
 use std::path::Path;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let validator = Validator::open(Path::new("Mustang-CLI-2.26.0.jar"))?;
+    let validator = Validator::open(Path::new("Mustang-CLI-2.27.0.jar"))?;
     let report = validator.check("zugferd.pdf", &std::fs::read("zugferd.pdf")?)?;
     println!("{}", if report.valid() { "gültig" } else { "ungültig" });
     if let Some(invoice) = &report.xml {

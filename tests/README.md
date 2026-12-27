@@ -11,8 +11,8 @@ Wie gut der Prüfkern mit den offiziellen Regeldateien und den Java-Werkzeugen �
 | `regeln.rs` | Schematron-Regeln | `regeln/` | von Saxon |
 | `schema.rs` | XML Schema | `schema/` | von Xerces |
 | `kosit.rs` | Prüfung wie beim KoSIT-Validator | `kosit/`, Regeldateien in `regeln/` | vom KoSIT-Validator 1.6.3 |
-| `mustang.rs` | Prüfung wie bei Mustang, Rechnung als XML | `mustang/` | von Mustang 2.26.0 |
-| `zugferd.rs` | Prüfung wie bei Mustang, Rechnung im PDF | baut der Test selbst | von Mustang 2.26.0 (`mustang/pdf.txt`) |
+| `mustang.rs` | Prüfung wie bei Mustang, Rechnung als XML | `mustang/` | von Mustang 2.27.0 |
+| `zugferd.rs` | Prüfung wie bei Mustang, Rechnung im PDF | baut der Test selbst | von Mustang 2.27.0 (`mustang/pdf.txt`) |
 | `pdf.rs` | PDF-Dateien öffnen, auch beschädigte und verschlüsselte | baut der Test selbst, dazu `pdf/` | im Test |
 | `pdfa.rs`, `metadaten.rs` | was der Prüfkern in einem PDF und in seinen Metadaten findet | `pdfa/` | siehe [pdfa/README.md](pdfa/README.md) |
 | `cli.rs` | Kommandozeile und Rückgabewerte | aus `kosit/` und `mustang/` | im Test |

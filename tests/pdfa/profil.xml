@@ -2,7 +2,7 @@
 <!-- Kleines Prüfprofil für die Tests, aufgebaut wie die Profile von veraPDF für PDF/A-3. -->
 <profile xmlns="http://www.verapdf.org/ValidationProfile" flavour="PDFA_3_B">
   <details creator="Prüfkern" created="2026-12-25T00:00:00Z">
-    <name>Beispiel</name>
+    <name>PDF/A-3b validation profile</name>
     <description>Je Besonderheit eine Regel</description>
   </details>
   <hash/>

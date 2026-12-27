@@ -1,5 +1,5 @@
 //! Prüft Rechnungen im PDF wie mit Mustang, aber nach kleinen eigenen Regeldateien. Die Sollwerte
-//! (`mustang/pdf.txt`) stammen von Mustang 2.26.0 mit denselben Dateien, siehe `abgleich/README.md`.
+//! (`mustang/pdf.txt`) stammen von Mustang 2.27.0 mit denselben Dateien, siehe `abgleich/README.md`.
 
 #[path = "../examples/gemeinsam/aussagen.rs"]
 mod aussagen;

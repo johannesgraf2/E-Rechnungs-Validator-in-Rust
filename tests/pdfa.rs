@@ -131,11 +131,13 @@ fn unbekannte_art_text_zu_zeigen() {
     }
 }
 
+/// Dieselbe Datei zählt einmal, auch wenn sie unter mehreren Namen steht.
 #[test]
 fn eingebettete_dateien_zaehlen_nur_unter_ihren_namen() {
     for (entries, count) in [
         ("/F 6 0 R", 1),
-        ("/UF 6 0 R /DOS 6 0 R /Mac 6 0 R /Unix 6 0 R", 4),
+        ("/UF 6 0 R /DOS 7 0 R /Mac 8 0 R /Unix 9 0 R", 4),
+        ("/UF 6 0 R /DOS 6 0 R /Mac 7 0 R /Unix 6 0 R", 2),
         ("/f 6 0 R /Desc 6 0 R", 0),
         ("/F 5 0 R /UF null", 0),
     ] {
@@ -143,6 +145,9 @@ fn eingebettete_dateien_zaehlen_nur_unter_ihren_namen() {
             .object(1, "<</Type /Catalog /Pages 2 0 R /Names <</EmbeddedFiles <</Names [(a) 5 0 R]>>>>>>")
             .object(5, &format!("<</F (a) /EF <<{entries}>>>>"))
             .stream(6, "/Type /EmbeddedFile", b"")
+            .stream(7, "/Type /EmbeddedFile", b"")
+            .stream(8, "/Type /EmbeddedFile", b"")
+            .stream(9, "/Type /EmbeddedFile", b"")
             .build();
         let trace = trace(&File::open(&data).unwrap(), &profile(), &tables()).unwrap();
         let have = trace.lines().filter(|line| line.split('\t').nth(1) == Some("EmbeddedFile")).count();

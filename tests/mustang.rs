@@ -1,5 +1,5 @@
 //! Prüft Beispiele wie mit Mustang, aber nach kleinen eigenen Regeldateien. Die Sollwerte
-//! (`mustang/*.txt`) stammen von Mustang 2.26.0 mit denselben Dateien, siehe `abgleich/README.md`.
+//! (`mustang/*.txt`) stammen von Mustang 2.27.0 mit denselben Dateien, siehe `abgleich/README.md`.
 
 #[path = "../examples/gemeinsam/aussagen.rs"]
 mod aussagen;
@@ -58,26 +58,43 @@ fn messages(report: &Report) -> Vec<(Severity, u8, &str)> {
 #[test]
 fn profil_bestimmt_die_regeldateien() {
     const EN16931: &str = "urn:cen.eu:en16931:2017";
-    let cases: [(&str, &str, &[&str]); 13] = [
-        (CII, "urn:factur-x.eu:1p0:minimum", &["ZF_250/MINIMUM/FACTUR-X_MINIMUM.xsd", "ZF_250/FACTUR-X_MINIMUM.xslt"]),
-        (CII, "urn:zugferd.de:2p0:basicwl", &["ZF_250/BASIC-WL/FACTUR-X_BASICWL.xsd", "ZF_250/FACTUR-X_BASIC-WL.xslt"]),
+    let cases: [(&str, &str, &[&str]); 14] = [
+        (CII, "urn:factur-x.eu:1p0:minimum", &["ZF_260/MINIMUM/Factur-X_MINIMUM.xsd", "ZF_260/FACTUR-X_MINIMUM.xslt"]),
+        (CII, "urn:zugferd.de:2p0:basicwl", &["ZF_260/BASIC-WL/Factur-X_BASICWL.xsd", "ZF_260/FACTUR-X_BASIC-WL.xslt"]),
         (
             CII,
             "urn:cen.eu:en16931:2017#compliant#urn:factur-x.eu:1p0:basic",
-            &["ZF_250/BASIC/FACTUR-X_BASIC.xsd", "ZF_250/FACTUR-X_BASIC.xslt"],
+            &[
+                "ZF_260/BASIC/Factur-X_BASIC.xsd",
+                "ZF_260/FACTUR-X_BASIC.xslt",
+                "en16931schematron/EN16931-CII-validation.xslt",
+            ],
         ),
-        (CII, EN16931, &["ZF_250/EN16931/FACTUR-X_EN16931.xsd", "ZF_250/FACTUR-X_EN16931.xslt"]),
+        (
+            CII,
+            EN16931,
+            &[
+                "ZF_260/EN16931/Factur-X_EN16931.xsd",
+                "ZF_260/FACTUR-X_EN16931.xslt",
+                "en16931schematron/EN16931-CII-validation.xslt",
+            ],
+        ),
         (
             CII,
             "urn:cen.eu:en16931:2017#conformant#urn:factur-x.eu:1p0:extended",
-            &["ZF_250/EXTENDED/FACTUR-X_EXTENDED.xsd", "ZF_250/FACTUR-X_EXTENDED.xslt"],
+            &["ZF_260/EXTENDED/Factur-X_EXTENDED.xsd", "ZF_260/FACTUR-X_EXTENDED.xslt"],
+        ),
+        (
+            CII,
+            "urn:cen.eu:en16931:2017#conformant#urn.cpro.gouv.fr:1p0:extended-ctc-fr",
+            &["ZF_260/EXTENDED/Factur-X_EXTENDED.xsd", "XP_Z12_014/EXTENDED-CTC-FR-CII_V1.4.04.xslt"],
         ),
         (
             CII,
             "xrechnung_3.0",
             &[
-                "ZF_250/EN16931/FACTUR-X_EN16931.xsd",
-                "XR_30/XRechnung-CII-validation.xslt",
+                "ZF_260/EN16931/Factur-X_EN16931.xsd",
+                "XR_30/XRechnung-CII-validation.xsl",
                 "en16931schematron/EN16931-CII-validation.xslt",
             ],
         ),
@@ -85,7 +102,7 @@ fn profil_bestimmt_die_regeldateien() {
             CII,
             "xrechnung_2.2",
             &[
-                "ZF_250/EN16931/FACTUR-X_EN16931.xsd",
+                "ZF_260/EN16931/Factur-X_EN16931.xsd",
                 "XR_22/XRechnung-CII-validation.xslt",
                 "en16931schematron/EN16931-CII-validation.xslt",
             ],
@@ -97,7 +114,7 @@ fn profil_bestimmt_die_regeldateien() {
             "xrechnung_3.0",
             &[
                 "UBL_21/maindoc/UBL-Invoice-2.1.xsd",
-                "XR_30/XRechnung-UBL-validation.xslt",
+                "XR_30/XRechnung-UBL-validation.xsl",
                 "en16931schematron/EN16931-UBL-validation.xslt",
             ],
         ),
@@ -143,10 +160,13 @@ fn franzoesische_regeln_nur_innerhalb_frankreichs() {
         let agreement = format!("<ApplicableHeaderTradeAgreement>{parties}</ApplicableHeaderTradeAgreement>");
         check(&invoice(CII, profile, &agreement)).1.iter().any(|file| file.contains("BR-FR"))
     };
-    assert!(french("FR", " fr ", "urn:cen.eu:en16931:2017"));
-    assert!(!french("FR", "DE", "urn:cen.eu:en16931:2017"));
-    assert!(!french("DE", "FR", "urn:cen.eu:en16931:2017"));
-    assert!(!french("FR", "FR", &format!("{XRECHNUNG}_3.0")));
+    let extended = "urn:cen.eu:en16931:2017#conformant#urn.cpro.gouv.fr:1p0:extended-ctc-fr";
+    assert!(french("FR", " fr ", extended));
+    assert!(!french("FR", "DE", extended));
+    assert!(!french("DE", "FR", extended));
+    for profile in ["urn:cen.eu:en16931:2017", &format!("{XRECHNUNG}_3.0")] {
+        assert!(!french("FR", "FR", profile), "{profile}");
+    }
 }
 
 #[test]
@@ -161,7 +181,7 @@ fn abgebrochene_regeldatei_haelt_die_anderen_nicht_auf() {
     let have = messages(&report);
     assert_eq!(have[0], (Severity::Error, 24, "[R-1] Ein Name darf nicht leer sein."));
     let (severity, kind, text) = *have.last().unwrap();
-    assert_eq!((severity, kind), (Severity::Exception, 22));
+    assert_eq!((severity, kind), (Severity::Exception, 27));
     assert!(text.starts_with("Die Prüfung brach ab: FORG0001: ") && text.contains("Regel R-4"), "{text}");
     assert!(!report.valid());
     assert_eq!(report.decision(), Decision::Review, "Abbruch trotz vorherigem Fehler");

@@ -1,9 +1,9 @@
 //! ZUGFeRD/Factur-X im PDF: Format PDF/A-3, Angaben in den Metadaten und die eingebettete Rechnung.
 
-use super::{Message, PdfPart, Report, Severity, Validator, Violation, XmlPart, schema_message};
+use super::{Message, PdfPart, Place, Report, Severity, Validator, Violation, XmlPart, schema_message};
 use crate::library::{get, join, spawn};
 use crate::pdf::{File, Object, Stream, latin1};
-use crate::pdfa::{self, Failure, Profile};
+use crate::pdfa::{self, Outcome, Profile};
 use crate::xml::{Document, Kind};
 use crate::{Load, LoadError};
 use memchr::memmem::rfind;
@@ -28,7 +28,17 @@ struct Entry {
 const ENTRIES: [Entry; 4] = [
     Entry {
         name: "ConformanceLevel",
-        values: &["BASIC WL", "BASIC", "MINIMUM", "EN 16931", "COMFORT", "CIUS", "EXTENDED", "XRECHNUNG"],
+        values: &[
+            "BASIC WL",
+            "BASIC",
+            "MINIMUM",
+            "EN 16931",
+            "COMFORT",
+            "CIUS",
+            "EXTENDED",
+            "EXTENDED-CTC-FR",
+            "XRECHNUNG",
+        ],
         missing: 11,
         wrong: (12, "contains invalid value"),
     },
@@ -74,7 +84,7 @@ impl Validator<'_> {
             Ok(file) => {
                 let attachments = Attachments::find(&file);
                 std::thread::scope(|scope| -> Load<()> {
-                    let pdf = spawn(scope, || self.pdf_part(&file, &attachments, start))?;
+                    let pdf = spawn(scope, || self.pdf_part(&file, &attachments, data.len(), start))?;
                     let invoice = attachments.invoice.map(|stream| file.xml(stream, MAX_INVOICE)).transpose()?;
                     report.xml = invoice.as_deref().map(|data| self.embedded(data)).transpose()?;
                     report.invoice = invoice.map(Cow::into_owned);
@@ -86,8 +96,16 @@ impl Validator<'_> {
             Err(e) if e.broken => {
                 let reason = error(7, format!("Das PDF lässt sich nicht öffnen: {}", e.message));
                 let messages = vec![reason, no_metadata(), wrong_level()];
-                let duration = start.elapsed();
-                report.pdf = Some(PdfPart { level: "0".into(), checks: 0, violations: Vec::new(), messages, duration });
+                let (size, duration) = (data.len(), start.elapsed());
+                report.pdf = Some(PdfPart {
+                    level: "0".into(),
+                    size,
+                    rules: 0,
+                    passed: 0,
+                    violations: Vec::new(),
+                    messages,
+                    duration,
+                });
             }
             Err(e) => return Err(e.into()),
         }
@@ -97,7 +115,7 @@ impl Validator<'_> {
         Ok(())
     }
 
-    fn pdf_part(&self, file: &File, attachments: &Attachments, start: Instant) -> Load<PdfPart> {
+    fn pdf_part(&self, file: &File, attachments: &Attachments, size: usize, start: Instant) -> Load<PdfPart> {
         let metadata = file.get(file.catalog(), "Metadata").stream();
         let metadata = metadata.map(|stream| file.xml(stream, pdfa::MAX_METADATA)).transpose()?.unwrap_or_default();
         let mut messages = check_metadata(&String::from_utf8_lossy(&metadata), attachments.named_xml)?;
@@ -105,19 +123,20 @@ impl Validator<'_> {
             messages.extend(self.additional_data(&file.xml(stream, MAX_INVOICE)?)?);
         }
         let level = pdfa::declared_level(file)?;
-        let (mut checks, mut violations) = (0, Vec::new());
+        let (mut rules, mut passed, mut violated) = (0, 0, Vec::new());
         if matches!(&*level, "3a" | "3b" | "3u") {
             let path = format!("org/verapdf/pdfa/validation/PDFA-{}.xml", level.to_uppercase());
             let profile = get(&self.profiles, &path, |path| {
                 Profile::load(&self.library.file(path)?).map_err(|e| LoadError(format!("{path}: {e}")))
             })?;
             let outcome = pdfa::check(file, &profile, &self.tables)?;
-            checks = outcome.tallies.iter().map(|tally| tally.passed + tally.failed).sum();
-            violations = outcome.failures.into_iter().map(|failure| violation(&profile, failure)).collect();
+            rules = profile.rules.len();
+            passed = outcome.tallies.iter().map(|tally| tally.passed).sum();
+            violated = violations(&profile, outcome);
         } else {
             messages.push(wrong_level());
         }
-        Ok(PdfPart { level, checks, violations, messages, duration: start.elapsed() })
+        Ok(PdfPart { level, size, rules, passed, violations: violated, messages, duration: start.elapsed() })
     }
 
     /// Prüft die Rechnung aus dem PDF.
@@ -178,9 +197,23 @@ fn wrong_level() -> Message {
     error(23, "Not a PDF/A-3")
 }
 
-fn violation(profile: &Profile, Failure { rule, place, message }: Failure) -> Violation {
-    let rule = &profile.rules[rule];
-    Violation { clause: rule.clause.clone(), number: rule.number, rule: rule.description.clone(), place, message }
+/// Die verletzten Regeln in der Reihenfolge des Profils, jede mit ihren Stellen.
+fn violations(profile: &Profile, outcome: Outcome) -> Vec<Violation> {
+    let mut places: Vec<Vec<Place>> = profile.rules.iter().map(|_| Vec::new()).collect();
+    for failure in outcome.failures {
+        places[failure.rule].push(Place { path: failure.place, message: failure.message });
+    }
+    let rules = profile.rules.iter().zip(outcome.tallies).zip(places);
+    let violated = rules.filter(|((_, tally), _)| tally.failed > 0).map(|((rule, tally), places)| Violation {
+        clause: rule.clause.clone(),
+        number: rule.number,
+        rule: rule.description.clone(),
+        object: rule.object().into(),
+        test: rule.condition.clone(),
+        count: tally.failed,
+        places,
+    });
+    violated.collect()
 }
 
 /// Prüft die Angaben zur Rechnung in den Metadaten. `named_xml` siehe [`Attachments`].
@@ -251,9 +284,7 @@ impl<'f> Attachments<'f> {
 
     /// `None`: Bei einem solchen Fehler hört Mustang auf zu suchen.
     fn read(&mut self, file: &'f File) -> Option<()> {
-        let catalog = file.catalog();
-        file.get(catalog, "Metadata").stream()?;
-        let tree = file.dict(file.dict(catalog, "Names")?, "EmbeddedFiles")?;
+        let tree = file.dict(file.dict(file.catalog(), "Names")?, "EmbeddedFiles")?;
         if let Some(names) = file.array(tree, "Names") {
             return self.read_node(file, names);
         }

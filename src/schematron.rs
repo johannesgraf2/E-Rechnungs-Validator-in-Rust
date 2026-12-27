@@ -215,7 +215,8 @@ impl RuleSet {
         self.groups.iter().map(|g| g.rules.len()).sum()
     }
 
-    /// Wendet alle Regeln an. Mit `reports` zählen auch Hinweise aus `sch:report`.
+    /// Wendet alle Regeln an. Hinweise aus `sch:report` zählen nur mit `reports` auch dann, wenn die Regel
+    /// ihnen keine Gewichtung gibt.
     ///
     /// Ein Fehler bricht die Prüfung ab, wie es der XSLT-Prozessor täte. Mit der Kennung
     /// [`XError::REFUSED`] gibt es stattdessen kein Ergebnis.
@@ -329,7 +330,7 @@ impl<'a> Run<'a> {
                     self.env.run(std::slice::from_ref(instr), &focus, &mut vars, &mut Vec::new())?;
                 }
                 Statement::Check(check) => {
-                    if check.report && !self.reports {
+                    if check.report && check.flag.is_none() && !self.reports {
                         continue;
                     }
                     let violated = self.env.ebv(&check.condition, &focus, &mut vars).map_err(|e| {
@@ -545,7 +546,8 @@ impl<'d> Loader<'d> {
     }
 
     fn location_style(&self, id: NodeId) -> Load<LocationStyle> {
-        let outline = outline::body(self.doc, id);
+        // Manche Fassungen schreiben `1 + $preceding`.
+        let outline = outline::body(self.doc, id).replace("=1 + $", "=1+ $");
         match LOCATIONS.iter().find(|l| l.0 == outline) {
             Some(l) => Ok(l.1),
             None => bad(format!("{}: unbekannte Schreibweise der Fundstelle", self.place(id))),
